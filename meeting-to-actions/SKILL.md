@@ -6,7 +6,8 @@ description: >-
   work produces). Checks every item against existing work so nothing gets
   duplicated, catches decisions that make a written rule out of date, stages one numbered review,
   and writes nothing until a person approves. Use when
-  someone says "triage this meeting", "process this transcript", or "what came out of that meeting".
+  someone says "triage this meeting", "triage my last meeting", "process this transcript", or
+  "what came out of that meeting".
 license: MIT
 ---
 
@@ -39,7 +40,8 @@ It is built on four beliefs, each learned the hard way:
    creation", or "Create and edit files"). Skills need it.
 3. Go to **Customize → Skills**, click **+**, then **Create skill → Upload a skill**, and pick the zip.
    On a Team or Enterprise plan, an admin may have turned uploads off.
-4. Say "triage this meeting" and paste a transcript.
+4. Say "triage my last meeting" if your meeting tool is connected, or "triage this meeting" and
+   paste a transcript.
 
 **Using another AI tool?** Paste this file into a project's or assistant's instructions. The steps
 work the same way.
@@ -52,10 +54,15 @@ Google Sheet) through your AI tool's connectors, and the skill reads it to catch
 writes the records you approve. Not connected? Paste your current list in with the transcript, and
 copy the approved records over by hand. Without one or the other, it can't check for duplicates.
 
+**It can fetch the transcript too.** If your meeting tool is connected (Zoom, Fathom, Granola,
+Fireflies, or Google Drive, where Google Meet saves transcripts), it finds your recent meetings and
+asks which one. No connector? Paste the transcript.
+
 ## Before you run this
 
 - **Tell people the meeting is being transcribed.** California and about ten other states require
-  consent from everyone on a recorded call. It's also just the decent thing to do.
+  consent from everyone on a recorded call. It's also just the decent thing to do. The same goes
+  for a transcript the skill fetches from your meeting tool: if you wouldn't paste it, don't fetch it.
 - **Keep sensitive data out of transcripts.** Voter-file details, donor information and anything
   about immigration status or health don't belong in an AI chat.
 - **Check your AI account's settings** for how your data is stored and whether it's used for
@@ -82,6 +89,7 @@ destinations:
   new_project:   "propose only"     # never created automatically
 assignable_people: ["Name A", "Name B"]   # only these people can own a record
 review_channel: "chat | Slack thread"
+follow_up_channel: "Slack channel | email | none"   # where the "who owes what" recap goes, after approval
 sensitive_field: "Visibility"             # optional; see the privacy rule below
 
 # Where your rules live: whatever your agents read before they act, plus the SOPs people follow.
@@ -102,9 +110,20 @@ entry: `Changes a rule: yes · Superseded by: — · Last reviewed: 2026-11-19`.
 
 ## Steps
 
-### 1. Read the transcript
-Note the meeting name, date (use today if it's missing, and say so) and participants. If any
-participant is external, say in the review that relationship or CRM logging isn't covered here.
+### 1. Find and read the transcript
+**Pasted or named:** use it.
+
+**Not given ("triage my last meeting"):** look in whatever meeting tool or drive is connected for
+transcripts from the last 7 days. Google Meet saves each one as a Google Doc titled
+`<meeting name> - <date and time> - Transcript`; Zoom, Fathom, Granola and Fireflies keep them in
+their own apps. List up to three by name and date, and ask which one. Never pick for the person:
+triaging the wrong meeting writes the wrong records. If nothing turns up, or nothing is connected,
+ask them to paste it. A link someone pastes is often the agenda, not the transcript; check the
+title before you extract.
+
+Then read the whole transcript before extracting. Note the meeting name, date (use today if it's
+missing, and say so) and participants. If any participant is external, say in the review that
+relationship or CRM logging isn't covered here.
 
 ### 2. Extract and classify
 Pull out only things that would become a real new record. Skip resolved logistics, vague "more to
@@ -120,7 +139,16 @@ come", background discussion and small talk.
 | 💡 **Idea** | A recommendation or research topic, not decided | Only keep it if it would change a workflow or a metric |
 
 Rules:
-- One item per record. Quote the transcript in the notes when wording is ambiguous.
+- One item per record.
+- **Every item shows its receipt.** Carry the transcript line it came from, with the speaker, into
+  the review and into the record's notes. A person can then check each item against what was said
+  instead of trusting the summary.
+- **Mark everything you inferred** with *(assumed)*: an owner nobody named, a date nobody said
+  ("by Friday" becomes that Friday's date, marked assumed). Never present a guess as stated.
+- **No names in the transcript** ("Speaker 2"): leave the owner blank and ask in the review. Don't
+  guess who spoke from what they said.
+- **Another language, or several:** quote the original line as the receipt, and write the record
+  in the language your team works in.
 - **Question or action? → Question.** If it has no owner and no next step, it isn't a task.
 - **High bar for decisions.** Most "we should…" agreements are directional, not decisions. When
   in doubt, attach it as context to the work it feeds instead of logging a decision.
@@ -187,10 +215,13 @@ duplicate label and its project:
 📋 Meeting → Actions: [Meeting name] ([date])
 
 ✅ Action items → Tasks (3)
-  1. Send volunteer FAQ draft — owner: Sam — project: Volunteer Relaunch — ✅ New
+  1. Send volunteer FAQ draft — owner: Sam — by Fri Oct 17 (assumed) — project: Volunteer Relaunch — ✅ New
+     > Sam: "I'll get the FAQ draft out before the weekend."
   2. Book venue for Oct 22 — owner: Ana — ⚠️ Matches "Venue for Show & Tell" (In Progress) → skip?
+     > Ana: "Still need a room for the 22nd."
 ⚡ Decisions (2)
   3. Going with the Thursday time slot — decided by: Ana, Sam — why: host availability
+     > Ana: "Thursday it is. That's the only night the hosts can all do."
   3a. New volunteers get a buddy call before their first shift — decided by: Ana — supersedes "Self-serve onboarding" (Mar 4)
 📏 Rules a decision changes (1)
   3b. Decision 3a → Volunteer handbook, "Onboarding": "New volunteers can sign up for any open shift."
@@ -204,6 +235,9 @@ duplicate label and its project:
   7. Host guide (Doc) — exists in catalog, being changed → linked to a task · ⚠️ needs approval before it goes to hosts
 🏗️ Possible new projects (not created; need your OK)
   8. "Election-night volunteer roster" looks like multi-week work
+🙋 Who owes what by the next meeting
+  Sam: 1. Volunteer FAQ draft, by Fri Oct 17 (assumed)
+  Ana: 1. Venue for Oct 22 (already tracked, reminder only)
 
 Reply `go` to write all · `skip 2,5` · `2→keep` · `4→decision` · `make project 8`
 ```
@@ -247,6 +281,22 @@ routing call if they can click through to the record.
 
 Give rule changes their own group, `📏 Rules flagged`: one line per file with the link to the edit
 (or the pull request), or to the task created in its place. If none, say `Rules: none changed.`
+
+### 7. Draft the follow-up
+Meeting notes are only half the job. The other half is making sure each person knows what they
+walked out owing. After the records are written, draft one short recap for `follow_up_channel`:
+each owner's items, by name, with dates and a link to each record. Include the time-sensitive
+duplicates from Step 3 as reminders. For example:
+
+```
+Tuesday standup, follow-ups
+Sam: volunteer FAQ draft, Fri Oct 17 → [link]
+Ana: venue for Oct 22 (already on the list) → [link]
+```
+
+**Show the draft and wait.** Post or send it only when a person says so, and only to the channel
+in the config. If `follow_up_channel` is `none`, show the draft so they can paste it themselves.
+Nothing marked confidential goes in a recap for a wider channel.
 
 ---
 
@@ -299,5 +349,5 @@ stage, approve, then write.
 
 _Built by Alex Parks for a volunteer-run political organization, 2026.
 Shared for the AI for Organizing Prize under the MIT License.
-Version 1.1 · 2026-12-08 · [What changed](CHANGELOG.md). If your copy is older, download the zip
+Version 1.2 · 2026-12-08 · [What changed](CHANGELOG.md). If your copy is older, download the zip
 again and re-upload it._
