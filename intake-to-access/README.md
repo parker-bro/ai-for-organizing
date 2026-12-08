@@ -1,6 +1,6 @@
 # Intake → Access: Automate Everything Except Judgment
 
-**Type:** Playbook · **License:** CC BY 4.0
+**Type:** Playbook: a blueprint, not software. There's nothing to install. · **License:** CC BY 4.0
 **Visual:** [Intake → Access Visuals](https://docs.google.com/presentation/d/1tL_y3qTbsalg2yBNouJ1_39k1SnZV0V-S_nxgedPSY4/edit). Lead with the "Every Path" map slide.
 
 For any flow where people apply, a person decides, and access follows: volunteers, new members, a
@@ -20,6 +20,19 @@ worked example below, in full.
    through their own link.
 3. **Access.** Grant what they joined for: tools, channels, materials or a first assignment,
    once the paperwork checks out.
+
+### If you already use Mobilize, Action Network or VAN
+
+- **Keep Mobilize for sessions.** It already handles signups, confirmations, reminders and
+  waitlists. This playbook covers what it doesn't: the approval before anyone is invited, the
+  paperwork gate, and access after a person clears them.
+- **Decide where the person record lives.** If VAN, EveryAction or Action Network is your system of
+  record, make it the one door: intake creates or matches the person there. Anything else (Airtable,
+  a sheet) holds onboarding status only, keyed to that record. Don't build a second CRM.
+- **Keep voter-file data where it is.** Don't copy it into another tool or an AI chat. Your data
+  agreements may forbid it.
+- **Texting reminders?** Automated texts need the person's prior consent under the TCPA. Ask for it
+  on the intake form.
 
 ---
 
@@ -78,6 +91,8 @@ that already owns them.
 - **Unsigned is the most common outcome, and it needs nothing from anyone.**
 
 ### Every detour has exactly one way back
+
+The timings below are defaults. Tune them to your cycle: a GOTV weekend runs in hours, not days.
 
 | What happens | What the system does |
 |---|---|
@@ -147,7 +162,7 @@ Specifics of this build:
 - **Stack:** Airtable (records, forms, interfaces), Google Calendar (host availability), Gmail,
   Slack, and small scheduled scripts run by an AI agent. The scripts are tied to that schema, so this
   shares the workflow, not the code.
-- **Status:** live since August 2026, judged on time from first submission to project match.
+- **Status:** live since August 2026.
 
 ## Other shapes it fits
 

@@ -12,8 +12,9 @@ license: MIT
 
 # Meeting → Actions
 
-Most AI notetakers stop at a summary. This skill keeps going: it turns what was said into the
-right records in your tracker, without making a mess of it.
+**Your notetaker writes first. This one checks first.** AI notetakers now push action items
+straight into your tracker, duplicates and all. This skill checks what's already there, asks before
+it writes anything, and updates the written rules a decision changes.
 
 It is built on four beliefs, each learned the hard way:
 
@@ -26,6 +27,42 @@ It is built on four beliefs, each learned the hard way:
 4. **A decision isn't done until the rules say it.** People and agents follow the written rules,
    not the decision log. A decision that only lands in the log is invisible to whoever reads the
    rules next, so the old rule keeps running.
+
+---
+
+## Get started
+
+**Install it in Claude** (works on the Free plan):
+1. Download [`meeting-to-actions.zip`](https://github.com/parker-bro/ai-for-organizing/releases/latest/download/meeting-to-actions.zip).
+   Don't use GitHub's green "Download ZIP" button: that bundles every kit, and Claude will reject it.
+2. In Claude, open **Settings → Capabilities** and turn on code execution ("Code execution and file
+   creation", or "Create and edit files"). Skills need it.
+3. Go to **Customize → Skills**, click **+**, then **Create skill → Upload a skill**, and pick the zip.
+   On a Team or Enterprise plan, an admin may have turned uploads off.
+4. Say "triage this meeting" and paste a transcript.
+
+**Using another AI tool?** Paste this file into a project's or assistant's instructions. The steps
+work the same way.
+
+**Try it in five minutes, no setup:** [`examples/maple-street-standup.md`](examples/maple-street-standup.md)
+is a made-up meeting with a made-up tracker and an answer key.
+
+**Works with whatever tracker your AI can reach.** Connect your tracker (Airtable, Asana, Notion, a
+Google Sheet) through your AI tool's connectors, and the skill reads it to catch duplicates and
+writes the records you approve. Not connected? Paste your current list in with the transcript, and
+copy the approved records over by hand. Without one or the other, it can't check for duplicates.
+
+## Before you run this
+
+- **Tell people the meeting is being transcribed.** California and about ten other states require
+  consent from everyone on a recorded call. It's also just the decent thing to do.
+- **Keep sensitive data out of transcripts.** Voter-file details, donor information and anything
+  about immigration status or health don't belong in an AI chat.
+- **Check your AI account's settings** for how your data is stored and whether it's used for
+  training, and check whether your organization allows the tool.
+- **Mark 1:1s, HR and legal meetings confidential**, or don't run the skill on them. See the
+  visibility guardrail below.
+- **Nothing is written until a person approves.** That's the design, not a setting.
 
 ---
 
@@ -49,7 +86,7 @@ sensitive_field: "Visibility"             # optional; see the privacy rule below
 
 # Where your rules live: whatever your agents read before they act, plus the SOPs people follow.
 rule_homes:
-  - "CLAUDE.md / AGENTS.md / project instructions"   # agent instructions
+  - "Your AI's standing instructions (CLAUDE.md, AGENTS.md, project instructions)"
   - "Volunteer handbook (Google Doc)"                # human-facing SOPs and runbooks
 # Columns the skill fills on every decision. Add them to your decision log once.
 decision_metadata:
@@ -261,4 +298,6 @@ stage, approve, then write.
 ---
 
 _Built by Alex Parks for a volunteer-run political organization, 2026.
-Shared for the AI for Organizing Prize under the MIT License._
+Shared for the AI for Organizing Prize under the MIT License.
+Version 1.1 · 2026-12-08 · [What changed](CHANGELOG.md). If your copy is older, download the zip
+again and re-upload it._

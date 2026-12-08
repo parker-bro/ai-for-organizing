@@ -30,9 +30,11 @@ measurability and size. See [`frameworks.md`](frameworks.md).
 
 ## Install
 
-1. Download this folder.
-2. Add it as a skill in your AI tool (in Claude: Settings → Capabilities → Skills, or drop the
-   folder into your skills directory).
+1. Download [`strategy-series.zip`](https://github.com/parker-bro/ai-for-organizing/releases/latest/download/strategy-series.zip)
+   (not GitHub's green "Download ZIP" button, which bundles every kit).
+2. In Claude, turn on code execution under Settings → Capabilities, then go to Customize → Skills →
+   **+** → Create skill → Upload a skill. In other AI tools, paste `SKILL.md` into a project's
+   instructions.
 3. Say "set up our strategy series". It will ask for anything you can link, read it, and ask only
    what it still needs.
 
