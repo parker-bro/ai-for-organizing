@@ -1,0 +1,3 @@
+name,email,phone,source,signed_up_on,stage,stage_changed_on,decider,invited_on,nudge_sent_on,booked_session,met_on,host,cleared_on,paperwork,paperwork_evidence,paperwork_signed_on,access_granted_on,reinvite_sent_on,texting_consent,notes,history
+Dana Lopez,dana@example.org,555-201-0101,Intake form,2026-11-28,Active,2026-12-04,Priya,2026-11-29,,Thu Dec 3 6pm,2026-12-03,Marcus,2026-12-03,Volunteer agreement,Own signing link,2026-12-04,2026-12-04,,yes,,2026-11-28 signed up (form)
+Tom Becker,tom.b@example.org,,Intake form,2026-12-01,Booked,2026-12-07,Priya,2026-12-02,,Thu Dec 10 6pm,,Marcus,,,,,,,no,,2026-12-01 signed up (form); 2026-12-05 signed in at canvass launch (paper)
