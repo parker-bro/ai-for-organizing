@@ -11,6 +11,8 @@ Workflows from a volunteer-run political organization, shared so other organizer
 - **Each skill works with whatever tracker or docs your AI can reach,** through its connectors, or
   with a list you paste in.
 
+Questions, or want help setting one up? Email [hello@alexparks.tv](mailto:hello@alexparks.tv).
+
 | Folder | What it is | License |
 |---|---|---|
 | [`intake-to-access/`](intake-to-access/) | **Intake → Access: Automate Everything Except Judgment.** A tool-agnostic playbook for any flow where people apply, a person decides, and access follows. Volunteer onboarding (application to a seat in your team Slack with three human clicks) is the worked example. Formerly `volunteer-onboarding/`. | CC BY 4.0 |
