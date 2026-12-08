@@ -31,9 +31,11 @@ It tells you which uses need a lawyer or a specialist to look, and it keeps the 
 
 ## Install
 
-1. Download this folder.
-2. Add it as a skill in your AI tool (in Claude: Settings → Capabilities → Skills, or drop the
-   folder into your skills directory).
+1. Download [`what-stays-human.zip`](https://github.com/parker-bro/ai-for-organizing/releases/latest/download/what-stays-human.zip)
+   (not GitHub's green "Download ZIP" button, which bundles every kit).
+2. In Claude, turn on code execution under Settings → Capabilities, then go to Customize → Skills →
+   **+** → Create skill → Upload a skill. In other AI tools, paste `SKILL.md` into a project's
+   instructions.
 3. Say "set up our AI register". It reads anything you link first, then asks only what it still
    needs.
 

@@ -2,6 +2,15 @@
 
 Workflows from a volunteer-run political organization, shared so other organizers can reuse them.
 
+**Start here**
+- **The skills** (Meeting → Actions, Strategy Series, What Stays Human) install in Claude. Download
+  one kit's zip from the [latest release](https://github.com/parker-bro/ai-for-organizing/releases/latest),
+  not GitHub's green "Download ZIP" button (that bundles every kit, and Claude will reject it). Then
+  follow the install steps in that kit's file. They work on Claude's Free plan.
+- **Intake → Access** is a playbook: read it, map it onto your own tools. Nothing to install.
+- **Each skill works with whatever tracker or docs your AI can reach,** through its connectors, or
+  with a list you paste in.
+
 | Folder | What it is | License |
 |---|---|---|
 | [`intake-to-access/`](intake-to-access/) | **Intake → Access: Automate Everything Except Judgment.** A tool-agnostic playbook for any flow where people apply, a person decides, and access follows. Volunteer onboarding (application to a seat in your team Slack with three human clicks) is the worked example. Formerly `volunteer-onboarding/`. | CC BY 4.0 |
