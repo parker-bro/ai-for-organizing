@@ -11,7 +11,7 @@
       "name": "meeting-to-actions",
       "displayName": "Meeting → Actions",
       "source": "./meeting-to-actions",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Turns a meeting transcript into records in the tracker you already use, with no duplicates, rule updates for decisions, and nothing written until a person approves.",
       "license": "MIT",
       "category": "productivity",
