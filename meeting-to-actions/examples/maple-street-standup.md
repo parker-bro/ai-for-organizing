@@ -99,5 +99,7 @@ Attendees: Dana Okafor, Marcus Bell, Priya Shah
 | 11 | Election night watch party | 🏗️ Possible new project. Proposed, not created | Never create a project automatically |
 | 12 | Podcast someday | Skipped, or at most a someday idea | High bar |
 | 13 | Jess's birthday | Skipped | Small talk |
+| 14 | Every item above | Shows the transcript line it came from, with the speaker. Any owner or date the skill worked out itself is marked *(assumed)* | Every item shows its receipt |
+| 15 | The end of the review | 🙋 Who owes what: Priya, one-pager by Friday; Marcus, no-show section (date assumed) and the room by Friday as a reminder | The follow-up is half the job |
 
 If your run misses one, that's useful: note which rule it missed before you trust it with a real meeting.
