@@ -28,3 +28,13 @@ Skip any stage your flow doesn't use. A flow with no paperwork goes from **Met**
 | **Paused** | The one re-invite is used up, or they asked for time | A person decides when to reach out again |
 
 **One automatic re-invite, ever,** across every off-ramp. After that, a person decides.
+
+## The parked stage (one)
+
+| Stage | Means | The one way back |
+|---|---|---|
+| **Dormant: not onboarded** | Never finished onboarding (an old signup list, or carried over from an old system). Final: boards leave it out | They sign up again or say they're still in. They restart at **Signed up**, on stage and status both |
+
+Park people here. Don't delete them, move them to another table or tick a box beside a stage that
+isn't true any more. The skill's [Returning people](../SKILL.md#returning-people) section has the
+rules and a check for each.
