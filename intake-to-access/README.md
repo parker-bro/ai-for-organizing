@@ -80,7 +80,10 @@ that already owns them.
 - ⛔ **Never create a person to fix a booking.** An unmatched email is usually the same person with a
   new address. A duplicate splits their history.
 - **Returning people use the same link and the same path as new ones.** A refresher never moves
-  anyone backwards: active stays active, lapsed is reactivated, history is never reset.
+  anyone backwards: active stays active, lapsed is reactivated, history is never reset. People
+  who never finished onboarding are the exception: park them at one named stage, and if they come
+  back they start at the front. The skill's [Returning people](SKILL.md#returning-people) section
+  has the rules.
 
 ### The gate checks evidence, not a checkbox
 - Every signature records how it was verified: **through their own link** (version, date and

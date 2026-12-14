@@ -75,6 +75,10 @@ system_of_record: "Where a person's record lives. If it's a CRM (VAN, EveryActio
 intake_door: "The one form that creates a person, with its link"   # e.g. your signup form
 stages: ["Signed up", "Approved", "Booked", "Met", "Paperwork", "Cleared", "Active"]  # see starter-pack/statuses.md
 off_ramps: ["Needs review", "Declined", "Missed it", "Cancelled", "Paused"]
+parked_stage: "Dormant: not onboarded"   # final stage for people who never finished; see Returning people
+keep_first_value: ["joined_on", "first_referral"]   # never overwritten by a repeat signup
+old_evidence_counts: null       # does paperwork signed in an old system count for a returner?
+                                # set true or false, and note who decided and when
 deciders: ["Name A"]            # who approves
 hosts: ["Name B", "Name C"]     # who runs the session and clicks "clear"
 send_from: "Gmail | Outlook | your email tool | drafts only"
@@ -128,6 +132,9 @@ Maple Street canvass launch · Sat Dec 5 · 9 rows
 Reply "go" to add 1–4 and log 5–6, or name the rows.
 ```
 
+A match to someone at the parked stage shows under 🔁 as "Dormant: not onboarded · restarts at
+Signed up", so the reviewer sees the restart before saying go.
+
 ### 4. On "go", and only then
 - **New people:** add them at the first stage, through your intake door if you have one. If your
   form is the only thing allowed to create a person, draft a short personal email to each with
@@ -135,6 +142,8 @@ Reply "go" to add 1–4 and log 5–6, or name the rows.
   up."), and send only what the person approves.
 - **Known people:** log the sign-in on their record as history. ⛔ Never move a known person
   backwards. An active volunteer who signs a sheet again stays active.
+- **Dormant or never-onboarded people:** they restart at the first stage, on both the stage and
+  the status field. See [Returning people](#returning-people), rule 3.
 - **Likely matches:** write nothing until a person decides. Then either link the sign-in to the
   existing record or treat it as new.
 - **Unreadable rows:** write nothing. List them so someone can fix them from memory.
@@ -148,8 +157,10 @@ Confirm what was written, with links, and the rows still waiting on a person.
 Use it weekly, or before a launch: "who's stuck in onboarding?"
 
 ### 1. Read the list
-Everyone between the first stage and Active. Leave out people parked on purpose (an old imported
-list, a paused group) and say how many you left out and why.
+Everyone between the first stage and Active. Leave out people at the parked stage
+(`Dormant: not onboarded`) and say how many you left out. If the board you're reading hides people
+some other way (a status, a word in the notes, a blank stage), say so: see
+[Returning people](#returning-people), rule 2.
 
 ### 2. Show everyone by stage and days waiting
 
@@ -187,13 +198,141 @@ repeat it. Never mark a message sent until your email tool confirms it.
 
 ---
 
+## Returning people
+
+Someone you already know signs up again. Or you finally clear out an old list of people who signed
+up and never finished. These rules keep one record per person and stop returners from vanishing.
+Each one has a check you can run.
+
+### 1. Park people. Don't delete them or move them out
+People who never finished today's onboarding (an old signup list, people carried over from a
+system you replaced) go to one named final stage: **Dormant: not onboarded**. Not deleted, not
+moved to a separate archive table, and not a checkbox sitting next to a stage that's no longer true.
+
+A separate table breaks the links to the person, their past work, your funnel reports and your
+dedupe. When they come back, they get a second record. A flag beside a wrong stage means every
+automation has to read two fields to know where someone is.
+
+**Check:** look for an archive table, a "legacy" or "inactive" checkbox, or records deleted in
+bulk. Each one should be the Dormant stage instead.
+
+### 2. Boards filter on stage, and nothing else
+The board that shows your team who needs action should decide who to show from the stage field
+alone. Makeshift filters pile up: a membership status, a magic word in the notes, a blank stage.
+Each one hides people, and the next person to touch the board can't see it.
+
+**Check:** open the board's filter and list every condition. Replace anything other than stage
+with a named stage.
+
+### 3. A returner starts at the front of today's flow
+If a Dormant or never-onboarded person signs up again, or writes back "I'm still in", put them
+where a brand-new person starts. Set the stage field and the status field. The common bug: the
+repeat-signup path only fills blank fields, so an old "Inactive" status survives the new signup,
+the board hides the person, and they sign up and vanish.
+
+People who finished onboarding and only stepped away are different. They don't restart. They get
+a re-check: confirm their details and whether their paperwork still counts (rule 6), then back to
+Active. That's why guardrail 3 still holds. Nobody who finished onboarding moves backwards.
+
+**Check:** run a test signup as a Dormant person who still has an old "Inactive" status. Both
+fields should reset, and the person should show up on the board. Then run one as an Active person
+and confirm nothing moves.
+
+### 4. The newest answer wins, and the old one is logged
+On a repeat submission, a changed answer replaces the old value. The old value stays on the
+submission record, which is the history. A blank answer never erases anything.
+
+Some fields keep their first value on purpose: the original join date (tenure), the first
+referral source (where they came from), and stage and status for people who are already active.
+A new email becomes the primary address. The old one is kept as a secondary, never deleted.
+
+**Check:** submit twice as the same person. Change one answer and leave another blank. The changed
+field updates, the blank one doesn't, the join date and referral don't, and the first submission
+still shows the old value.
+
+### 5. Dedupe by person, never by submission
+One person, one record. Each submission is its own intake row, linked to that person. A replay
+guard keyed on the submission stops the same submission from running twice, but it can't catch a
+second submission from the same person.
+
+**Check:** send two different submissions from one email. You should get one person with two
+linked intake rows. Replaying one submission twice is a different test, and passing it proves
+nothing about this one.
+
+### 6. Whether old evidence still counts is a decision
+Example: does an agreement or waiver signed in your old system count for a returner? Pick an
+answer, and write down who decided and when. Put it in the setup as a named switch
+(`old_evidence_counts`) set to that decision. Never assume it quietly, in either direction.
+
+**Check:** find the switch and the note of who decided. If either is missing, it hasn't been
+decided. Ask before the first returner reaches the paperwork stage.
+
+### 7. One person, many cycles
+For people who come back each cycle (candidates, a seasonal cohort, a yearly program), the person
+record stays the same and each cycle gets its own record. Restarting means a new cycle record,
+which starts at the front on its own. Close every past cycle at a final phase so it drops off the
+boards. Don't leave the phase blank.
+
+**Check:** filter to past cycles. Every one should show a final phase.
+
+### 8. Read the triggers before a bulk park
+Before you move hundreds of records to a new stage or phase, list every automation that watches
+that field and the values it fires on. Say one seeds a checklist when a record reaches either of
+two late phases, but not the final one. Writing the final phase directly is safe. Stepping each
+record through the phases in between fires it once per record.
+
+**Check:** write the list down before the move: automation, field, values it fires on, and whether
+your move passes through them. Write the final value in one step, and try it on two or three
+records first.
+
+### 9. Each parked record says why it moved
+Put one dated line at the top of the record's notes: what it was before, the rule that moved it,
+and who approved it. Old notes stay below it. Anyone who opens the record can see why it moved
+without hunting for a change log.
+
+```
+Dec 13 · was Approved / Inactive · parked as Dormant: never finished onboarding · approved by Dana
+```
+
+**Check:** open three parked records at random. Each starts with that line.
+
+### 10. After a park, account for everyone left on the board
+Count the board before and after. List the cards still there and sort them into groups, such as
+"new, waiting on us" and "invited, waiting on them". The cleanup isn't done until every card left
+has a reason to be there.
+
+**Check:** a before count, an after count, and a group for every remaining card. A card with no
+group is the next bug.
+
+---
+
+## Reporting
+
+### Parking people moves your numbers. Say so
+If a funnel number counts by status, parking people changes it. Say so on the next report, for
+example: "Fewer people in onboarding this week because we parked people who never finished, not
+because anyone dropped out." Otherwise a cleanup reads as a drop.
+
+**Check:** the first report after a park carries that line.
+
+### Old activity data points the way. It doesn't set deadlines
+Counts taken from old records (join dates, stage history) can guide a decision. They don't set a
+gate or a deadline on their own. Every time you use them, give the source, how many rows, and how
+many values were blank.
+
+**Check:** every number from old records has those three next to it.
+
+---
+
 ## Guardrails (each one exists because breaking it once cost someone a record, a booking or a seat)
 
 1. **The click is the judgment.** Never approve, clear, decline or mark attendance for anyone.
    Those are a decider's or a host's clicks.
 2. **Never create a person to fix a match.** An unmatched email is usually the same person with a
    new address.
-3. **Never move a known person backwards.** A repeat signup is history, not a reset.
+3. **Never move a known person backwards.** A repeat signup is history, not a reset. The one
+   exception is someone who never finished onboarding: they restart at the front (Returning
+   people, rule 3).
 4. **One automatic re-invite, ever.** Then a person decides.
 5. **Never mark a message sent until the email tool confirms it.**
 6. **Freeze before your busiest weeks.** No changes to the setup right before a launch or an
