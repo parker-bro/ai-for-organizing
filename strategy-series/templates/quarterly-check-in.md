@@ -18,6 +18,10 @@ meetings](../guides/agenda-types.md).
 ## Decisions (three an hour, at most)
 1. <a KR at risk: keep, change, or drop>
 
+## Live gate, 10 minutes
+Run the [live gate](../close-out/live-gate.md) grid alone: owner, KR definitions, cadence and
+escalation, runbooks, kill criteria. Gaps become tasks.
+
 ## Builds (if you use the build-return add-on)
 | Build | Net hours a week | Keep? |
 ```

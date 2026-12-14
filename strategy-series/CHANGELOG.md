@@ -13,8 +13,13 @@ The kit now runs by hand. The AI skill is an optional add-on that drafts into th
 - **Plan output.** Setup asks `goals` or `plan`. `plan` runs the same series and wraps the goals in a
   short packet: strategic frame, the goals as year one, budget, situation analysis, plus governance and
   stakeholder input as add-ons. A menu of formats per part, `Feeds plan` tags during the series, a
-  top-down drafting order, budget adapters with a reconcile check, a feedback register, and update
+  top-down drafting order, budget adapters with a reconcile check shared with close-out, and update
   mode for next year.
+- **Close-out**, the last step in both outputs: stakeholder input with a feedback register
+  (`incorporated · partly · declined (reason) · open`), a Series report tab, charters for surviving
+  programs (data in the sheet, prose in the doc), a five-check live gate whose gaps become tasks,
+  people-and-money reconciliation that blocks completion, one review, and a hand-off (cycle folder,
+  Where to start, stakeholder outcome piece). Next year starts from what it wrote.
 - **Two fictional worked examples:** one with every template filled in (output `goals`), one through the
   whole plan packet (output `plan`).
 - **New rules:** one source of truth per level (itinerary, agenda, calendar) · no clock times · series
@@ -25,7 +30,8 @@ The kit now runs by hand. The AI skill is an optional add-on that drafts into th
   (it used to stay open). The rule line is now "Only bring the room what needs the room."
 - **Changed:** the AI profile shrinks to config; sessions and decision rights live in the itinerary.
 - **Renamed:** the mode that lays out sessions is now `sessions` (it was `plan`). "Plan" now means only
-  the plan output; the goals doc's draft is "v1", and the announcement is "goals on a page".
+  the plan output; the goals doc's draft is "v1", and "goals on a page" is the doc form of the stakeholder outcome
+  piece. "Not-doing list" is now "won't-do list".
 
 ## 1.0 · 2026-11-22
 - First public version: an AI skill with setup, plan, intake, build, wrap and goals modes.

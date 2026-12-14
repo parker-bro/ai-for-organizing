@@ -16,14 +16,14 @@ one numbered list; write on "go".
 Run in order:
 
 1. **Coverage.** Every series goal that says "produce next year's goals" is served; every candidate key result
-   is either a unit, a watched measure, or on the not-doing list with a reason.
+   is either a unit, a watched measure, or on the won't-do list with a reason.
 2. **Quality test** on every unit; show before and after.
 3. **Measurability:** `KR | target | baseline | measurable today? | hole → fix`. A unit that can't be
    measured can't be locked as it stands.
 4. **Rank, then apply the limits.** Over the limit goes to `cut_to`, each naming the goal it would
    have served. Show the ranking.
 5. **Owners.** One per unit, from the itinerary's deciders.
-6. **Not-doing list.** The portfolio cuts happen here, at the end of the series, never mid-series.
+6. **Won't-do list.** The portfolio cuts happen here, at the end of the series, never mid-series.
 7. **Edit pass.**
 
 **Output `plan`:** draft top-down instead, so the goals sit inside the arc: arc → theory of change →

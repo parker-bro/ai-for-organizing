@@ -6,6 +6,11 @@ ask only about the gaps**, but never guess the series goals for them.
 
 ## Step 1: Read what already exists
 
+**If there was a series last year, read close-out's outputs first, in this order:** every live charter
+against reality (owner changed, key result with no data, kill criterion hit, dead runbook link), the
+Series report, then the feedback register's dispositions. Their flags are the first agenda candidates.
+
+
 Ask once for anything the facilitator can link or paste: last period's plan, a strategy memo, the
 planning calendar, the tracker. Read all of it before asking a question. Fill what you can of the
 logistics and mark each value **found** (with where) or **guessed**.
@@ -29,12 +34,12 @@ never offer a standard set, and never fill one in from another organization.
 
 ## Step 3: Logistics, with guesses
 
-One message, at most seven questions, each with your best guess so they can say "yes":
+One message, at most eight questions, each with your best guess so they can say "yes":
 
 1. What period do the goals cover? *(Guess: next calendar year.)*
 2. **Who decides, who blesses and who is consulted, per series goal?** One name decides.
 3. **What's the lock ladder?** Who sees the goals after the team: an advisory panel, a board, a funder?
-   *(Guess: draft for review → locked for the leadership team → final.)*
+   *(Guess: draft for review → locked for the leadership team → locked for the stakeholder round → final.)*
 4. **Will every session be recorded, and has everyone agreed?** See
    [`../guides/recording-and-consent.md`](../guides/recording-and-consent.md). If not, who takes notes?
 5. What goal format? Offer the "Picking one" table in [`../frameworks.md`](../frameworks.md) with your
@@ -44,6 +49,8 @@ One message, at most seven questions, each with your best guess so they can say 
    for readers outside the room (advisors, a board, funders), with the goals as year one. *(Default:
    `goals`.)* See [`../plan/README.md`](../plan/README.md). With `plan`, pick a format per packet part
    from [`../plan/menu.md`](../plan/menu.md) and write the plan-inputs rows into the itinerary.
+8. **Who counts as a stakeholder?** Advisors, a board, members, funders, staff: which groups read the
+   locked draft and get asked for input. *(Guess: the board and the full team.)*
 
 ## Step 4: Custom framework (only if they have their own format)
 

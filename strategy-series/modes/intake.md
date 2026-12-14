@@ -8,6 +8,10 @@ Run it at the start of the series, and before each session's prep (T-7).
 
 ## Step 1: Read the scope
 
+**At the start of a new series, read last year's close-out first:** live charters against reality,
+the Series report, then the register's dispositions. Each flag becomes an inbox item.
+
+
 From `homes.tracker`, list every project or workstream live in the period. Add every item in
 "Proposed for the series". If the tracker can't be read, ask for a pasted list and say the result is
 **partial**.

@@ -10,6 +10,11 @@ For teams that live in a spreadsheet (Google Sheets or Excel) and don't want doc
 | `Scoreboard` | A pivot of minutes and status by series goal, read from the session tabs |
 | `Goals` | Key results and the measurability table |
 | `Wraps` | One row per ask per session: verdict, owner, by, quote |
+| `Budget` | The budget page's sheet: line, program, year, planned, source, owning role |
+| `Roles` | Role, capacity, committed, target |
+| `Programs` | One row per chartered program: close-out's structured fields |
+| `Register` | The feedback register |
+| `Tasks` | Live-gate gaps, if you have no tracker |
 
 ## Watch for
 

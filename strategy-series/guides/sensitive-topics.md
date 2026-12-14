@@ -12,6 +12,11 @@ honest strategy series. Decide where they live before they come up.
 | "We need to talk about capacity" as a topic | What anyone said about their own capacity |
 | A decision and its owner | The disagreement behind it, if it was personal |
 
+## Capacity checks
+
+Close-out's reconciliation compares each role's committed hours with what the person in it has. The
+facilitator runs that comparison in private notes; shared outputs show only pass or flag.
+
 ## The plan packet
 
 With output `plan`, the packet goes to people outside the room. It carries role-level hours and money

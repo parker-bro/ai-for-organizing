@@ -7,10 +7,10 @@ description: >-
   (sort answers into series goals and candidate key results, write the itinerary), sessions (lay
   out the sessions), intake (room test on everything in scope), build (agenda, context cards, slide
   beats), wrap (one verdict per ask from the transcript), goals (draft and test the goals in any
-  format), plan (wrap the goals in a packet for outside readers) and update (roll last year's plan
-  forward). Use for "set up our strategy series", "sort the inbox", "what needs the room", "build
+  format), plan (a packet for outside readers), close-out (register, charters, live gate,
+  reconciliation, hand-off) and update (roll the plan forward). Use for "set up our strategy series", "sort the inbox", "what needs the room", "build
   the agenda for session 2", "wrap the strategy session", "draft our goals", "check our OKRs",
-  "build the plan packet" or "update last year's plan".
+  "build the plan packet", "close out the series" or "update last year's plan".
 license: MIT
 ---
 
@@ -49,6 +49,7 @@ It's built on five beliefs, each learned by running a real series:
 | **wrap** | Within 24 hours of each session | [`modes/wrap.md`](modes/wrap.md) |
 | **goals** | After each wrap (small writes), and once for v1 | [`modes/goals.md`](modes/goals.md) |
 | **plan** | Output `plan` only: after the final session, assemble the packet | [`modes/plan.md`](modes/plan.md) |
+| **close-out** | Stakeholder input (the register), then after the final goals doc | [`modes/close-out.md`](modes/close-out.md) |
 | **update** | Output `plan` only: at next year's setup | [`modes/update.md`](modes/update.md) |
 
 Read only the mode file you need, plus this file. If the ask doesn't name a mode, pick one from the

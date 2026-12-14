@@ -21,7 +21,7 @@ the room "probably agreed".
 | **Off-agenda** | Goes to "Proposed for the series" as a proposal. Not booked |
 
 Rules: quote the moment for every decision; flag any decision that contradicts an earlier one or the
-not-doing list; "take it async" becomes In writing with a proposal, a default and a date, or it's not
+won't-do list; "take it async" becomes In writing with a proposal, a default and a date, or it's not
 reached.
 
 ## Step 3: Agreeing vs owning

@@ -23,7 +23,8 @@ and drop at other sizes.
 | Recorder | Record and transcribe yourself | Record; the wrap comes from the transcript | A second person, or the transcript |
 | Deck | Skip it; the agenda and overview are enough | Discussion starters only | All four masters |
 | Capture grid | Skip; write the wrap from the recording | Optional | Yes |
-| Keep always | Itinerary, series goals, goals doc, a not-doing list | Plus the agenda and wrap | Everything |
+| Close-out | One charter per program, the gate and reconciliation still apply; skip the deck for the outcome piece | Full | Full |
+| Keep always | Itinerary, series goals, goals doc, a won't-do list | Plus the agenda and wrap | Everything |
 
 For more than about 10 people in the room, split the decisions into smaller rooms and bring only the
 results to the full group.

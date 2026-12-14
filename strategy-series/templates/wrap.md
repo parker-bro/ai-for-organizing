@@ -33,7 +33,7 @@ Deprioritized by default. Carried only if someone spoke up for it.
 
 ## Queued
 - Goals doc: <changes to key results, targets, owners>
-- Not-doing list: <only at the end-of-series pass; mid-series, "dropped" here means dropped from this session>
+- Won't-do list: <only at the end-of-series pass; mid-series, "dropped" here means dropped from this session>
 - Inbox: <new punts, for the room test>
 - Scoreboard: <minutes per series goal from this session>
 ```

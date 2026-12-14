@@ -12,6 +12,7 @@ The kit maps onto Notion with no add-ons.
 | Goals doc | One page; key results as a database so the measurability table is a view |
 | Deck | Notion isn't a slide tool. Keep the masters in Google Slides, or present the agenda page in full screen |
 | Overview | An embedded image or a board view |
+| Programs, Register, Roles | Databases; a charter is a page linked from its Programs row, never a copy of it |
 
 ## Watch for
 

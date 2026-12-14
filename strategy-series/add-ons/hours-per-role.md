@@ -7,8 +7,8 @@ a week:
 |---|---|---|---|---|
 | <role, not a name> | Actually worked now | The year ahead, on money you already have | The funded aspiration | <the funding, hire or change it needs> |
 
-With output `plan`, the budget's reconcile check reads Committed here (hours needed vs hours
-committed).
+Close-out's reconciliation needs only the core `Roles` tab (capacity, committed, target). This add-on
+adds Today and the investment case on top of it.
 
 **Target minus Committed, summed across roles, is the investment case:** the hours a budget, a raise or
 a grant would buy.

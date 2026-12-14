@@ -1,6 +1,8 @@
 # Update mode: next year's plan
 
-Run it at next year's setup, when the output is `plan`.
+Run it at next year's setup, when the output is `plan`, after the reads every series starts with:
+live charters against reality, the Series report, then the register's dispositions
+([`../close-out/README.md`](../close-out/README.md#how-it-repeats)).
 
 1. **Roll the arc forward.** Year two becomes year one; add a new final year.
 2. **Re-run the situation analysis in the same format,** and mark what moved since last year.

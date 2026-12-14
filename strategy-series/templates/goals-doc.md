@@ -6,7 +6,7 @@ session. v1 and the final goals are this same doc at different lock rungs. Edit 
 make a "v2" copy.
 
 The default format is OKRs. For goals and KPIs, Rocks, OGSM, V2MOM or your own template, the columns
-change but the measurability table and the not-doing list stay (see [frameworks.md](../frameworks.md)).
+change but the measurability table and the won't-do list stay (see [frameworks.md](../frameworks.md)).
 
 Google default: one Google Doc.
 
@@ -33,8 +33,12 @@ Rung: <draft for review / locked for <audience> / final> · Owner: <facilitator>
 Cut key results become numbers you watch.
 | Measure | Why not a KR | Measurable? |
 
-## Not doing this period
+## Won't do this period
 | What | Which goal it didn't move | Decided in |
+
+## Series report (its own tab)
+Written at close-out: cuts, tradeoffs, deferred bets, decisions with no other home.
+See close-out/series-report.md.
 
 ## Earlier content
 Anything replaced, dated, newest first.
@@ -49,5 +53,5 @@ Anything replaced, dated, newest first.
 - **Never invent a baseline.** No source means `none yet`, and the measurability table catches it.
 - **A key result that can't be measured can't be locked as it stands.** Fix it first.
 - **Every key result names where it came from:** the session and the ask.
-- **The not-doing list is part of the goals.** A goals doc without one isn't finished. Portfolio cuts land
+- **The won't-do list is part of the goals.** A goals doc without one isn't finished. Portfolio cuts land
   here, at the end of the series, not mid-series.

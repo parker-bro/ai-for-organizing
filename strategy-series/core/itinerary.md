@@ -26,9 +26,13 @@ Inputs to the goals, not goals of the series. Each one gets tested in the goals 
 |---|---|---|
 | <"Reach 150 members"> | <name> | goals doc, measurability table |
 
+## Stakeholders
+Who reads the locked draft and is asked for input: <advisors, a board, members, funders, staff>, and who
+in each group.
+
 ## Lock ladder
 Every rung names who it's locked for. The next rung's meeting is on the calendar before a lock happens.
-draft for review → locked for <audience, e.g. the leadership team> → locked for <e.g. the board> → final
+draft for review → locked for <audience, e.g. the leadership team> → locked for the stakeholder round → final
 
 ## Sessions
 | # | Session question | Minutes | Owner | Moves | Reaches rung | Agenda |

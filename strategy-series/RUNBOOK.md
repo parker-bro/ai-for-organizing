@@ -28,14 +28,15 @@ notes are built from them, or are working surfaces you throw away.
 | 3. Sessions | Before invites go out | Lay out the sessions: minutes, owner, which series goal each moves. Put the hardest, least comfortable topic first. Set the v1 date, with the final session at least a week after it. Freeze the kit. Send the invites | Sessions in the itinerary, invites on the calendar |
 | 4. Each working session | See the loop below | Prep, run, wrap. Any topic that produces a plan input is tagged `Feeds plan: <part>` | One wrap per session |
 | 5. v1 | After the last working session | The facilitator drafts [v1 of the goals](templates/v1.md) and shares it for comments, with a deadline. Output `plan`: draft top-down, in the [drafting order](plan/README.md#drafting-order), so the goals sit inside the arc | v1 with comments |
-| 6. Final session | At least a week after v1 | Work the comments. No new topics | The goals, at the last rung the team owns. Output `goals` goes straight to phase 9 |
-| 7. Plan packet | Output `plan` only, within a week | [Finish the packet](plan/README.md) around the final goals: link the goals doc, reconcile the budget, rewrite the frame last | The packet, locked for the stakeholder round |
-| 8. Stakeholder round | Output `plan` only | Outside readers comment. Every comment goes in the feedback register with a disposition | Final goals and final packet, with a "you said, we changed" page |
-| 9. After the lock | Within a week, then every quarter | Output `goals`: send [goals on a page](templates/goals-on-a-page.md). Output `plan`: send the packet. Hold a [quarterly check-in](templates/quarterly-check-in.md) against the key results | Goals people can find, and a check-in on the calendar |
-| 10. Retro | Within 2 weeks of the lock | [What to keep and what to change](templates/retro.md). It opens next year's setup; with output `plan`, so does [update mode](plan/update.md) | Notes for next year |
+| 6. Final session | At least a week after v1 | Work the team's comments. No new topics | The goals, locked for the stakeholder round |
+| 7. Plan packet | Output Goals + plan packet only, within a week | [Finish the packet](plan/README.md) around the goals: link the goals doc, reconcile the budget, rewrite the frame last | The packet, locked for the stakeholder round |
+| 8. Stakeholder input | One or more rounds | Send the locked draft with specific questions. Log every point in the [feedback register](close-out/stakeholder-input.md) with a disposition | Stakeholder input closed; the final goals doc (and final packet) |
+| 9. Close-out | When the facilitator says the goals doc is final | [Close-out](close-out/README.md): Series report, charters, live gate, people-and-money reconciliation, one review, then hand off | Programs someone else could run; the cycle folder; Where to start; the stakeholder outcome piece |
+| 10. Retro | Within 2 weeks of close-out | [How the series ran](templates/retro.md). Then a [quarterly check-in](templates/quarterly-check-in.md) against the key results | Notes that open next year's setup |
 
 **Goals or plan?** Setup asks once. `goals` (the default) ends with the final goals doc. `plan` runs the
-same series and wraps the goals in a short packet for readers who weren't in the room: advisors, board
+same series and wraps the goals in a short packet for readers who weren't in the room (shown as
+**Goals + plan packet**): advisors, board
 members, funders. The goals are year one of the plan. It's not a second process.
 
 ## The loop for each working session
@@ -74,6 +75,8 @@ can't be recorded says so at the open, and someone takes notes.
 
 ## Running the next series
 
-Freeze the kit before session 1 and change it only between series. Write the itinerary and series goals
-before any agenda. Put the hardest, least comfortable topic first, in the series and in each session.
+Freeze the kit before session 1 and change it only between series. Start from what close-out wrote,
+not from memory: read every live charter against reality, then the Series report, then the register's
+dispositions; those flags are the first agenda candidates. Write the itinerary and series goals before
+any agenda. Put the hardest, least comfortable topic first, in the series and in each session.
 One owner per session.

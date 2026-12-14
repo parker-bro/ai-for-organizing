@@ -160,4 +160,4 @@ Rung: draft for review · Owner: Sam
 | KR1 | 2 or fewer | 7 of 19 | partly | The tracker logs hours but not freelancer cost per job → add a freelancer cost column by Jan 31 |
 | KR2 | 67% | none yet | no | Nobody tags repeat clients → tag them in the CRM from January, and set the baseline at Q1's check-in |
 
-**Not doing in 2027:** one-day fixed-fee shoots, so we can make fixed-fee work pay (O1).
+**Won't do in 2027:** one-day fixed-fee shoots, so we can make fixed-fee work pay (O1).

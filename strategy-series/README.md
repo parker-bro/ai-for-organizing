@@ -19,6 +19,7 @@ Nothing has to be installed. The AI assistant is an optional add-on.
 ## Pick your pieces
 
 Use one piece or all of them. The full kit is the agenda, the deck, the overview and the capture grid.
+Every series ends with [stakeholder input](close-out/stakeholder-input.md) and [close-out](close-out/README.md).
 
 | Piece | What it's for | Works alone? |
 |---|---|---|
@@ -29,6 +30,9 @@ Use one piece or all of them. The full kit is the agenda, the deck, the overview
 | [Deck](core/deck.md) | Four slide types, one master each | Yes |
 | [Overview visual](core/overview-visual.md) | The big picture the room works from | With an itinerary or agenda |
 | [Capture grid](core/capture-grid.md) | Where answers are logged, off-screen | With an agenda |
+
+**Close-out:** [the last step](close-out/README.md): ratified isn't runnable. A Series report,
+charters for surviving programs, a live gate, a people-and-money check, and a hand-off.
 
 **Templates:** [goals doc](templates/goals-doc.md) (OKRs and a measurability table) · [pre-read](templates/pre-read.md) ·
 [wrap](templates/wrap.md) · [v1](templates/v1.md) · [goals on a page](templates/goals-on-a-page.md) ·

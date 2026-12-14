@@ -30,8 +30,9 @@ Four parts, fixed. Each one is a page or two, and each has a [menu](menu.md) of 
 | Budget | 1 page | [budget.md](budget.md) |
 | Situation analysis | 1-page appendix | [situation.md](situation.md) |
 
-Add-ons: [governance](governance.md) · [stakeholder input](stakeholder-input.md). The packet also
-carries the [feedback register](feedback-register.md) once the stakeholder round starts.
+Add-ons: [governance](governance.md) · [stakeholder input](stakeholder-input.md). The feedback
+register isn't in the packet: [close-out](../close-out/stakeholder-input.md) owns it, and the final
+packet reads from it.
 
 ## Gathered during the series
 
@@ -57,12 +58,13 @@ written around the goals afterward:
 
 ## One end-of-series path
 
-sessions → v1 (goals, and the packet drafted top-down) → final session → packet finished →
-`locked for the stakeholder round` → comments into the feedback register → final goals and final
-packet, with a "you said, we changed" page.
+The same path as output Goals, with the packet added: sessions → v1 (goals, and the packet drafted
+top-down) → final session → packet finished → `locked for the stakeholder round` →
+[stakeholder input](../close-out/stakeholder-input.md) (one or more rounds) → final goals doc and final
+packet → [close-out](../close-out/README.md) → retro.
 
-**A seam to know about:** the register would normally belong to a close-out step that ends the series.
-This kit doesn't have one yet, so the register lives in the packet as a simple table.
+The final packet, with its "you said, we did" page read from the register, is the stakeholder outcome
+piece. Close-out doesn't make a second one.
 
 ## Next year
 

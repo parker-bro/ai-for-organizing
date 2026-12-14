@@ -1,6 +1,7 @@
 # Template: series retro
 
-**Within 2 weeks of the lock.** It looks at how the series ran, not at the goals. Its output opens next
+**Within 2 weeks of close-out.** It looks at *how* the series ran. *What* was decided lives in the
+Series report. Its output opens next
 year's setup.
 
 Google default: a Google Doc, kept beside the itinerary.
