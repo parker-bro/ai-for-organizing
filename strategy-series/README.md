@@ -1,52 +1,78 @@
 # Strategy Series
 
-A goal planner for the person running a team's or organization's planning. Point it at any unit,
-from one department to a whole portfolio, and it runs the series end to end: from the first look at
-everything on your plate to a full set of goals your leaders agree to, on schedule.
+A kit for running a planning series: several sessions over a few weeks, from the first goals
+conversation to goals your leaders lock in the last one, or a full plan built around them. Point it at any unit, from one team to a
+whole organization.
 
-**Nothing in scope gets ignored, and only a few things get chosen.**
+**Only bring the room what needs the room.**
 
-It's built for the facilitator, not as an agent for the whole team. It works before and after each
-session, never live in the room. It proposes; a person approves.
-Nothing is written, sent or booked until someone says "go".
+It runs by hand, in the tools you already use. Google Docs, Slides and Sheets are the default; there
+are notes for [Notion](adapters/notion.md) and for [running it all from one spreadsheet](adapters/sheets-only.md).
+Nothing has to be installed. The AI assistant is an optional add-on.
 
-## What it does
+## Start here
 
-| Mode | When you use it | What you get |
+1. Read the one-page [runbook](RUNBOOK.md).
+2. Read the [room test](room-test.md). It decides what a session spends its minutes on.
+3. Copy the [itinerary](core/itinerary.md) into a doc and fill in your series goals.
+
+## Pick your pieces
+
+Use one piece or all of them. The full kit is the agenda, the deck, the overview and the capture grid.
+Every series ends with [stakeholder input](close-out/stakeholder-input.md) and [close-out](close-out/README.md).
+
+| Piece | What it's for | Works alone? |
 |---|---|---|
-| **setup** | Once, at the start | A short interview (it reads what you already have first) and a series profile every other mode reads |
-| **plan** | After setup | A session calendar with prep blocks and pre-read dates |
-| **intake** | Start of the series, and before each session | Every live project matched to where it gets decided, with the gaps first |
-| **build** | Before each session | The agenda and the deck outline, built around written asks |
-| **wrap** | After each session | One verdict for every ask, an owner for every decision, and the changes queued |
-| **goals** | After each wrap, and once at the end | The goals, drafted and pressure-tested in your format |
+| [Runbook](RUNBOOK.md) | The series on one page: phases, roles, lead times | Yes |
+| [Room test](room-test.md) | Four questions that keep decisions out of the room when they don't need it | Yes |
+| [Itinerary](core/itinerary.md) | The source of truth for the series: goals, decision rights, sessions, inbox | Yes |
+| [Session agenda](core/session-agenda.md) | One screen per session, with a context card per topic | Yes |
+| [Deck](core/deck.md) | Four slide types, one master each | Yes |
+| [Overview visual](core/overview-visual.md) | The big picture the room works from | With an itinerary or agenda |
+| [Capture grid](core/capture-grid.md) | Where answers are logged, off-screen | With an agenda |
 
-## Any goal format
+**Close-out:** [the last step](close-out/README.md): ratified isn't runnable. A Series report,
+charters for surviving programs, a live gate, a people-and-money check, and a hand-off.
 
-OKRs, goals and KPIs, Rocks, OGSM, V2MOM, or your own template. Setup recommends one if you don't
-have one, or builds an adapter from the template you already use. Every mode drives your format the
-same way: each session feeds it, each wrap writes to it, and the final pass tests it for quality,
-measurability and size. See [`frameworks.md`](frameworks.md).
+**Templates:** [goals doc](templates/goals-doc.md) (OKRs and a measurability table) · [pre-read](templates/pre-read.md) ·
+[wrap](templates/wrap.md) · [v1](templates/v1.md) · [goals on a page](templates/goals-on-a-page.md) ·
+[quarterly check-in](templates/quarterly-check-in.md) · [retro](templates/retro.md)
 
-## Install
+**Guides:** [facilitator guide](guides/facilitator-guide.md) · [rules for every agenda type](guides/agenda-types.md) ·
+[recording and consent](guides/recording-and-consent.md) · [sensitive topics](guides/sensitive-topics.md) ·
+[scale knobs](guides/scale-knobs.md)
+
+## Goals or plan
+
+**Goals are year one of a plan.** By default the series ends with the final goals doc. If people
+outside the room (advisors, a board, funders) need the why and the where, choose the `plan` output: the
+same series, plus a short [plan packet](plan/README.md) around the goals. Four parts: a 2-page strategic
+frame, the goals as year one, a 1-page budget and a 1-page situation analysis, each with a
+[menu](plan/menu.md) of formats.
+
+**Worked examples:** [Northlight Studio](example/northlight-2027.md), a made-up 12-person studio, with
+every template filled in (output `goals`). [Eastside Tool Library](example/eastside-tool-library.md), a
+made-up volunteer-run nonprofit, through the whole plan packet (output `plan`).
+
+**Goal formats:** OKRs by default, or goals and KPIs, Rocks, OGSM, V2MOM or your own template. See
+[frameworks.md](frameworks.md).
+
+## Add-ons (optional)
+
+| Add-on | What it does |
+|---|---|
+| [AI assistant](SKILL.md) | Drafts setup, agendas, slide beats, wraps, v1 and the plan packet from the same templates. Proposes; a person approves |
+| [Inbox from meeting notes](add-ons/inbox-from-meeting-notes.md) | Catches "take it to the strategy session" punts |
+| [Build-return line](add-ons/build-return-line.md) | Tests whether a tool your team builds buys back time |
+| [Three hour numbers per role](add-ons/hours-per-role.md) | Separates the hours you work, can afford, and want |
+
+### Installing the AI assistant
 
 1. Download [`strategy-series.zip`](https://github.com/parker-bro/ai-for-organizing/releases/latest/download/strategy-series.zip)
    (not GitHub's green "Download ZIP" button, which bundles every kit).
 2. In Claude, turn on code execution under Settings → Capabilities, then go to Customize → Skills →
    **+** → Create skill → Upload a skill. In other AI tools, paste `SKILL.md` into a project's
    instructions.
-3. Say "set up our strategy series". It will ask for anything you can link, read it, and ask only
-   what it still needs.
+3. Say "set up our strategy series".
 
-It works with whatever you already use: any doc tool, any tracker, or plain notes. Connecting your
-docs and tracker makes it faster, not different.
-
-## Files
-
-- [`SKILL.md`](SKILL.md) — the beliefs, the profile, the guardrails and the edit pass
-- [`frameworks.md`](frameworks.md) — the goal formats, as eight slots each
-- [`modes/`](modes/) — one file per mode
-- [`profile-example.yaml`](profile-example.yaml) — a filled example profile (made up)
-
-Built by Alex Parks from a planning series he runs for a volunteer-run organization.
-MIT License.
+Built by Alex Parks from planning series he has run. MIT License. What changed: [CHANGELOG.md](CHANGELOG.md).

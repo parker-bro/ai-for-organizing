@@ -1,99 +1,61 @@
 # Mode: build
 
-**What it does:** writes one session's agenda and its deck outline, from the profile, the intake
-results and the last wrap. The agenda and deck are built together, because they must use the same
-words for every topic.
+**What it does:** drafts one session's agenda ([`../core/session-agenda.md`](../core/session-agenda.md)),
+its context cards and its slide beats ([`../core/deck.md`](../core/deck.md)), for that session's owner.
 
-Works in any tool: a Google Doc and Slides, Notion, Word and PowerPoint, or plain markdown. The
-rules are about content and order, not formatting.
+## Step 1: Gather
 
-## Step 1 — Gather
+Read, in this order: the itinerary (this session's question, minutes, owner, series goals, rung), the
+intake results for this session, the last wrap (not reached items someone spoke up for, deferred
+items, off-agenda punts), the goals doc, and the existing agenda doc (edit it in place).
 
-Read, in this order:
-1. The profile: the session's `covers`, `minutes`, `standing_goals`, `goal_framework`.
-2. The last wrap, if there is one: anything ⏸ deferred to this session, ⬜ not reached, and asks
-   carried two or more times.
-3. The intake results for this session's themes: every item marked `gap` or `homed (thin)`.
-4. The goals doc: the units this session is meant to set or change (the framework's `asks_feed`).
-5. The existing agenda doc, if there is one. Edit it in place.
+## Step 2: Room test, then cap
 
-## Step 2 — Write the asks first
+1. Run the room test on every candidate topic. Only Room items that are ready get minutes.
+2. Cap at **three decisions an hour**. The fourth and later go to writing with a proposal, a default
+   and a date, on the Reference tab.
+3. Order: `Silent read + hard-stop check · 10` first (sessions over 30 minutes), then the **hardest,
+   least comfortable topic**, then the rest. Rank to decide what's above the cut line; order what's
+   kept hardest first.
 
-Before any agenda row exists, write each topic as one **ask**. An ask has:
+## Step 3: Each topic
 
-```
-DECISION NEEDED: <the question, open enough to make the decider think>
-Who decides: <a name from decision_makers>
-Options: <2 or 3, each one line>
-Recommendation: <the drafter's pick, and why in one line>
-Default if no answer: <what happens if the room doesn't get to it>
-Decided by: <date>
-```
+- **The one question,** open enough to make the decider think.
+- **Lettered output** it feeds and **series goal** it moves.
+- **The proposed answer and options** go on Reference, behind the card.
+- **`Feeds plan: <part>`** if the output is `plan` and the topic produces a packet input.
+- **The context card, written last:** `WHY NOW` (one sentence) and `THE FACT` (one number, source,
+  date), at most 40 words. Rewrite it whenever the question changes.
 
-Use `ACTION NEEDED:` instead when the room only has to assign or approve work, not choose.
+**Plan-inputs check (output `plan`):** read the itinerary's plan-inputs rows. Flag any part whose
+gathering session has passed with no input, or that has no session left at all, and propose where it
+goes.
 
-**If you can't write the options, the topic isn't ready.** Call it a discussion, give it a minutes
-cap, and say what it would take to become a decision next time.
+## Step 4: The agenda
 
-Topics with nothing to decide are **passive**: four or five bullets and a `WHAT'S NEXT:` line. They
-go in the pre-read, not on the agenda, unless the room has to react to them.
+Fill the run sheet (Tab 1) and Reference (Tab 2) from the template. Tab 1 fits on one screen. Header:
+`<N> min · time per the calendar invite`. One row points to the grab bag. Cut topics go on Reference
+with where they went.
 
-## Step 3 — Rank, then cut
+## Step 5: Slide beats
 
-1. Test every ask against the standing goals. One that moves none is tested once more: is it a
-   **repeatable** thing the org does every period, or a **one-off**? A one-off that moves no goal
-   goes to the not-doing list with that reason, not on the agenda.
-2. Rank what's left by how much it moves a standing goal, and how much later work waits on it.
-3. Budget the minutes, starting with a fixed opening row: **"Catch-up and hard-stop check · 10"**.
-   Every session after the first also gets one **"Where we are"** item of at most 2 minutes.
-4. Draw the **cut line** where the minutes run out. Everything below it moves to a linked section
-   at the bottom, "Where the cut topics live", each with where it went (the next session, a solo
-   stream, the pre-read, or not now) and the goal it would have moved.
+From the session owner's copy of the masters:
+- **Session opener:** question, topic rows with minute bars, WE LEAVE WITH, NOT TODAY in plain English.
+- **Discussion starter** per topic: the question, the context strip copied from the card, PROPOSED
+  APPROACH, up to three PUSH ON questions that never add scope, DONE WHEN and NEXT. Speaker notes open
+  with HOW TO RUN THIS SLIDE; step 2 is reading the context strip.
+- **Capture:** the 1-minute read-back of the lettered outputs and the rung.
 
-## Step 4 — The agenda
+## Step 6: Stage it, then stop
 
-One row per topic, in ranked order:
+Run the edit pass (`../SKILL.md`). Show as one numbered review: the room-test results, the agenda, the
+cards, the slide beats, and what went to writing or was cut. On "go", write the agenda (copying
+anything replaced into "Earlier content") and fill the slides.
 
-| # | Topic (the takeaway, as a sentence) | Minutes | Ask | Pre-read |
-|---|---|---|---|---|
+## After the first build
 
-Rules:
-- **Break a big topic into sub-topic rows,** each with its own ask. A topic with three decisions
-  is three rows.
-- **Open decisions go inline,** right under their row: a one-line TLDR, the decision, and the
-  proposed call. Nobody should have to open another doc to know what's being asked.
-- **Deep-link everything.** Every source, tracker item and earlier decision gets its own link, not
-  a link to the folder.
-- **Mark each topic REPEATABLE or ONE-OFF.**
-- **The agenda can hold more than the deck.** Extra push-ons, backup numbers and the full option
-  text live here; the deck carries only what the room needs to see.
-
-## Step 5 — The deck outline
-
-One outline, slide by slide. For each topic, in agenda order:
-
-1. **Question slide first, then evidence.** The room should know what it's deciding before it sees
-   a number.
-2. **Every headline is the so-what, with its unit.** "Repeat clients fell from 31% to 22% this
-   year", not "Client retention". Same words as the agenda row.
-3. **Speaker notes carry three things,** each on its own line:
-   - `ASK:` the decision, word for word from the agenda.
-   - `IF THEY PUSH:` at most 3 short follow-ups the presenter can use.
-   - `---` then the source of every number on the slide: the doc, the record, how many rows, and
-     how old.
-4. **One "Where we are" slide,** in sessions after the first, readable in under 2 minutes.
-5. **Refer to slides by title, not number.** Numbers change; titles don't.
-6. **No capture slide.** Notes and decisions are wrap mode's job, after the session.
-
-## Step 6 — Stage it, then stop
-
-Run the edit pass (`../SKILL.md`) on every row and every slide line. Then show, as one numbered
-review:
-1. The ranked asks, with the cut line drawn.
-2. The agenda.
-3. The deck outline.
-4. Where each cut topic went.
-
-On "go", write the agenda into its doc (copying anything you replace into "Earlier content" first)
-and hand back the deck outline. Building the slides themselves is the person's call: some will
-paste the outline, some will ask you to fill an existing deck in place.
+- **Re-send one beat at a time.** Any change to a topic's question, card, approach, push-ons or
+  done-when updates that slide in the same pass.
+- **Owner check.** A change requested by anyone other than the session owner is routed to them.
+- **Freeze at T-24.** After the run-through, no new questions or topics; late changes go to Reference
+  or the next session.
