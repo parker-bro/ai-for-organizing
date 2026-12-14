@@ -1,0 +1,51 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ai-for-organizing",
+  "owner": {
+    "name": "Alex Parks",
+    "url": "https://github.com/parker-bro"
+  },
+  "description": "Free skills for organizers and operators: meeting follow-through, intake and onboarding, planning series, and AI use review. Nothing is written or sent until a person approves.",
+  "plugins": [
+    {
+      "name": "meeting-to-actions",
+      "displayName": "Meeting → Actions",
+      "source": "./meeting-to-actions",
+      "version": "1.2.0",
+      "description": "Turns a meeting transcript into records in the tracker you already use, with no duplicates, rule updates for decisions, and nothing written until a person approves.",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["meetings", "transcripts", "action items", "organizing"]
+    },
+    {
+      "name": "intake-to-access",
+      "displayName": "Intake → Access",
+      "source": "./intake-to-access",
+      "version": "1.0.0",
+      "description": "Turns a photo of a paper sign-in sheet into deduped records staged for approval, and shows who's stuck in onboarding with the nudge drafted.",
+      "license": "CC-BY-4.0",
+      "category": "productivity",
+      "keywords": ["volunteers", "onboarding", "intake", "sign-in sheet", "organizing"]
+    },
+    {
+      "name": "strategy-series",
+      "displayName": "Strategy Series",
+      "source": "./strategy-series",
+      "version": "1.0.0",
+      "description": "Runs a planning series end to end: calendar, agendas and decks built around written asks, a verdict for every ask, and goals in whatever format you use.",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["planning", "goals", "facilitation", "strategy"]
+    },
+    {
+      "name": "what-stays-human",
+      "displayName": "What Stays Human",
+      "source": "./what-stays-human",
+      "version": "1.0.0",
+      "description": "Keeps one register of every way your team uses AI, gives each use an owner and a review level, and loosens review as a use earns trust.",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["AI governance", "AI policy", "review", "organizing"]
+    }
+  ]
+}

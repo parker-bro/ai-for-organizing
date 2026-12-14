@@ -1,6 +1,6 @@
 # Intake → Access: Automate Everything Except Judgment
 
-**Type:** Playbook: a blueprint, not software. There's nothing to install. · **License:** CC BY 4.0
+**Type:** Playbook, plus a skill that applies it ([`SKILL.md`](SKILL.md)) · **License:** CC BY 4.0
 **Visual:** [Intake → Access Visuals](https://docs.google.com/presentation/d/1tL_y3qTbsalg2yBNouJ1_39k1SnZV0V-S_nxgedPSY4/edit). Lead with the "Every Path" map slide.
 
 For any flow where people apply, a person decides, and access follows: volunteers, new members, a
@@ -180,11 +180,19 @@ Specifics of this build:
 
 ## How to use it
 
+- **With the skill (new in 1.0):** install [`intake-to-access.zip`](https://github.com/parker-bro/ai-for-organizing/releases/latest/download/intake-to-access.zip)
+  in Claude (steps in [`SKILL.md`](SKILL.md)). Photograph a paper sign-in sheet and it stages
+  deduped records for your approval. Ask "who's stuck?" and it shows everyone by stage and days
+  waiting, with the right message drafted. Practice first on
+  [`examples/maple-street-sign-in.md`](examples/maple-street-sign-in.md).
+- **Starter pack:** [six messages](starter-pack/messages.md), a
+  [tracker template](starter-pack/tracker-template.csv) and a [status list](starter-pack/statuses.md),
+  if you're starting from nothing.
 - **Without new tools:** the pattern table, the detour table and the guardrails are the playbook.
   Map them onto what you already have (a form, a shared calendar, email, a team chat) and automate
   confirmations, reminders and the re-invite rules first.
-- **With an AI assistant:** give it this document as the operating rules for your flow, and have it
-  write the reminders, nudges and rosters. The human clicks stay human.
+- **With another AI assistant:** give it this document and `SKILL.md` as the operating rules for
+  your flow, and have it write the reminders, nudges and rosters. The human clicks stay human.
 
 _Built by Alex Parks, 2026. The volunteer build won the AI for Organizing Prize. Shared under
-CC BY 4.0._
+CC BY 4.0. Version 1.0 · 2026-12-08 · [What changed](CHANGELOG.md)._
