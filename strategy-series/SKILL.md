@@ -1,40 +1,39 @@
 ---
 name: strategy-series
 description: >-
-  A goal planner for whoever facilitates a team's or organization's planning, for any unit from
-  one department to a whole portfolio. It runs a strategy series end to end, from the first look at
-  everything on your plate to a short list of goals your leaders agree to. It works before and
-  after each session, never live in the room. Six modes: setup (interview you and write the series
-  profile), plan (propose the session calendar), intake (check that nothing in scope has been
-  forgotten), build (write each session's agenda and deck outline), wrap (check the transcript
-  against the agenda and give every ask one verdict), and goals (draft and pressure-test the final
-  goals in whatever format you use: OKRs, goals and KPIs, Rocks, OGSM, V2MOM or your own). Use when
-  someone says "set up our strategy series", "plan our planning sessions", "what are we forgetting",
-  "build the agenda for session 2", "wrap the strategy session", "draft our goals", or "check our
-  OKRs".
+  An optional AI assistant for the Strategy Series kit, for whoever facilitates a team's or
+  organization's planning series. It drafts from the kit's own templates (itinerary, session agenda,
+  deck, capture grid, goals doc, wrap) and never replaces them; a person approves every write. It
+  works before and after each session, never live in the room. Modes: setup (interview the
+  facilitator, sort answers into series goals and candidate key results, write the itinerary), plan
+  (lay out the sessions), intake (run the room test on everything in scope and every punt), build
+  (one session's agenda, context cards and slide beats), wrap (one verdict per ask from the
+  transcript), and goals (draft and test the plan in OKRs or any other format). Use when someone says
+  "set up our strategy series", "plan our planning sessions", "sort the inbox", "what needs the room",
+  "build the agenda for session 2", "wrap the strategy session", "draft our plan", or "check our OKRs".
 license: MIT
 ---
 
-# Strategy Series
+# Strategy Series: the AI assistant
 
-> **One line:** it turns everything on your plate into a few goals your leaders agree to, on
-> schedule. **Nothing in scope gets ignored, and only a few things get chosen.**
+> **Only bring the room what needs the room.**
 
-Most planning fails in one of two places. Either the sessions are good conversations that end in
-"let me think on it", or the goals come out as a long list nobody can hit. This skill works on both.
-Every session is built around written asks, every ask gets a verdict, and every output ranks before
-it trims.
+This is the optional add-on to the Strategy Series kit. The kit runs by hand; this skill drafts the
+same documents faster. Everything it writes lands in the kit's templates, and the templates stay the
+source of truth. See [`RUNBOOK.md`](RUNBOOK.md) for the series, and [`room-test.md`](room-test.md) for
+the rule the whole kit turns on.
 
-It is built on five beliefs, each learned by running a real series:
+It's built on five beliefs, each learned by running a real series:
 
-1. **Silence is not a decision.** A topic the room never reached is not settled, whatever the
-   agenda's default said.
-2. **Agreeing on something is not owning it.** Every decision needs an owner and a date, or it
-   is a wish.
-3. **Rank, don't trim.** Keep the few things that clearly move a goal. Everything else goes on a
-   "not now" list that names the goal it failed to move. Nothing is silently dropped.
-4. **A session is only as good as its asks.** If the options can't be written before the meeting,
-   the topic isn't ready for a decision. Call it a discussion and cap its minutes.
+1. **Only bring the room what needs the room.** One role owns it: Solo. Reversible and low-stakes: In
+   writing, where silence by the date means yes. Needs others' knowledge or buy-in, and it's ready: the
+   room. See [`room-test.md`](room-test.md).
+2. **A topic the room doesn't reach is deprioritized.** It carries only if someone speaks up for it.
+   "Take it async" alone never gets anything answered.
+3. **One source of truth per level.** The itinerary owns the series, each agenda owns its session, the
+   calendar owns time. Slides, grids and notes copy from them. Never keep two hand-edited copies.
+4. **Series goals say what the series must do.** Numbers people bring in are candidate key results,
+   inputs to the plan.
 5. **Nothing gets written until a person says so.** The skill proposes. A human approves.
 
 ---
@@ -43,97 +42,79 @@ It is built on five beliefs, each learned by running a real series:
 
 | Mode | When | File |
 |---|---|---|
-| **setup** | Once, at the start. Again if the series changes shape | [`modes/setup.md`](modes/setup.md) |
-| **plan** | After setup: propose the sessions, dates and prep blocks | [`modes/plan.md`](modes/plan.md) |
-| **intake** | Series start, after any change to the series, and before each session's prep | [`modes/intake.md`](modes/intake.md) |
-| **build** | Each session's prep: the agenda and the deck outline | [`modes/build.md`](modes/build.md) |
-| **wrap** | After each session, with the transcript or notes | [`modes/wrap.md`](modes/wrap.md) |
-| **goals** | After every wrap (small writes), and once at the end (the full pass) | [`modes/goals.md`](modes/goals.md) |
+| **setup** | Once, at the start | [`modes/setup.md`](modes/setup.md) |
+| **plan** | After setup: lay out the sessions in the itinerary | [`modes/plan.md`](modes/plan.md) |
+| **intake** | Series start, and before each session's prep (T-7) | [`modes/intake.md`](modes/intake.md) |
+| **build** | Each session's prep: agenda, context cards, slide beats | [`modes/build.md`](modes/build.md) |
+| **wrap** | Within 24 hours of each session | [`modes/wrap.md`](modes/wrap.md) |
+| **goals** | After each wrap (small writes), and once for plan v1 | [`modes/goals.md`](modes/goals.md) |
 
-Read only the mode file you need, plus this file. If the person's ask doesn't name a mode, pick it
-from the table and say which one you picked in one line.
-
-**No profile yet?** Every mode except setup needs the series profile. If none exists, run setup
-first, say so in one line, and keep the interview short.
+Read only the mode file you need, plus this file. If the ask doesn't name a mode, pick one from the
+table and say which in one line. **No itinerary yet?** Run setup first, and say so in one line.
 
 ---
 
-## The series profile (the one shared config)
+## Where it reads and writes
 
-Every mode reads one file, the **series profile**. Setup writes it; the person can edit it by hand
-any time. It holds the facts about this series, so no mode ever hardcodes them.
-A filled example is in [`profile-example.yaml`](profile-example.yaml).
+The facts about the series live in the **itinerary** ([`core/itinerary.md`](core/itinerary.md)), not
+in a config file. The skill keeps one small profile for what the itinerary doesn't hold. A filled
+example is in [`profile-example.yaml`](profile-example.yaml).
 
 ```yaml
 org: "<name>"
 series: "<e.g. 2027 planning>"
-period: "<what the goals cover, e.g. 2027-01-01 to 2027-12-31>"
-ratify_by: "<date the final goals are agreed>"
-people:
-  drafter: "<who writes the drafts>"
-  approver: "<who signs off>"           # can be the same person, or a small group
-  decision_makers: ["<name>", "<name>"] # the only people who can own a decision
-standing_goals:                         # what every topic is tested against
-  - "<goal the org already has>"
 goal_framework: okr | goals_kpis | rocks | ogsm | v2mom | custom   # see frameworks.md
-framework_rules: {}                     # only for custom, or to override a framework's defaults
+framework_rules: {}            # only for custom, or to override a framework's defaults
 homes:
-  tracker: "<where projects and tasks live: Airtable, Asana, Notion, Linear, a sheet, or none>"
-  decisions: "<where decisions and open questions live>"
-  goals_doc: "<link to the goals doc>"
-  not_doing_list: "<heading or doc that holds what you decided not to do>"
-  deck: "<link to the series deck, if there is one>"
-sessions:
-  - key: s1
-    title: "<short title>"
-    date: "<YYYY-MM-DD>"
-    minutes: 120
-    agenda_doc: "<link>"
-    covers: ["<theme>", "<theme>"]
-solo_streams:                           # work one person runs alone, with no session of its own
-  - "<e.g. fundraising, owned by the director>"
+  itinerary: "<link>"          # series goals, decision rights, lock ladder, sessions, inbox
+  goals_doc: "<link>"
+  masters: "<link to the slide masters>"
+  tracker: "<where work lives, or none>"
+people:
+  facilitator: "<name>"
+  keeper_of_masters: "<name>"
+  # session owners and deciders live in the itinerary
 ```
+
+Session order, minutes and owners come from the itinerary. Dates and times come from the calendar.
+The skill never copies either into the profile.
 
 ---
 
 ## Guardrails (every mode)
 
-- **Read-only until "go".** Every write to a tracker, a doc or a calendar is staged first, as one
-  numbered review. A person replies `go`, or edits by number.
-- **Edit in place.** Agendas, decks and the goals doc already have links in calendar invites and
-  chat. Never make a "v2" or a clean copy. Before rewriting existing text, copy it into an
-  "Earlier content" section (or tab) of the same doc, dated, newest first.
-- **No new docs without a yes.** Outputs land in the homes in the profile. A one-time report goes
-  in the chat.
-- **Nobody is notified without a go.** No email, chat message or calendar change from this skill
-  until a person approves the exact text.
-- **Only the profile's `decision_makers` own decisions.** Anyone else goes in the notes.
-- **Confidential by default.** Strategy sessions name people, money and politics. Nothing from a
-  transcript goes to a shared channel unless a person approves it.
-- **Historical numbers are directional.** Say where a baseline came from, how many rows it rests on
-  and how old it is. Never set a target or deadline from old data alone.
-- **Never invent a number.** No baseline in the source means `baseline: none yet`.
+- **Read-only until "go".** Every write is staged first as one numbered review. A person replies `go`,
+  or edits by number.
+- **Edit in place.** Before rewriting existing text, copy it into an "Earlier content" section of the
+  same doc, dated, newest first. Never make a "v2" copy.
+- **Respect the owner.** Edit a session's agenda or slides only for that session's owner. A request
+  from anyone else is routed to the owner. Changes to the masters go to the keeper of the masters.
+- **Respect the freeze.** After the T-24 freeze, no new questions or topics. Late changes go to the
+  agenda's Reference tab or the next session.
+- **No clock times.** Minutes only; time is the calendar's.
+- **Nobody is notified without a go.** No email, chat message or calendar change until a person
+  approves the exact text.
+- **Confidential by default.** Nothing from a transcript goes to a shared channel without approval.
+  Person-level hours, pay and capacity stay out of shared docs
+  ([`guides/sensitive-topics.md`](guides/sensitive-topics.md)).
+- **Never invent a number.** No source means `none yet`. Say where a baseline came from and how old
+  it is.
 
 ---
 
 ## The edit pass (every output, before a person sees it)
 
-Run it on every agenda row, slide line, review and goals-doc entry.
-
-1. **Rank, don't trim.** Keep the few that clearly move a standing goal. The rest go to "Not now",
-   each naming the goal it didn't move.
-2. **The title is the takeaway.** A sentence with the so-what, never a label. "43 of 108 clients
-   never came back, and we don't record why", not "Client retention".
-3. **One question per topic,** open enough to make the decider think, not a yes or no.
-4. **Same words everywhere.** The deck title, agenda row, recap line and goals entry for one topic
-   match word for word.
-5. **One line, one idea, and no shorthand.** Write "we'll decide this at the March 4 session", not
-   "→ Mar 4".
-6. **Show where a summary came from** (the doc, the record, the speaker), and write lines that can
-   be said out loud.
-7. **Fewer words than feels safe.** Then cut again.
+1. **Room test first.** Anything Solo or In writing comes off the agenda and goes to Reference.
+2. **One question per topic,** open enough to make the decider think.
+3. **One context card per topic:** `WHY NOW` (one sentence) and `THE FACT` (one number, source, date),
+   at most 40 words, readable aloud in under 60 seconds. It's the only framing; no context prose on
+   the row.
+4. **Three decisions an hour, at most.** The fourth goes to writing with a default and a date.
+5. **Hardest topic first.**
+6. **Copy, don't paraphrase.** The slide, grid and pre-read use the agenda's exact words.
+7. **One line, one idea, no shorthand.** Write "we'll decide this in session 3", not "→ S3".
+8. **Fewer words than feels safe.** Then cut again.
 
 ---
 
-_Built by Alex Parks from a planning series he runs for a volunteer-run organization. Shared under
-the MIT License._
+_Built by Alex Parks from planning series he has run. Shared under the MIT License._

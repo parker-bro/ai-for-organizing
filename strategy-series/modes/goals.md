@@ -1,57 +1,35 @@
 # Mode: goals
 
-**What it does:** drafts and pressure-tests the goals in whatever format the profile names. It runs
-two ways:
+**What it does:** writes the plan into the goals doc ([`../templates/goals-doc.md`](../templates/goals-doc.md))
+in whatever format the profile names, and runs the pass that makes plan v1.
 
-- **Small writes, after every wrap.** Each decision that touches a goal lands in the goals doc the
-  same week, so the final draft is mostly assembled by the time the series ends.
-- **The full pass, once, before the ratify session.** It tests the whole set and cuts it to size.
-
-Every rule below reads the framework's **slots** (`../frameworks.md`), not its name. A custom
-format works the same way as a built-in one.
+Every rule reads the framework's slots ([`../frameworks.md`](../frameworks.md)), not its name.
 
 ## Small writes (after each wrap)
 
-For each queued goals-doc write from wrap mode:
-1. Find the unit it touches (`unit`). If it doesn't exist yet, draft it in the framework's
-   `shape`, with every column filled or marked `none yet`.
-2. Write the change. **Never invent a baseline.** No source means `baseline: none yet`, and the
-   measure gate will catch it.
-3. Note the source on the unit: which session, which ask number.
-4. Anything a decision removed goes to `cut_to` or `not_doing`. It never just disappears.
+For each queued write: find the unit it touches or draft it in the framework's shape; write the
+change (no source means `baseline: none yet`); note the session and ask it came from. Stage them as
+one numbered list; write on "go".
 
-Stage all of them as one numbered list. Write on "go". Copy any text you replace into "Earlier
-content" first.
+## Plan v1 (after the last working session)
 
-## The full pass (before ratify)
+Run in order:
 
-Run these in order. Each one can move units, so the order matters.
+1. **Coverage.** Every series goal that says "produce a plan" is served; every candidate key result
+   is either a unit, a watched measure, or on the not-doing list with a reason.
+2. **Quality test** on every unit; show before and after.
+3. **Measurability:** `KR | target | baseline | measurable today? | hole → fix`. A unit that can't be
+   measured can't be locked as it stands.
+4. **Rank, then apply the limits.** Over the limit goes to `cut_to`, each naming the goal it would
+   have served. Show the ranking.
+5. **Owners.** One per unit, from the itinerary's deciders.
+6. **Not-doing list.** The portfolio cuts happen here, at the end of the series, never mid-series.
+7. **Edit pass.**
 
-1. **Coverage.** Every standing goal has at least one unit under it, and every unit serves a
-   standing goal. An orphan unit is cut or re-homed. A standing goal with nothing under it is
-   flagged: the org either drops the goal or writes a unit for it.
-2. **Quality test.** Run the framework's `quality_test` on every unit. Rewrite the ones that fail,
-   and show the before and after side by side.
-3. **Measure gate.** For every unit's measure: 🟢 measurable today, 🟡 partly, 🔴 not at all. Each 🟡
-   and 🔴 names the hole and one fix: fix the tracking, change the measure, or change the unit.
-   A 🔴 unit can't be ratified as it stands.
-4. **Rank, then apply the limits.** Rank units by how much they move their goal. Apply `limits`.
-   Everything over the limit moves to `cut_to`, each line naming the goal it would have served. The
-   ranking is shown, so the room can argue with it.
-5. **Owners.** Every unit has one owner from `decision_makers`. No person owns more than the
-   framework allows.
-6. **Not-doing list.** Collect every ⏭️ from every wrap, and everything cut in this pass. The list
-   is part of what gets ratified. A goal set without a not-doing list isn't finished.
-7. **Edit pass.** Run it on every line (`../SKILL.md`).
+Share v1 at `draft for review` with a comment deadline ([`../templates/plan-v1.md`](../templates/plan-v1.md)).
 
-## What the ratify session gets
+## The final session
 
-One doc, in this order:
-1. The goals, in the framework's `shape`.
-2. The measure gate table.
-3. The `cut_to` table.
-4. The not-doing list.
-5. One line per unit naming the session and ask it came from.
-
-Nothing new is raised in the ratify session. If the full pass turned up a real new question, it
-goes to the drafter and approver before that session, not into it.
+Its agenda is the open comments, nothing else, each through the room test. It leaves with the plan at
+the last rung the team owns; if an outside audience must bless it, that's `locked for <audience>`, and
+`final` comes after their meeting.

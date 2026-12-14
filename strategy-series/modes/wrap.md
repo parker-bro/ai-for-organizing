@@ -1,77 +1,51 @@
 # Mode: wrap
 
-**What it does:** checks the transcript or notes of one session against its agenda and gives every
-ask exactly one verdict. It catches the two failures that kill a series: topics nobody reached that
-look settled, and agreements nobody owns.
+**What it does:** within 24 hours, checks the transcript (or notes) and the capture grid against the
+agenda, gives every ask one verdict, and drafts the wrap ([`../templates/wrap.md`](../templates/wrap.md))
+for the session owner.
 
-Needs: the session's agenda doc, and a transcript or notes. A transcript is better; notes miss what
-was said and not written down.
+## Step 1: The ledger
 
-## Step 1 — Build the ledger
+Number every ask on the agenda: A1, A2, and so on. Every one gets a verdict; none is skipped because
+the room "probably agreed".
 
-Number every ask on the agenda, in order: A1, A2, … An. Sub-topic rows get their own number. This
-is the ledger, and every one of them gets a verdict. No ask is skipped because the room "probably
-agreed".
+## Step 2: One verdict per ask
 
-## Step 2 — Give each ask one verdict
+| Verdict | Needs |
+|---|---|
+| **Decided as proposed** | Who said so, quoted |
+| **Decided, changed** | The new call in one line, quoted |
+| **Deferred** | An owner and a forum or date. Without both, it's not reached |
+| **Not reached** | Nothing. **Deprioritized** unless someone spoke up for it; quote who did |
+| **Dropped** | Dropped from this session, and where it went. Portfolio cuts wait for the plan |
+| **Off-agenda** | Goes to "Proposed for the series" as a proposal. Not booked |
 
-| Verdict | Means | Needs |
-|---|---|---|
-| ✅ **Decided as proposed** | The room took the recommendation | Who said so, quoted |
-| ✏️ **Decided, changed** | The room decided something else | The new call, in one line |
-| ⏸ **Deferred** | The room chose to decide later | An owner **and** a forum or date. Without both, it's ⬜ |
-| ⬜ **Not reached** | The room never got to it | Nothing. It is **not** decided, whatever the default said |
-| ⏭️ **Dropped** | The room decided not to pursue it | The reason, and the goal it didn't move, added to the not-doing list |
-| 🧊 **Iced** | Parked on purpose, to come back to | What would bring it back |
-| ➕ **Off-agenda** | Raised in the room, wasn't on the agenda | Treated as a new ask; queued for the next session or a solo stream |
+Rules: quote the moment for every decision; flag any decision that contradicts an earlier one or the
+not-doing list; "take it async" becomes In writing with a proposal, a default and a date, or it's not
+reached.
 
-Rules:
-- **Silence is not a decision.** If the transcript doesn't show the room deciding, it's ⬜, even
-  if the agenda had a default.
-- **Quote the moment.** Every ✅ and ✏️ points to the line in the transcript where it happened, and
-  who said it.
-- **Flag contradictions with ⛔.** If the room decided something that conflicts with a standing
-  goal, an earlier decision or the not-doing list, say so and name both.
-- **Count carries.** An ask that has been ⬜ or ⏸ in two sessions gets **×2** and a prompt: decide it
-  next time, make it solo, or drop it.
+## Step 3: Agreeing vs owning
 
-## Step 3 — Separate agreeing from owning
+For every decision: `Call | Owner | By`. The owner is one name. Anything agreed with no owner goes on
+"Agreed, nobody owns it", which must be empty before the wrap is approved.
 
-For every ✅ and ✏️, write four fields:
+## Step 4: Outputs, rung and scoreboard
 
-| Call | Owner | Approver | By |
-|---|---|---|---|
+Mark each lettered output done, partial or missed. Name the lock rung the session reached. Total the
+minutes spent per series goal for the scoreboard.
 
-The owner must be one of the profile's `decision_makers`. Anyone else who volunteered goes in the
-notes, not the owner column.
+## Step 5: Queue, don't write
 
-Anything the room agreed to with no owner goes in a list called **"Agreed, nobody owns it"**. That
-list has to be empty before the wrap is approved. Fill each line with an owner, or move it to ⏸.
+Stage: goals doc writes, items sent to writing, inbox punts, scoreboard update. If you use the
+Meeting → Actions kit, hand it the tracker changes; it dedupes against a tracker.
 
-## Step 4 — Queue the changes, don't make them
+## Step 6: One review, then stop
 
-From the verdicts, stage:
-1. **Goals doc writes** — for every ask the framework's `asks_feed` says touches a unit. Goals mode
-   writes these in the framework's shape.
-2. **Tracker changes** — new work, re-scoped work, closed work. Queued in plain words. If you use
-   the companion `meeting-to-actions` kit, hand this list to it; it already knows how to dedupe
-   against a tracker.
-3. **Not-doing list** — every ⏭️, with its reason.
-4. **Next session** — every ⬜, ⏸ and ➕, for build mode to pick up.
+Show it as one numbered review. On "go", write each queue to its home, read back what landed, and say
+in one line each where it went. Anything that didn't land is listed.
 
-## Step 5 — One review, then stop
+## Self-check
 
-Show everything as **one numbered review**: the ledger with verdicts, the ownership table, the
-"Agreed, nobody owns it" list (it should say "none"), and the four queues. The person replies `go`
-or edits by number.
-
-On "go", write each queue to its home from the profile. Then read back what you wrote and say, in
-one line each, what landed where. Anything that didn't land is listed, not glossed.
-
-## Self-check before showing the review
-
-- Every ask on the agenda has exactly one verdict.
-- No ✅ or ✏️ lacks a quote.
-- No ⏸ lacks an owner and a forum or date.
-- "Agreed, nobody owns it" is empty, or the review says plainly that it isn't.
-- Nothing from the transcript is posted anywhere shared. Strategy sessions name people and money.
+Every ask has exactly one verdict · no decision lacks a quote · no deferred item lacks an owner and a
+date · "Agreed, nobody owns it" is empty or says plainly that it isn't · nothing from the transcript
+was posted anywhere shared.

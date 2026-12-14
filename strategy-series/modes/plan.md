@@ -1,35 +1,32 @@
 # Mode: plan
 
-**What it does:** proposes the series calendar. It stays thin on purpose: the value is in the
-sequence and the prep time, not in booking meetings.
+**What it does:** lays out the sessions in the itinerary. The value is in the order, the minutes and
+the owners, not in booking meetings.
 
-## Step 1 — Propose the sequence
-
-Start from the period, the ratify date and the themes in the profile. Default shape, adjusted to
-what the person said:
+## Step 1: Propose the sessions
 
 | Order | Session | Why it goes here |
 |---|---|---|
-| 1 | **Look back** | What last period's numbers and decisions actually say. Sets the baseline |
-| 2 to n−1 | **One theme each** | One session per area that needs real decisions (programs, money, people, operations) |
-| n | **Ratify** | Agree the goals. Nothing new is raised here |
+| 1 | **The hardest, least comfortable topic** | It needs the most time and the most energy, and it shapes the rest |
+| 2 to n | **One area each** | Only areas that carry decisions that pass the room test |
+| v1 | Plan v1, shared for comments | Async, after the last working session |
+| Final | Work the comments | At least a week after v1. No new topics |
 
 Rules:
-- **A theme earns a session only if it carries decisions.** An area that's all updates goes in a
-  pre-read, not a meeting.
-- **Leave a gap before the last session.** The drafter needs time to write the full draft
-  (goals mode, final pass). A week is a good default.
-- **Two hours is the most a single session can hold** before decisions get worse. Split anything
-  bigger.
-- **Name what is solo.** Work one person can decide alone goes in `solo_streams`, not on an agenda.
+- **A session exists only for Room items.** An area that's all updates goes in a pre-read; an area
+  one person can decide is Solo.
+- **Three decisions an hour.** A 2-hour session holds six. Two hours is the most a session should run.
+- **Every session names its owner**, the series goals it moves and the lock rung it reaches.
+- **The next rung's meeting is booked before each lock.** If the plan goes to a board after the final
+  session, that meeting is on the calendar first.
 
-## Step 2 — Propose prep blocks
+## Step 2: Lead times
 
-For each session, one prep block for the drafter (about 2 days before, 45 to 60 minutes) and the
-date the pre-read goes out (at least 2 working days before).
+For each session: agenda done at T-7, pre-read at T-2 working days, run-through at T-1, freeze at
+T-24 hours, wrap within 24 hours after.
 
-## Step 3 — Stage it, then stop
+## Step 3: Stage it, then stop
 
-Show the calendar as one table: session, date, length, theme, prep block, pre-read date. Run the
-edit pass. On "go", write the sessions into the profile. Create calendar holds only if the person
-asks and approves the exact invites; this mode never sends invitations by itself.
+Show the sessions table as it would appear in the itinerary, with no dates or clock times. Run the
+edit pass. On "go", write it into the itinerary. Propose calendar holds only if asked, with the exact
+invites; this mode never sends invitations itself.
