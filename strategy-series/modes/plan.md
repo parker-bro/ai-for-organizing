@@ -1,35 +1,35 @@
 # Mode: plan
 
-**What it does:** proposes the series calendar. It stays thin on purpose: the value is in the
-sequence and the prep time, not in booking meetings.
+**What it does:** when the output is `plan`, assembles the packet around the goals
+([`../plan/README.md`](../plan/README.md)). It isn't a second process: inputs were tagged
+`Feeds plan: <part>` during the series, and v1 was drafted top-down in goals mode.
 
-## Step 1 — Propose the sequence
+## Step 1: Gather
 
-Start from the period, the ratify date and the themes in the profile. Default shape, adjusted to
-what the person said:
+Read the itinerary's plan-inputs rows and the format picked per part ([`../plan/menu.md`](../plan/menu.md)),
+every wrap item tagged `Feeds plan`, the goals doc, and the budget source (the sheet, the mapped sheet,
+or the CSV and its saved column map).
 
-| Order | Session | Why it goes here |
-|---|---|---|
-| 1 | **Look back** | What last period's numbers and decisions actually say. Sets the baseline |
-| 2 to n−1 | **One theme each** | One session per area that needs real decisions (programs, money, people, operations) |
-| n | **Ratify** | Agree the goals. Nothing new is raised here |
+## Step 2: Draft each part
 
-Rules:
-- **A theme earns a session only if it carries decisions.** An area that's all updates goes in a
-  pre-read, not a meeting.
-- **Leave a gap before the last session.** The drafter needs time to write the full draft
-  (goals mode, final pass). A week is a good default.
-- **Two hours is the most a single session can hold** before decisions get worse. Split anything
-  bigger.
-- **Name what is solo.** Work one person can decide alone goes in `solo_streams`, not on an agenda.
+1. **Situation analysis** (1 page) in the picked format, every fact dated.
+2. **Budget** (1 page) from the adapter. Never type a total. For map-your-sheet or other-tool, propose
+   the column map from the sheet's headers and ask the person to confirm it once; save it.
+3. **Reconcile** the budget with close-out's four people-and-money checks
+   ([`../close-out/reconciliation.md`](../close-out/reconciliation.md)), plus every dollar to a source
+   row and every number sourced and dated. Anything that fails shows `⚠ not reconciled`.
+4. **Year one:** link or embed the goals doc. Never retype it.
+5. **Add-ons** if picked: governance, stakeholder input.
+6. **Strategic frame** (2 pages), last. Priorities copied word for word from the goals doc; cost read
+   from the budget page.
 
-## Step 2 — Propose prep blocks
+## Step 3: Stage it, then stop
 
-For each session, one prep block for the drafter (about 2 days before, 45 to 60 minutes) and the
-date the pre-read goes out (at least 2 working days before).
+Show the packet as one numbered review, with any `⚠ not reconciled` lines first. On "go", write it at
+`locked for the stakeholder round`.
 
-## Step 3 — Stage it, then stop
+## After the stakeholder round
 
-Show the calendar as one table: session, date, length, theme, prep block, pre-read date. Run the
-edit pass. On "go", write the sessions into the profile. Create calendar holds only if the person
-asks and approves the exact invites; this mode never sends invitations by itself.
+Close-out owns the register ([`close-out.md`](close-out.md)). Once stakeholder input is closed, apply the
+incorporated and partly points to the goals doc and packet, and draft the packet's "you said, we did"
+page from the register's dispositions. That final packet is the stakeholder outcome piece.

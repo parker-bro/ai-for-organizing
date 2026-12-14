@@ -1,56 +1,50 @@
 # Mode: intake
 
-**What it does:** checks that nothing in scope has been forgotten. It reads the tracker and the
-series, and answers one question for every live project or workstream: **where will this get
-decided?** It's read-only. It never changes the tracker.
+**What it does:** checks that nothing in scope is forgotten, and that everything headed for a session
+actually needs the room. It reads the tracker and the itinerary's "Proposed for the series" list. It
+never changes the tracker.
 
-Run it at the start of the series, after any change to the series, and before each session's
-prep (build mode reads its results).
+Run it at the start of the series, and before each session's prep (T-7).
 
-## Step 1 — Read the scope
+## Step 1: Read the scope
 
-From `homes.tracker`, list every project, workstream or area that's live in the period. Skip what
-is done or archived. If the tracker can't be read, ask for an export or a pasted list and say the
-result is **partial**.
+**At the start of a new series, read last year's close-out first:** live charters against reality,
+the Series report, then the register's dispositions. Each flag becomes an inbox item.
 
-## Step 2 — Match each item to a home
 
-For each item, look for it in, in this order:
-1. A session's `covers` or agenda doc.
-2. A `solo_streams` entry.
-3. The goals doc.
-4. The not-doing list.
+From `homes.tracker`, list every project or workstream live in the period. Add every item in
+"Proposed for the series". If the tracker can't be read, ask for a pasted list and say the result is
+**partial**.
 
-**Match by link, URL or ID first.** That's a strong match. A match on the name alone is weaker:
-report it as **"named, not linked"**, because two things with similar names are often different
-work.
+## Step 2: Room test on every item
 
-If a doc that should be checked can't be opened, mark it **UNREAD** and say the result is partial.
-Never report "no gaps" from a partial read.
+Run the four questions in [`../room-test.md`](../room-test.md), in order, stop at the first yes:
 
-## Step 3 — Give each item one disposition
+| Result | Means | Goes to |
+|---|---|---|
+| **Solo** | One role owns it | That person; listed on the agenda's Reference as handled |
+| **In writing** | Reversible, low-stakes | A proposal, a default and a date |
+| **Room** | Needs others' knowledge or buy-in | Step 3 |
+| **Not ready** | No context card or proposed answer yet | Back to its owner |
 
-| Disposition | Means |
+Items on the always-the-room list (money, roles and hours, values and public positions, what we stop
+doing) go to the room regardless. The deciders can overrule any result.
+
+## Step 3: One outcome per Room item
+
+| Outcome | Means |
 |---|---|
-| **session** | A session covers it, with a real ask |
-| **homed (thin)** | A session mentions it, but there's no ask, owner or goal attached |
-| **solo** | One person decides it alone, and that's written down |
-| **parked** | On the not-doing list, with a reason |
-| **execution?** | It's work already decided, not a strategy question. Confirm and drop it from the series |
-| **gap** | No home anywhere. This is what the mode exists to find |
+| **Session S#** | It goes on that session's agenda |
+| **Back to a regular meeting** | It's real but not strategy |
+| **Idea for later** | Not this period |
+| **Dropped** | Nobody will pick it up |
 
-## Step 4 — Report
+Also mark tracker items that already have a home: **homed** (a session covers it with a real ask) or
+**execution** (already decided; not a strategy question).
 
-One table, gaps first:
+## Step 4: Report
 
-| Item | Disposition | Where it lives (link) | What to do |
-|---|---|---|---|
-
-Then one line each:
-- How many items were read, and from where.
-- How many matches were "named, not linked".
-- What was UNREAD, if anything.
-
-For every **gap** and **homed (thin)**, suggest one of: add it to a session (and which), make it a
-solo stream (and whose), or park it (with the goal it doesn't move). Changes to the profile are
+One table, open items first: `Item | Room test | Outcome | Where it lives (link)`. Then one line each:
+how many items were read and from where, how many matched by name only (weaker than a link), and what
+couldn't be read. Never report "nothing missing" from a partial read. Changes to the itinerary are
 staged; nothing is written until a person says "go".

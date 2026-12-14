@@ -98,6 +98,13 @@ Step 3.
 
 ---
 
+## The plan output
+
+With output `plan`, any format here becomes year one of the plan: the packet wraps it and never
+changes its shape. See [`plan/README.md`](plan/README.md).
+
+---
+
 ## Picking one (setup uses this)
 
 | If the person says… | Recommend |
