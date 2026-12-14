@@ -23,8 +23,13 @@ items, off-agenda punts), the goals doc, and the existing agenda doc (edit it in
 - **The one question,** open enough to make the decider think.
 - **Lettered output** it feeds and **series goal** it moves.
 - **The proposed answer and options** go on Reference, behind the card.
+- **`Feeds plan: <part>`** if the output is `plan` and the topic produces a packet input.
 - **The context card, written last:** `WHY NOW` (one sentence) and `THE FACT` (one number, source,
   date), at most 40 words. Rewrite it whenever the question changes.
+
+**Plan-inputs check (output `plan`):** read the itinerary's plan-inputs rows. Flag any part whose
+gathering session has passed with no input, or that has no session left at all, and propose where it
+goes.
 
 ## Step 4: The agenda
 

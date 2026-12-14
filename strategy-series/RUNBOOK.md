@@ -6,7 +6,7 @@ One page. It works with whichever pieces of the kit you use.
 
 | Role | Job |
 |---|---|
-| **Facilitator** | Owns the series: the itinerary, the series goals, the plan. Usually one person |
+| **Facilitator** | Owns the series: the itinerary, the series goals, the goals doc. Usually one person |
 | **Session owner** | Owns one session from build to wrap, including its slides. Often the facilitator; on a bigger team, a different person per session |
 | **Keeper of the masters** | Owns the slide masters and any change that touches every session. One person |
 | **Decider** | Makes the final call on one series goal. Named per goal at setup, with who blesses it and who is consulted |
@@ -23,14 +23,20 @@ notes are built from them, or are working surfaces you throw away.
 
 | Phase | When | What happens | You leave with |
 |---|---|---|---|
-| 1. Setup | 4 to 6 weeks before session 1 | Ask open questions about what this series must do. Sort each answer as DO (a series goal) or TARGET (a candidate key result), and read the list back. Name a decider per series goal. Write the lock ladder. Confirm every session will be recorded | The itinerary: series goals, decision rights, lock ladder |
+| 1. Setup | 4 to 6 weeks before session 1 | Ask open questions about what this series must do. Sort each answer as DO (a series goal) or TARGET (a candidate key result), and read the list back. Name a decider per series goal. Write the lock ladder. Confirm every session will be recorded. Ask: `goals` or `plan`? | The itinerary: series goals, decision rights, lock ladder, output |
 | 2. Intake | Setup week | Gather what's already live: last period's plan, open work, anything someone wants "on the strategy agenda". Run the [room test](room-test.md) on each item. What needs a room lands in "Proposed for the series" at the foot of the itinerary | A sorted inbox and a list of candidate key results |
-| 3. Series plan | Before invites go out | Lay out the sessions: minutes, owner, which series goal each moves. Put the hardest, least comfortable topic first. Set the plan v1 date, with the final session at least a week after it. Freeze the kit. Send the invites | Sessions in the itinerary, invites on the calendar |
-| 4. Each working session | See the loop below | Prep, run, wrap | One wrap per session |
-| 5. Plan v1 | After the last working session | The facilitator drafts the plan and shares it for comments, with a deadline | v1 with comments |
-| 6. Final session | At least a week after v1 | Work the comments. No new topics | The plan, at the last rung the team owns |
-| 7. After the lock | Within a week, then every quarter | Send the [plan on a page](templates/plan-on-a-page.md). Hold a [quarterly check-in](templates/quarterly-check-in.md) against the key results | A plan people can find, and a check-in on the calendar |
-| 8. Retro | Within 2 weeks of the lock | [What to keep and what to change](templates/retro.md). It opens next year's setup | Notes for next year |
+| 3. Sessions | Before invites go out | Lay out the sessions: minutes, owner, which series goal each moves. Put the hardest, least comfortable topic first. Set the v1 date, with the final session at least a week after it. Freeze the kit. Send the invites | Sessions in the itinerary, invites on the calendar |
+| 4. Each working session | See the loop below | Prep, run, wrap. Any topic that produces a plan input is tagged `Feeds plan: <part>` | One wrap per session |
+| 5. v1 | After the last working session | The facilitator drafts [v1 of the goals](templates/v1.md) and shares it for comments, with a deadline. Output `plan`: draft top-down, in the [drafting order](plan/README.md#drafting-order), so the goals sit inside the arc | v1 with comments |
+| 6. Final session | At least a week after v1 | Work the comments. No new topics | The goals, at the last rung the team owns. Output `goals` goes straight to phase 9 |
+| 7. Plan packet | Output `plan` only, within a week | [Finish the packet](plan/README.md) around the final goals: link the goals doc, reconcile the budget, rewrite the frame last | The packet, locked for the stakeholder round |
+| 8. Stakeholder round | Output `plan` only | Outside readers comment. Every comment goes in the feedback register with a disposition | Final goals and final packet, with a "you said, we changed" page |
+| 9. After the lock | Within a week, then every quarter | Output `goals`: send [goals on a page](templates/goals-on-a-page.md). Output `plan`: send the packet. Hold a [quarterly check-in](templates/quarterly-check-in.md) against the key results | Goals people can find, and a check-in on the calendar |
+| 10. Retro | Within 2 weeks of the lock | [What to keep and what to change](templates/retro.md). It opens next year's setup; with output `plan`, so does [update mode](plan/update.md) | Notes for next year |
+
+**Goals or plan?** Setup asks once. `goals` (the default) ends with the final goals doc. `plan` runs the
+same series and wraps the goals in a short packet for readers who weren't in the room: advisors, board
+members, funders. The goals are year one of the plan. It's not a second process.
 
 ## The loop for each working session
 
@@ -57,7 +63,7 @@ notes are built from them, or are working surfaces you throw away.
 
   Then sweep for stale dates. After any change to the series itself, re-check every session.
 - **Re-send one beat at a time.** When a topic's question, card, approach, push-ons or done-when changes, its slide changes in the same pass.
-- **Time cut vs portfolio cut.** "Drop it if we run short" is fine on the day. "We won't do this next year" waits for the plan.
+- **Time cut vs portfolio cut.** "Drop it if we run short" is fine on the day. "We won't do this next year" waits for the end-of-series pass.
 - **The inbox is a proposal, not a booking.** Nothing reaches a session without an outcome at T-7.
 
 ## Keep what worked

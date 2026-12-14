@@ -4,12 +4,13 @@
 
 org: "Northlight Studio"
 series: "2027 planning"
+output: goals
 goal_framework: okr
 framework_rules:
   limits: "at most 3 objectives, 3 key results each"   # an override on top of the built-in
 homes:
   itinerary: "https://docs.example.com/northlight-2027-itinerary"
-  goals_doc: "https://docs.example.com/northlight-2027-plan"
+  goals_doc: "https://docs.example.com/northlight-2027-goals"
   masters: "https://slides.example.com/northlight-masters"
   tracker: "Asana, project 'Studio work 2027'"
 people:

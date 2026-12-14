@@ -24,7 +24,7 @@ We leave with:
 | # | Topic (the one question) | Min | Moves | Out |
 |---|---|---|---|---|
 | 1 | Silent read + hard-stop check | 10 | | |
-| 2 | <hardest, least comfortable topic, as a question> | 25 | G2 | A |
+| 2 | <hardest, least comfortable topic, as a question> | 25 | G2 | A · Feeds plan: <part> |
 |   | WHY NOW: <one sentence> · THE FACT: <one number, source, date> | | | |
 | 3 | <question> | 20 | G1 | B |
 |   | WHY NOW: <...> · THE FACT: <...> | | | |
@@ -75,5 +75,6 @@ context prose on the row, no context slide in front of it. Everything else sits 
 - **Three decisions an hour, at most.** A 90-minute session holds four. The next one goes to writing
   with a default and a date.
 - **Hardest topic first**, right after the silent read.
-- **Every topic names the series goal it moves** and the lettered output it feeds.
+- **Every topic names the series goal it moves** and the lettered output it feeds. With output `plan`,
+  a topic that produces a packet input adds `Feeds plan: <part>` in the Out column.
 - **Frozen at T-24 hours.** Late changes go to "Late changes" on Reference, or to the next session.

@@ -1,6 +1,6 @@
 # Template: series retro
 
-**Within 2 weeks of the lock.** It looks at how the series ran, not at the plan. Its output opens next
+**Within 2 weeks of the lock.** It looks at how the series ran, not at the goals. Its output opens next
 year's setup.
 
 Google default: a Google Doc, kept beside the itinerary.
@@ -21,6 +21,9 @@ Google default: a Google Doc, kept beside the itinerary.
 
 ## Decisions the room made that one person could have made
 <List them. They feed next year's decision rights and the room test's always-the-room list.>
+
+## Next year's plan
+With output `plan`, carry what you learned into [update mode](../plan/update.md).
 
 ## The kit
 Changes to templates or masters, made now, between series, never during one.

@@ -1,16 +1,16 @@
 ---
 name: strategy-series
 description: >-
-  An optional AI assistant for the Strategy Series kit, for whoever facilitates a team's or
-  organization's planning series. It drafts from the kit's own templates (itinerary, session agenda,
-  deck, capture grid, goals doc, wrap) and never replaces them; a person approves every write. It
-  works before and after each session, never live in the room. Modes: setup (interview the
-  facilitator, sort answers into series goals and candidate key results, write the itinerary), plan
-  (lay out the sessions), intake (run the room test on everything in scope and every punt), build
-  (one session's agenda, context cards and slide beats), wrap (one verdict per ask from the
-  transcript), and goals (draft and test the plan in OKRs or any other format). Use when someone says
-  "set up our strategy series", "plan our planning sessions", "sort the inbox", "what needs the room",
-  "build the agenda for session 2", "wrap the strategy session", "draft our plan", or "check our OKRs".
+  Optional AI assistant for the Strategy Series kit, for whoever facilitates a planning series. It
+  drafts into the kit's own templates (itinerary, agenda, deck, capture grid, goals doc, wrap, plan
+  packet); a person approves every write. Works before and after sessions, never live. Modes: setup
+  (sort answers into series goals and candidate key results, write the itinerary), sessions (lay
+  out the sessions), intake (room test on everything in scope), build (agenda, context cards, slide
+  beats), wrap (one verdict per ask from the transcript), goals (draft and test the goals in any
+  format), plan (wrap the goals in a packet for outside readers) and update (roll last year's plan
+  forward). Use for "set up our strategy series", "sort the inbox", "what needs the room", "build
+  the agenda for session 2", "wrap the strategy session", "draft our goals", "check our OKRs",
+  "build the plan packet" or "update last year's plan".
 license: MIT
 ---
 
@@ -33,7 +33,7 @@ It's built on five beliefs, each learned by running a real series:
 3. **One source of truth per level.** The itinerary owns the series, each agenda owns its session, the
    calendar owns time. Slides, grids and notes copy from them. Never keep two hand-edited copies.
 4. **Series goals say what the series must do.** Numbers people bring in are candidate key results,
-   inputs to the plan.
+   inputs to the goals. Goals are year one of a plan.
 5. **Nothing gets written until a person says so.** The skill proposes. A human approves.
 
 ---
@@ -43,11 +43,13 @@ It's built on five beliefs, each learned by running a real series:
 | Mode | When | File |
 |---|---|---|
 | **setup** | Once, at the start | [`modes/setup.md`](modes/setup.md) |
-| **plan** | After setup: lay out the sessions in the itinerary | [`modes/plan.md`](modes/plan.md) |
+| **sessions** | After setup: lay out the sessions in the itinerary | [`modes/sessions.md`](modes/sessions.md) |
 | **intake** | Series start, and before each session's prep (T-7) | [`modes/intake.md`](modes/intake.md) |
 | **build** | Each session's prep: agenda, context cards, slide beats | [`modes/build.md`](modes/build.md) |
 | **wrap** | Within 24 hours of each session | [`modes/wrap.md`](modes/wrap.md) |
-| **goals** | After each wrap (small writes), and once for plan v1 | [`modes/goals.md`](modes/goals.md) |
+| **goals** | After each wrap (small writes), and once for v1 | [`modes/goals.md`](modes/goals.md) |
+| **plan** | Output `plan` only: after the final session, assemble the packet | [`modes/plan.md`](modes/plan.md) |
+| **update** | Output `plan` only: at next year's setup | [`modes/update.md`](modes/update.md) |
 
 Read only the mode file you need, plus this file. If the ask doesn't name a mode, pick one from the
 table and say which in one line. **No itinerary yet?** Run setup first, and say so in one line.
@@ -63,6 +65,7 @@ example is in [`profile-example.yaml`](profile-example.yaml).
 ```yaml
 org: "<name>"
 series: "<e.g. 2027 planning>"
+output: goals | plan           # goals is the default; plan adds a packet (see plan/README.md)
 goal_framework: okr | goals_kpis | rocks | ogsm | v2mom | custom   # see frameworks.md
 framework_rules: {}            # only for custom, or to override a framework's defaults
 homes:

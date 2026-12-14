@@ -10,7 +10,7 @@ and drop at other sizes.
 | Sessions | 4 to 6 blocks of up to 2 hours, over two days | 3 to 5 sessions, about a week apart |
 | Freeze | Before day 1, for the whole offsite | T-24 hours, per session |
 | Wraps | One per day, written that evening | Within 24 hours of each session |
-| Plan v1 | Within a week after; the final session is a separate call | After the last working session |
+| v1 | Within a week after; the final session is a separate call | After the last working session |
 | Keep | Itinerary, agenda per block, overview, grid, silent read | Everything |
 | Drop | The per-session pre-read: send one pack | Nothing |
 

@@ -12,11 +12,16 @@ honest strategy series. Decide where they live before they come up.
 | "We need to talk about capacity" as a topic | What anyone said about their own capacity |
 | A decision and its owner | The disagreement behind it, if it was personal |
 
+## The plan packet
+
+With output `plan`, the packet goes to people outside the room. It carries role-level hours and money
+only, and stakeholder input names groups, not people.
+
 ## Rules
 
 - **Topics, not people, on the agenda.** "How we staff client work next year", not a person's name.
 - **Pause the recording** when someone asks, and note the pause in the wrap.
 - **Personal capacity is always the room, never writing.** The room test's always-the-room list
   includes roles and hours for this reason.
-- **Private notes are kept by one person** and deleted when the plan is locked, unless a decision
+- **Private notes are kept by one person** and deleted when the goals are locked, unless a decision
   needs them.

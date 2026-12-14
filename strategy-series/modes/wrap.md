@@ -17,7 +17,7 @@ the room "probably agreed".
 | **Decided, changed** | The new call in one line, quoted |
 | **Deferred** | An owner and a forum or date. Without both, it's not reached |
 | **Not reached** | Nothing. **Deprioritized** unless someone spoke up for it; quote who did |
-| **Dropped** | Dropped from this session, and where it went. Portfolio cuts wait for the plan |
+| **Dropped** | Dropped from this session, and where it went. Portfolio cuts wait for the end-of-series pass |
 | **Off-agenda** | Goes to "Proposed for the series" as a proposal. Not booked |
 
 Rules: quote the moment for every decision; flag any decision that contradicts an earlier one or the

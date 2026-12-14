@@ -1,7 +1,7 @@
 # Template: quarterly check-in
 
-**How the plan is tracked.** One meeting a quarter, against the key results. On the calendar before
-the plan is locked.
+**How the goals are tracked.** One meeting a quarter, against the key results. On the calendar before
+the goals are locked.
 
 Default length: 60 min · time per the calendar invite. It follows the [agenda rules for recurring
 meetings](../guides/agenda-types.md).
@@ -9,7 +9,7 @@ meetings](../guides/agenda-types.md).
 ---
 
 ```
-# Q<n> check-in · <Plan period>
+# Q<n> check-in · <Period>
 
 | KR | Target | Now (source, date) | On track? | What changes |
 |---|---|---|---|---|

@@ -7,7 +7,7 @@ Priya leads production and Jordan leads new business. None of them is real.
 
 ## 1. The itinerary
 
-Facilitator: Sam · Plan covers: 2027 · Recording: confirmed by all four, kept until the plan is locked.
+Facilitator: Sam · Goals cover: 2027 · Recording: confirmed by all four, kept until the goals are locked.
 Time for every session: per the calendar invite.
 
 ### Series goals: what this series must DO
@@ -39,7 +39,7 @@ The advisory board meets in February. That meeting was booked before session 1.
 | S1 | Which fixed-fee work do we stop taking? | 90 | Sam | G2 | draft for review | link |
 | S2 | Which roles do we hire instead of freelancing? | 90 | Priya | G3 | draft for review | link |
 | S3 | What do we chase in 2027? | 120 | Rae | G1, G2 | draft for review | link |
-| v1 | Plan v1 shared for comments | async | Sam | G1 | draft for review | link |
+| v1 | v1 shared for comments | async | Sam | G1 | draft for review | link |
 | Final | Work the comments. No new topics | 60 | Sam | G1 | locked for the leadership team | link |
 
 S1 goes first because it's the least comfortable: it's about money, and about saying no to clients.
@@ -142,7 +142,7 @@ the room test at S2's T-7. Scoreboard: G2, 65 minutes.
 
 ---
 
-## 4. Goals doc at plan v1 (excerpt)
+## 4. Goals doc at v1 (excerpt)
 
 Rung: draft for review · Owner: Sam
 

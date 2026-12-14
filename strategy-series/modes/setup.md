@@ -29,17 +29,21 @@ never offer a standard set, and never fill one in from another organization.
 
 ## Step 3: Logistics, with guesses
 
-One message, at most six questions, each with your best guess so they can say "yes":
+One message, at most seven questions, each with your best guess so they can say "yes":
 
-1. What period does the plan cover? *(Guess: next calendar year.)*
+1. What period do the goals cover? *(Guess: next calendar year.)*
 2. **Who decides, who blesses and who is consulted, per series goal?** One name decides.
-3. **What's the lock ladder?** Who sees the plan after the team: an advisory panel, a board, a funder?
+3. **What's the lock ladder?** Who sees the goals after the team: an advisory panel, a board, a funder?
    *(Guess: draft for review → locked for the leadership team → final.)*
 4. **Will every session be recorded, and has everyone agreed?** See
    [`../guides/recording-and-consent.md`](../guides/recording-and-consent.md). If not, who takes notes?
 5. What goal format? Offer the "Picking one" table in [`../frameworks.md`](../frameworks.md) with your
    recommendation and why. *(Default: OKRs.)*
 6. Who owns each session, and who keeps the slide masters? *(Guess: you, for both.)*
+7. **Goals, or Goals + plan packet?** `goals` ends with the final goals doc. `plan` adds a short packet around the goals
+   for readers outside the room (advisors, a board, funders), with the goals as year one. *(Default:
+   `goals`.)* See [`../plan/README.md`](../plan/README.md). With `plan`, pick a format per packet part
+   from [`../plan/menu.md`](../plan/menu.md) and write the plan-inputs rows into the itinerary.
 
 ## Step 4: Custom framework (only if they have their own format)
 

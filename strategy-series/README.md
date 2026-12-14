@@ -1,7 +1,7 @@
 # Strategy Series
 
 A kit for running a planning series: several sessions over a few weeks, from the first goals
-conversation to a plan your leaders lock in the last one. Point it at any unit, from one team to a
+conversation to goals your leaders lock in the last one, or a full plan built around them. Point it at any unit, from one team to a
 whole organization.
 
 **Only bring the room what needs the room.**
@@ -31,15 +31,24 @@ Use one piece or all of them. The full kit is the agenda, the deck, the overview
 | [Capture grid](core/capture-grid.md) | Where answers are logged, off-screen | With an agenda |
 
 **Templates:** [goals doc](templates/goals-doc.md) (OKRs and a measurability table) · [pre-read](templates/pre-read.md) ·
-[wrap](templates/wrap.md) · [plan v1](templates/plan-v1.md) · [plan on a page](templates/plan-on-a-page.md) ·
+[wrap](templates/wrap.md) · [v1](templates/v1.md) · [goals on a page](templates/goals-on-a-page.md) ·
 [quarterly check-in](templates/quarterly-check-in.md) · [retro](templates/retro.md)
 
 **Guides:** [facilitator guide](guides/facilitator-guide.md) · [rules for every agenda type](guides/agenda-types.md) ·
 [recording and consent](guides/recording-and-consent.md) · [sensitive topics](guides/sensitive-topics.md) ·
 [scale knobs](guides/scale-knobs.md)
 
-**Worked example:** [Northlight Studio](example/northlight-2027.md), a made-up 12-person studio, with
-every template filled in.
+## Goals or plan
+
+**Goals are year one of a plan.** By default the series ends with the final goals doc. If people
+outside the room (advisors, a board, funders) need the why and the where, choose the `plan` output: the
+same series, plus a short [plan packet](plan/README.md) around the goals. Four parts: a 2-page strategic
+frame, the goals as year one, a 1-page budget and a 1-page situation analysis, each with a
+[menu](plan/menu.md) of formats.
+
+**Worked examples:** [Northlight Studio](example/northlight-2027.md), a made-up 12-person studio, with
+every template filled in (output `goals`). [Eastside Tool Library](example/eastside-tool-library.md), a
+made-up volunteer-run nonprofit, through the whole plan packet (output `plan`).
 
 **Goal formats:** OKRs by default, or goals and KPIs, Rocks, OGSM, V2MOM or your own template. See
 [frameworks.md](frameworks.md).
@@ -48,7 +57,7 @@ every template filled in.
 
 | Add-on | What it does |
 |---|---|
-| [AI assistant](SKILL.md) | Drafts setup, agendas, slide beats, wraps and plan v1 from the same templates. Proposes; a person approves |
+| [AI assistant](SKILL.md) | Drafts setup, agendas, slide beats, wraps, v1 and the plan packet from the same templates. Proposes; a person approves |
 | [Inbox from meeting notes](add-ons/inbox-from-meeting-notes.md) | Catches "take it to the strategy session" punts |
 | [Build-return line](add-ons/build-return-line.md) | Tests whether a tool your team builds buys back time |
 | [Three hour numbers per role](add-ons/hours-per-role.md) | Separates the hours you work, can afford, and want |

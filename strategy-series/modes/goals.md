@@ -1,7 +1,7 @@
 # Mode: goals
 
-**What it does:** writes the plan into the goals doc ([`../templates/goals-doc.md`](../templates/goals-doc.md))
-in whatever format the profile names, and runs the pass that makes plan v1.
+**What it does:** writes the goals into the goals doc ([`../templates/goals-doc.md`](../templates/goals-doc.md))
+in whatever format the profile names, and runs the pass that makes v1.
 
 Every rule reads the framework's slots ([`../frameworks.md`](../frameworks.md)), not its name.
 
@@ -11,11 +11,11 @@ For each queued write: find the unit it touches or draft it in the framework's s
 change (no source means `baseline: none yet`); note the session and ask it came from. Stage them as
 one numbered list; write on "go".
 
-## Plan v1 (after the last working session)
+## v1 (after the last working session)
 
 Run in order:
 
-1. **Coverage.** Every series goal that says "produce a plan" is served; every candidate key result
+1. **Coverage.** Every series goal that says "produce next year's goals" is served; every candidate key result
    is either a unit, a watched measure, or on the not-doing list with a reason.
 2. **Quality test** on every unit; show before and after.
 3. **Measurability:** `KR | target | baseline | measurable today? | hole → fix`. A unit that can't be
@@ -26,10 +26,15 @@ Run in order:
 6. **Not-doing list.** The portfolio cuts happen here, at the end of the series, never mid-series.
 7. **Edit pass.**
 
-Share v1 at `draft for review` with a comment deadline ([`../templates/plan-v1.md`](../templates/plan-v1.md)).
+**Output `plan`:** draft top-down instead, so the goals sit inside the arc: arc → theory of change →
+resource envelope → money goal → objectives → key result cuts → budget page → measurability check →
+frame last. Steps 1 to 6 above run inside "objectives" and "key result cuts". The packet itself is the
+`plan` mode's job ([`plan.md`](plan.md)).
+
+Share v1 at `draft for review` with a comment deadline ([`../templates/v1.md`](../templates/v1.md)).
 
 ## The final session
 
-Its agenda is the open comments, nothing else, each through the room test. It leaves with the plan at
+Its agenda is the open comments, nothing else, each through the room test. It leaves with the goals at
 the last rung the team owns; if an outside audience must bless it, that's `locked for <audience>`, and
 `final` comes after their meeting.

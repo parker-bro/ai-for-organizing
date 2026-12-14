@@ -5,7 +5,10 @@ a week:
 
 | Role | Today | Committed | Target | What unlocks Target |
 |---|---|---|---|---|
-| <role, not a name> | Actually worked now | The plan year, on money you already have | The funded aspiration | <the funding, hire or change it needs> |
+| <role, not a name> | Actually worked now | The year ahead, on money you already have | The funded aspiration | <the funding, hire or change it needs> |
+
+With output `plan`, the budget's reconcile check reads Committed here (hours needed vs hours
+committed).
 
 **Target minus Committed, summed across roles, is the investment case:** the hours a budget, a raise or
 a grant would buy.

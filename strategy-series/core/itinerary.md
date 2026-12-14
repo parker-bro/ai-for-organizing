@@ -10,7 +10,7 @@ Google default: one Google Doc. Copy the block below into it.
 ```
 # <Organization> · <Series name, e.g. 2027 planning>
 
-Facilitator: <name> · Plan covers: <period> · Recording: <confirmed / not, and who takes notes>
+Facilitator: <name> · Goals cover: <period> · Output: <goals / plan> · Recording: <confirmed / not, and who takes notes>
 Time for every session: per the calendar invite.
 
 ## Series goals: what this series must DO
@@ -21,7 +21,7 @@ Time for every session: per the calendar invite.
 | G3 | | | | |
 
 ## Candidate key results: targets brought in
-Inputs to the plan, not goals of the series. Each one gets tested in the goals doc.
+Inputs to the goals, not goals of the series. Each one gets tested in the goals doc.
 | Target as said | Who raised it | Where it goes |
 |---|---|---|
 | <"Reach 150 members"> | <name> | goals doc, measurability table |
@@ -35,8 +35,17 @@ draft for review → locked for <audience, e.g. the leadership team> → locked 
 |---|---|---|---|---|---|---|
 | S1 | <the hardest, least comfortable topic goes first> | 90 | <name> | G2 | draft for review | <link> |
 | S2 | | | | | | |
-| v1 | Plan v1 shared for comments | async | <facilitator> | G1 | draft for review | <link> |
+| v1 | v1 shared for comments | async | <facilitator> | G1 | draft for review | <link> |
 | Final | Work the comments. No new topics | 60 | <facilitator> | G1 | <last rung the team owns> | <link> |
+
+## Plan inputs (output `plan` only)
+| Packet part | Format picked | Gathered in | Status |
+|---|---|---|---|
+| Arc | three-year arc | S3 | |
+| Theory of change | three spheres | S1 | |
+| Situation | landscape + SWOT | pre-read before S1 | |
+| Budget | one page by cost center | S2 | |
+<A part with no session left to gather it is flagged when the next agenda is built.>
 
 ## Goal scoreboard
 Computed before each session from the agendas and the wraps. Don't keep it by hand anywhere else.

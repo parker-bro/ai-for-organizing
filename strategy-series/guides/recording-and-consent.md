@@ -7,7 +7,7 @@
 - Ask everyone who'll be in the room: "We record each session so the wrap can quote what was decided.
   Is that OK?" Get a yes from each person, in writing (a reply to the invite is enough).
 - Say where recordings and transcripts are kept, who can open them, and when they're deleted.
-  Default: kept until the plan is locked, then deleted; the wraps are the record.
+  Default: kept until the goals are locked, then deleted; the wraps are the record.
 - Check your recording tool's notice and your local law. Some places require every party's consent.
 
 ## At each session

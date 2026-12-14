@@ -13,6 +13,7 @@ Google default: one Google Sheet, one tab per session.
 | Out | The lettered output it feeds (A, B, C) |
 | Topic | The topic's question, copied from the agenda |
 | Moves | The series goal (G1, G2) |
+| Feeds plan | The packet part it feeds, if the output is `plan` |
 | Said | What was decided or said, in a line, with who said it |
 | Owner | One name, from the deciders |
 | By | A date, or "next session" |

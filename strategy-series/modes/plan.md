@@ -1,32 +1,34 @@
 # Mode: plan
 
-**What it does:** lays out the sessions in the itinerary. The value is in the order, the minutes and
-the owners, not in booking meetings.
+**What it does:** when the output is `plan`, assembles the packet around the goals
+([`../plan/README.md`](../plan/README.md)). It isn't a second process: inputs were tagged
+`Feeds plan: <part>` during the series, and v1 was drafted top-down in goals mode.
 
-## Step 1: Propose the sessions
+## Step 1: Gather
 
-| Order | Session | Why it goes here |
-|---|---|---|
-| 1 | **The hardest, least comfortable topic** | It needs the most time and the most energy, and it shapes the rest |
-| 2 to n | **One area each** | Only areas that carry decisions that pass the room test |
-| v1 | Plan v1, shared for comments | Async, after the last working session |
-| Final | Work the comments | At least a week after v1. No new topics |
+Read the itinerary's plan-inputs rows and the format picked per part ([`../plan/menu.md`](../plan/menu.md)),
+every wrap item tagged `Feeds plan`, the goals doc, and the budget source (the sheet, the mapped sheet,
+or the CSV and its saved column map).
 
-Rules:
-- **A session exists only for Room items.** An area that's all updates goes in a pre-read; an area
-  one person can decide is Solo.
-- **Three decisions an hour.** A 2-hour session holds six. Two hours is the most a session should run.
-- **Every session names its owner**, the series goals it moves and the lock rung it reaches.
-- **The next rung's meeting is booked before each lock.** If the plan goes to a board after the final
-  session, that meeting is on the calendar first.
+## Step 2: Draft each part
 
-## Step 2: Lead times
-
-For each session: agenda done at T-7, pre-read at T-2 working days, run-through at T-1, freeze at
-T-24 hours, wrap within 24 hours after.
+1. **Situation analysis** (1 page) in the picked format, every fact dated.
+2. **Budget** (1 page) from the adapter. Never type a total. For map-your-sheet or other-tool, propose
+   the column map from the sheet's headers and ask the person to confirm it once; save it.
+3. **Reconcile** the budget: one owner per cost center · hours needed vs committed · every dollar to a
+   source row · every number sourced and dated. Anything that fails shows `⚠ not reconciled`.
+4. **Year one:** link or embed the goals doc. Never retype it.
+5. **Add-ons** if picked: governance, stakeholder input.
+6. **Strategic frame** (2 pages), last. Priorities copied word for word from the goals doc; cost read
+   from the budget page.
 
 ## Step 3: Stage it, then stop
 
-Show the sessions table as it would appear in the itinerary, with no dates or clock times. Run the
-edit pass. On "go", write it into the itinerary. Propose calendar holds only if asked, with the exact
-invites; this mode never sends invitations itself.
+Show the packet as one numbered review, with any `⚠ not reconciled` lines first. On "go", write it at
+`locked for the stakeholder round`.
+
+## After the stakeholder round
+
+Log every comment in the feedback register ([`../plan/feedback-register.md`](../plan/feedback-register.md))
+with a proposed disposition. On "go", apply the accepted changes to the goals doc and packet, and draft
+the "you said, we changed" page from the register.

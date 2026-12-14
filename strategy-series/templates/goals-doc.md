@@ -1,7 +1,8 @@
 # Template: goals doc
 
-**Where the plan is written.** It fills up after each wrap, so most of it exists by the last working
-session. Plan v1 and the final plan are this same doc at different lock rungs. Edit it in place; never
+**Where the goals are written.** With output `plan`, this doc is year one of the plan: the
+[packet](../plan/README.md) links or embeds it and never retypes it. It fills up after each wrap, so most of it exists by the last working
+session. v1 and the final goals are this same doc at different lock rungs. Edit it in place; never
 make a "v2" copy.
 
 The default format is OKRs. For goals and KPIs, Rocks, OGSM, V2MOM or your own template, the columns
@@ -12,7 +13,7 @@ Google default: one Google Doc.
 ---
 
 ```
-# <Organization> · <Plan period> plan
+# <Organization> · <Period> goals
 Rung: <draft for review / locked for <audience> / final> · Owner: <facilitator>
 
 ## Objectives and key results
@@ -48,5 +49,5 @@ Anything replaced, dated, newest first.
 - **Never invent a baseline.** No source means `none yet`, and the measurability table catches it.
 - **A key result that can't be measured can't be locked as it stands.** Fix it first.
 - **Every key result names where it came from:** the session and the ask.
-- **The not-doing list is part of the plan.** A plan without one isn't finished. Portfolio cuts land
+- **The not-doing list is part of the goals.** A goals doc without one isn't finished. Portfolio cuts land
   here, at the end of the series, not mid-series.
