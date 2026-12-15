@@ -1,5 +1,9 @@
 # Intake → Access: what changed
 
+## 1.1 · 2026-12-15
+- Setup prints a settings block for your Claude Project's instructions, so the next chat starts set up.
+- The playbook's first screen says how to install the skill and where to practice.
+
 ## 1.0 · 2026-12-08
 - Now installable: a skill (`SKILL.md`) applies the playbook.
 - Clipboard → records: a photo of a paper sign-in sheet becomes a deduped review, staged for

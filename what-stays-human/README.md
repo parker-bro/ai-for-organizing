@@ -36,8 +36,14 @@ It tells you which uses need a lawyer or a specialist to look, and it keeps the 
 2. In Claude, turn on code execution under Settings → Capabilities, then go to Customize → Skills →
    **+** → Create skill → Upload a skill. In other AI tools, paste `SKILL.md` into a project's
    instructions.
-3. Say "set up our AI register". It reads anything you link first, then asks only what it still
-   needs.
+3. Make a Claude Project for it, and say "set up our AI register". It reads anything you link
+   first, then asks only what it still needs. Add the `standard.md` it writes to the project's
+   files, so every later chat starts from it.
+
+Claude Code or Cowork: `/plugin install what-stays-human --marketplace parker-bro/ai-for-organizing`
+
+**Try it in five minutes, no setup:** paste [`example-register.csv`](example-register.csv) into a
+chat with the skill and say "run the AI check-in". It's a made-up production company's register.
 
 The register can live in any sheet, tracker or database. A CSV is fine to start.
 
@@ -47,6 +53,7 @@ The register can live in any sheet, tracker or database. A CSV is fine to start.
 - [`standard-template.md`](standard-template.md): the one-page standard setup fills in for your team
 - [`register-template.csv`](register-template.csv): the register's columns, empty
 - [`example-register.csv`](example-register.csv): five filled rows for a made-up production company
+- [`CHANGELOG.md`](CHANGELOG.md): what changed in each version
 
 Built by Alex Parks from two pieces of his own work: the way a global studio tracked and steered
 its generative AI use across every production, and the human-in-the-loop standard he wrote for a
