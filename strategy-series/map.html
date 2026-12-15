@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Series, mapped</title>
+<meta name="claude:search" content="An interactive workflow map of the Strategy Series kit, a free toolkit for running a planning series from setup to a locked set of goals. Pick a starting point to light the steps it uses, then click any step to see what the facilitator and the leaders do, what they get and what they wait for. Cream, navy and coral swim-lane diagram with a side panel for the plan packet menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF6EC,#121a33);--card:light-dark(#ffffff,#1b2547);--ink:light-dark(#16203F,#FBF6EC);--ink2:light-dark(#1F2A5B,#e9e2d2);
+--mute:light-dark(#5B6280,#a9b0c9);--line:light-dark(#d9d2c2,#34406b);--coral:light-dark(#D9483B,#FF8A7E);--fill:#FF6F61;--gold:#E8B84B;
+--navy:#16203F;--soft:light-dark(#f3ecdd,#18213f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.06;margin:0}
+.wrap{max-width:1520px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px}
+.lock{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.lock svg{width:34px;height:34px;color:var(--ink)}
+.lock span{font-size:15px}.lock b{color:var(--coral)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end;padding:18px 0 22px}
+.hero h1{font-size:clamp(32px,4.4vw,52px)}
+.hero p{margin:12px 0 0;max-width:62ch;color:var(--ink2)}
+.rule{font-weight:800;color:var(--coral)}
+.how{font-size:15px;color:var(--mute);margin:0}
+/* entry points */
+.entry{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0 0 18px}
+.entry button{font:inherit;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;min-height:44px;transition:background .2s,color .2s}
+.entry button b{display:block;font-size:16px;font-weight:800}
+.entry button small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:3px}
+.entry button[aria-pressed=true]{background:var(--navy);color:#FBF6EC;border-color:var(--navy)}
+.entry button[aria-pressed=true] small{color:#d6d9e6}
+.entry button:focus-visible,.step:focus-visible,.src button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 7px;border-radius:999px;border:1.5px dashed var(--coral);color:var(--coral);vertical-align:2px;margin-left:4px}
+/* map */
+.mapbox{overflow-x:auto;padding-bottom:6px}
+.map{display:grid;grid-template-columns:7.5rem repeat(9,minmax(110px,1fr)) 9.5rem;grid-template-rows:auto repeat(4,auto);gap:0 8px;min-width:1400px;position:relative}
+.lanes{display:grid;grid-template-rows:subgrid;grid-row:1/span 5;position:sticky;left:0;z-index:2;background:var(--bg)}
+.lanes div{font-size:13px;font-weight:800;color:var(--mute);padding:12px 8px 12px 0;border-top:1.5px solid var(--line)}
+.lanes div:first-child{border:0}
+.step{display:grid;grid-template-rows:subgrid;grid-row:1/span 5;cursor:pointer;border-radius:16px;transition:opacity .3s,background .2s;outline:none}
+.step:hover,.step.on{background:var(--soft)}
+.step.dim{opacity:.22}
+.step>div{padding:10px 8px;border-top:1.5px solid var(--line);font-size:13px;line-height:1.4}
+.step>.hd{border:0;padding:12px 10px 10px}
+.hd .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#FBF6EC;font-weight:800;font-size:13px}
+.hd h3{font-size:16px;margin-top:8px}
+.hd .sub{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.3}
+.wait{display:block;color:var(--mute);font-style:italic;margin-top:5px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.2;padding:4px 8px;border-radius:8px;margin:0 4px 5px 0;border:1.5px solid var(--ink);transition:opacity .3s,box-shadow .2s}
+.chip.m{background:var(--navy);color:#FBF6EC;border-color:var(--navy)}
+.chip.d{background:transparent}
+.chip.p{border:1.5px dashed var(--coral);color:var(--coral)}
+.chip.glow{box-shadow:0 0 0 3px var(--gold)}
+.plan{display:none;margin-top:6px;color:var(--coral);font-weight:600}
+.showplan .plan{display:block}
+.chip.p{display:none}.showplan .chip.p{display:inline-block}
+.sup{color:var(--mute);font-size:12.5px}
+.loop{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;margin-top:6px;color:var(--coral)}
+.board{grid-row:1/span 5;grid-column:11;background:var(--fill);color:var(--navy);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px;transition:opacity .3s}
+.board h3{font-size:20px}
+.board p{margin:0;font-size:14px;line-height:1.4}
+.board .pp{display:none}.showplan .board .pp{display:block}.showplan .board .gp{display:none}
+.spine{position:absolute;left:7.5rem;right:9.5rem;top:25px;height:3px;pointer-events:none}
+.spine i{display:block;height:100%;background:var(--coral);transform-origin:left;animation:draw 1.2s cubic-bezier(.3,.7,.3,1) .2s both;opacity:.35}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* detail */
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0 6px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.detail h2{grid-column:1/-1;font-size:22px}
+.detail h2 small{font-size:14px;font-weight:600;color:var(--mute);margin-left:8px}
+.detail h4{margin:0 0 4px;font-size:13px;color:var(--mute)}
+.detail p{margin:0;font-size:15px}
+.detail .dp{grid-column:1/-1;color:var(--coral);font-weight:600;display:none;font-size:15px}
+.showplan .detail .dp{display:block}
+.detail .dp:empty{display:none}
+/* lower */
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;padding:22px 0}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:24px;margin-bottom:6px}
+.panel>p{margin:0 0 12px;color:var(--ink2);font-size:15px}
+.src{display:flex;flex-direction:column;gap:8px}
+.src button{font:inherit;text-align:left;cursor:default;background:none;border:0;padding:0;color:var(--ink);display:flex;gap:10px;align-items:baseline}
+.src button .chip{flex:none}
+.src button span{font-size:14px}
+.derived{margin-top:12px;font-size:14px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 8px 8px 0;border-top:1.5px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:800;border-top:0}
+td:first-child{font-weight:800;white-space:nowrap}
+.it{padding:3px 0 6px}.it b{font-weight:800}.it em{font-style:normal;font-size:12px;font-weight:600;color:var(--coral);margin-left:6px}.it span{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.core{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.core div{border:1.5px solid var(--ink);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.35}
+.core b{display:block}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.budget{margin-top:16px;border-top:1.5px solid var(--line);padding-top:14px}
+.budget h3{font-size:18px;margin-bottom:8px}
+.bsrc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bsrc div{background:var(--soft);border-radius:10px;padding:10px;font-size:13.5px;line-height:1.35}
+.bsrc b{display:block}.checks{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13.5px;color:var(--ink2);padding:4px 0 0}
+.key .chip{margin:0 6px 0 0}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--fill);vertical-align:-2px;margin-right:6px}
+footer{border-top:1.5px solid var(--line);padding:18px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
+footer .lock{color:var(--ink)}
+@media(max-width:1000px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:10px}
+ .entry{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lower{grid-template-columns:minmax(0,1fr)}
+ .map{display:flex;flex-direction:column;gap:10px;min-width:0}
+ .lanes,.spine{display:none}
+ .step{display:block;background:var(--card);border:1.5px solid var(--line)}
+ .step>div::before{content:attr(data-l);display:block;font-size:12px;font-weight:800;color:var(--mute);margin-bottom:2px}
+ .step>.hd::before{display:none}
+ .board{grid-column:auto}
+ .detail{grid-template-columns:minmax(0,1fr)}
+ .core,.bsrc{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1.5px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0 2px 7em;white-space:normal}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;font-size:12px;font-weight:800;color:var(--mute)}}
+@media(max-width:520px){.entry{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <a class="lock" href="https://github.com/parker-bro/ai-for-organizing/tree/main/strategy-series"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50.5" cy="49.5" r="3.0" fill="currentColor"/><path d="M45.9 44.9 L46.3 44.4 L46.7 44.0 L47.2 43.6 L47.7 43.2 L48.3 42.9 L48.9 42.6 L49.5 42.4 L50.2 42.3 L50.9 42.3 L51.7 42.3 L52.4 42.4 L53.1 42.6 L53.9 42.8 L54.6 43.2 L55.3 43.6 L55.9 44.1 L56.5 44.6 L57.1 45.3 L57.6 46.0 L58.0 46.7 L58.4 47.5 L58.7 48.4 L58.9 49.3 L59.1 50.2 L59.1 51.2 L59.1 52.1 L58.9 53.1 L58.7 54.1 L58.3 55.0 L57.9 56.0 L57.4 56.9 L56.8 57.7 L56.1 58.5 L55.3 59.3 L54.4 59.9 L53.5 60.5 L52.5 61.0 L51.5 61.4 L50.4 61.7 L49.3 61.9 L48.1 62.0 L47.0 62.0 L45.8 61.9 L44.7 61.7 L43.6 61.3 L42.5 60.8 L41.4 60.3 L40.4 59.6 L39.5 58.8 L38.7 58.0 L37.9 57.0 L37.3 56.0 L36.7 54.9 L36.2 53.7 L35.9 52.5 L35.7 51.3 L35.6 50.0 L35.6 48.8 L35.8 47.5 L36.1 46.2 L36.5 45.0 L37.1 43.8 L37.8 42.7" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.8 42.7 L38.6 41.6 L39.6 40.6 L40.7 39.6 L41.8 38.7 L43.1 38.0 L44.5 37.3 L45.9 36.8 L47.3 36.4 L48.8 36.2 L50.4 36.1 L51.9 36.1 L53.4 36.3 L54.9 36.7 L56.4 37.2 L57.8 37.8 L59.2 38.6 L60.4 39.5 L61.6 40.5 L62.7 41.7 L63.7 42.9 L64.5 44.3 L65.2 45.7 L65.8 47.2 L66.2 48.7 L66.4 50.3 L66.5 51.9 L66.4 53.6 L66.2 55.2 L65.8 56.8 L65.2 58.3 L64.5 59.8 L63.6 61.2 L62.6 62.5 L61.4 63.7 L60.1 64.8 L58.7 65.8 L57.2 66.6 L55.6 67.3 L53.9 67.8 L52.2 68.1 L50.4 68.3 L48.6 68.3 L46.8 68.1 L45.0 67.7 L43.3 67.2 L41.6 66.4 L39.9 65.5 L38.4 64.4 L36.9 63.2 L35.6 61.8 L34.4 60.2 L33.3 58.6 L32.4 56.8 L31.7 54.9 L31.1 53.0 L30.7 51.0 L30.6 48.9 L30.6 46.9 L30.8 44.8 L31.2 42.7 L31.9 40.7 L32.7 38.7 L33.7 36.8 L34.9 35.0" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M34.9 35.0 L36.3 33.3 L37.7 31.9 L39.3 30.5 L41.0 29.4 L42.9 28.4 L44.8 27.6 L46.9 27.0 L49.0 26.6 L51.1 26.4 L53.3 26.4 L55.4 26.7 L57.6 27.1 L59.7 27.8 L61.7 28.7 L63.7 29.8 L65.6 31.1 L67.3 32.6 L68.9 34.3 L70.3 36.1 L71.6 38.1 L72.7 40.2 L73.5 42.4 L74.2 44.7 L74.6 47.0 L74.8 49.4 L74.8 51.9 L74.5 54.3 L74.0 56.7 L73.2 59.1 L72.3 61.4 L71.1 63.6 L69.7 65.7 L68.1 67.7 L66.3 69.5 L64.3 71.1 L62.2 72.5 L59.9 73.8 L57.5 74.8 L55.0 75.5 L52.5 76.1 L49.9 76.4 L47.3 76.4 L44.6 76.2 L42.1 75.7 L39.5 75.0 L37.0 74.0 L34.7 72.8 L32.4 71.4 L30.3 69.8 L28.4 67.9 L26.7 65.9 L25.2 63.7 L23.8 61.3 L22.8 58.9 L21.9 56.3 L21.4 53.6 L21.1 50.9 L21.0 48.2 L21.3 45.5 L21.8 42.8 L22.6 40.2 L23.6 37.6 L24.9 35.2 L26.5 32.9" fill="none" stroke="var(--coral)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 32.9 L28.2 30.7 L30.3 28.7 L32.6 26.9 L35.0 25.2 L37.6 23.9 L40.3 22.7 L43.2 21.9 L46.1 21.3 L49.0 21.0 L52.0 20.9 L55.0 21.2 L57.9 21.8 L60.8 22.6 L63.6 23.8 L66.3 25.2 L68.8 26.8 L71.2 28.7 L73.3 30.8 L75.3 33.2 L77.0 35.7 L78.5 38.4 L79.7 41.2 L80.6 44.1 L81.2 47.1 L81.5 50.2 L81.5 53.3 L81.2 56.4 L80.6 59.4 L79.7 62.4 L78.5 65.3 L77.0 68.1 L75.2 70.7 L73.2 73.1 L71.0 75.3 L68.5 77.3 L65.8 79.0 L62.9 80.5 L60.0 81.7 L56.8 82.6 L53.6 83.1 L50.4 83.4 L47.1 83.3 L43.8 82.9 L40.6 82.2 L37.5 81.1 L34.4 79.8 L31.5 78.1 L28.7 76.2 L26.2 73.9 L23.8 71.5 L21.7 68.8 L19.9 65.9 L18.4 62.8 L17.1 59.5 L16.2 56.2 L15.6 52.7 L15.3 49.2 L15.4 45.7 L15.8 42.1 L16.6 38.7 L17.7 35.3 L19.2 32.0 L20.9 28.8 L23.0 25.8" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.0 25.8 L25.3 23.1 L27.9 20.6 L30.7 18.3 L33.7 16.4 L36.9 14.8 L40.2 13.4 L43.7 12.4 L47.3 11.8 L50.9 11.5 L54.6 11.6 L58.3 12.0 L61.9 12.8 L65.4 14.0 L68.8 15.5 L72.0 17.3 L75.1 19.4 L78.0 21.9 L80.6 24.6 L82.9 27.6 L84.9 30.8 L86.7 34.2 L88.1 37.8 L89.1 41.5 L89.8 45.3 L90.1 49.1 L90.0 53.0 L89.5 56.9 L88.7 60.7 L87.5 64.4 L85.9 68.1 L84.0 71.5 L81.7 74.8 L79.1 77.8 L76.3 80.6 L73.1 83.0 L69.8 85.2 L66.2 87.1 L62.5 88.5 L58.6 89.7 L54.6 90.4 L50.6 90.7 L46.5 90.7 L42.4 90.2 L38.4 89.4 L34.5 88.2 L30.8 86.5 L27.2 84.6 L23.8 82.2 L20.6 79.6 L17.7 76.6 L15.1 73.4 L12.8 69.9 L10.9 66.2 L9.4 62.3 L8.2 58.3 L7.4 54.2 L7.1 50.0 L7.1 45.8 L7.6 41.6 L8.5 37.4 L9.8 33.4 L11.5 29.5 L13.6 25.7 L16.0 22.2 L18.8 19.0" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><span>Strategy Series</span></a>
+ <span class="how">A free kit · runs by hand in Google Docs, Slides and Sheets</span>
+</header>
+
+<section class="hero">
+ <div>
+  <h1>How a strategy series runs, from the first question to what you hand your board.</h1>
+  <p>Several sessions over a few weeks, ending in goals your leaders lock in the last one. The people run it. The kit's one rule: <span class="rule">only bring the room what needs the room.</span></p>
+ </div>
+ <p class="how">Pick where you're starting. The steps you'll use light up. Click any step to see what you do, what you get and what you wait for.</p>
+</section>
+
+<nav class="entry" aria-label="Where are you starting?" id="entry"></nav>
+
+<div class="mapbox"><div class="map" id="map">
+ <div class="lanes" aria-hidden="true"><div></div><div>Facilitator does</div><div>Leaders do · <i>wait for</i></div><div>What exists after</div><div>Help, if you want it</div></div>
+ <div class="spine" aria-hidden="true"><i></i></div>
+</div></div>
+
+<section class="detail" id="detail" aria-live="polite"></section>
+
+<div class="key" aria-label="Key">
+ <span><span class="chip m">Master</span>edited by hand, one per level</span>
+ <span><span class="chip d">Built from a master</span>never edited on its own</span>
+ <span><span class="chip p" style="display:inline-block">Plan packet</span>only with Goals + plan packet</span>
+ <span><i>Italic</i> = what people wait for</span>
+ <span><span class="dot"></span>where it ends</span>
+</div>
+
+<section class="lower">
+ <div class="panel">
+  <h2>Where things live</h2>
+  <p>Four masters, one per level. Everything else is built from them. Point at a master to see it on the map.</p>
+  <div class="src" id="src"></div>
+  <p class="derived">Built from them: the deck, the overview, the capture grid, the pre-read, each wrap, the feedback register, the Series report, charters, Where to start, goals on a page, and with a plan, the packet. If one disagrees with its master, the master wins.</p>
+  <div class="budget">
+   <h3>One budget source</h3>
+   <p class="derived" style="margin:0 0 10px">The plan's budget page and close-out read the same source and run the same four checks, so the two never disagree.</p>
+   <div class="bsrc">
+    <div><b>Sheet template</b>The default: budget line, program, year, planned, source, owning role, plus actual if you track it</div>
+    <div><b>Map your existing sheet</b>Your sheet stays the source. Fill in the column map once</div>
+    <div><b>Other tool</b>Export from accounting or a CRM to CSV, with the column map saved for next time</div>
+    <div><b>Manual</b>A fill-in table, with totals computed, never typed</div>
+   </div>
+   <h3 style="margin-top:14px">The four checks</h3>
+   <ol class="checks"><li>One owning role per budget line, and every role owns at least one</li><li>Role hours vs capacity</li><li>Program hours vs role hours</li><li>Program dollars vs budget</li></ol>
+   <p class="note">Every dollar ties to a source row, and every number has a source and a date. A failed check stays visible as ⚠ not reconciled until it's fixed or accepted with a one-line reason.</p>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>The plan packet</h2>
+  <p>Only with <b>Goals + plan packet</b>. Goals are year one of a plan: the packet is the frame that makes them legible to people who weren't in the room. Same series, no second process. Picks happen at setup.</p>
+  <div class="core">
+   <div><b>Strategic frame</b>2 pages: why, the multi-year arc, theory of change, the situation in 3 lines, 3 priorities, cost, the ask</div>
+   <div><b>Year one</b>The goals doc, linked or embedded, never re-typed</div>
+   <div><b>Budget</b>1 page</div>
+   <div><b>Situation analysis</b>1-page appendix</div>
+  </div>
+  <table class="stack"><thead><tr><th>Part</th><th>Formats, start item first</th></tr></thead><tbody id="menu"></tbody></table>
+  <p class="note">Start with the first item if nothing else fits. Governance and stakeholder input are add-ons. The feedback register isn't in the packet: close-out owns it, and the final packet reads from it.</p>
+ </div>
+</section>
+
+<footer>
+ <a class="lock" href="https://github.com/parker-bro/ai-for-organizing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50.5" cy="49.5" r="3.0" fill="currentColor"/><path d="M45.9 44.9 L46.3 44.4 L46.7 44.0 L47.2 43.6 L47.7 43.2 L48.3 42.9 L48.9 42.6 L49.5 42.4 L50.2 42.3 L50.9 42.3 L51.7 42.3 L52.4 42.4 L53.1 42.6 L53.9 42.8 L54.6 43.2 L55.3 43.6 L55.9 44.1 L56.5 44.6 L57.1 45.3 L57.6 46.0 L58.0 46.7 L58.4 47.5 L58.7 48.4 L58.9 49.3 L59.1 50.2 L59.1 51.2 L59.1 52.1 L58.9 53.1 L58.7 54.1 L58.3 55.0 L57.9 56.0 L57.4 56.9 L56.8 57.7 L56.1 58.5 L55.3 59.3 L54.4 59.9 L53.5 60.5 L52.5 61.0 L51.5 61.4 L50.4 61.7 L49.3 61.9 L48.1 62.0 L47.0 62.0 L45.8 61.9 L44.7 61.7 L43.6 61.3 L42.5 60.8 L41.4 60.3 L40.4 59.6 L39.5 58.8 L38.7 58.0 L37.9 57.0 L37.3 56.0 L36.7 54.9 L36.2 53.7 L35.9 52.5 L35.7 51.3 L35.6 50.0 L35.6 48.8 L35.8 47.5 L36.1 46.2 L36.5 45.0 L37.1 43.8 L37.8 42.7" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.8 42.7 L38.6 41.6 L39.6 40.6 L40.7 39.6 L41.8 38.7 L43.1 38.0 L44.5 37.3 L45.9 36.8 L47.3 36.4 L48.8 36.2 L50.4 36.1 L51.9 36.1 L53.4 36.3 L54.9 36.7 L56.4 37.2 L57.8 37.8 L59.2 38.6 L60.4 39.5 L61.6 40.5 L62.7 41.7 L63.7 42.9 L64.5 44.3 L65.2 45.7 L65.8 47.2 L66.2 48.7 L66.4 50.3 L66.5 51.9 L66.4 53.6 L66.2 55.2 L65.8 56.8 L65.2 58.3 L64.5 59.8 L63.6 61.2 L62.6 62.5 L61.4 63.7 L60.1 64.8 L58.7 65.8 L57.2 66.6 L55.6 67.3 L53.9 67.8 L52.2 68.1 L50.4 68.3 L48.6 68.3 L46.8 68.1 L45.0 67.7 L43.3 67.2 L41.6 66.4 L39.9 65.5 L38.4 64.4 L36.9 63.2 L35.6 61.8 L34.4 60.2 L33.3 58.6 L32.4 56.8 L31.7 54.9 L31.1 53.0 L30.7 51.0 L30.6 48.9 L30.6 46.9 L30.8 44.8 L31.2 42.7 L31.9 40.7 L32.7 38.7 L33.7 36.8 L34.9 35.0" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M34.9 35.0 L36.3 33.3 L37.7 31.9 L39.3 30.5 L41.0 29.4 L42.9 28.4 L44.8 27.6 L46.9 27.0 L49.0 26.6 L51.1 26.4 L53.3 26.4 L55.4 26.7 L57.6 27.1 L59.7 27.8 L61.7 28.7 L63.7 29.8 L65.6 31.1 L67.3 32.6 L68.9 34.3 L70.3 36.1 L71.6 38.1 L72.7 40.2 L73.5 42.4 L74.2 44.7 L74.6 47.0 L74.8 49.4 L74.8 51.9 L74.5 54.3 L74.0 56.7 L73.2 59.1 L72.3 61.4 L71.1 63.6 L69.7 65.7 L68.1 67.7 L66.3 69.5 L64.3 71.1 L62.2 72.5 L59.9 73.8 L57.5 74.8 L55.0 75.5 L52.5 76.1 L49.9 76.4 L47.3 76.4 L44.6 76.2 L42.1 75.7 L39.5 75.0 L37.0 74.0 L34.7 72.8 L32.4 71.4 L30.3 69.8 L28.4 67.9 L26.7 65.9 L25.2 63.7 L23.8 61.3 L22.8 58.9 L21.9 56.3 L21.4 53.6 L21.1 50.9 L21.0 48.2 L21.3 45.5 L21.8 42.8 L22.6 40.2 L23.6 37.6 L24.9 35.2 L26.5 32.9" fill="none" stroke="var(--coral)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 32.9 L28.2 30.7 L30.3 28.7 L32.6 26.9 L35.0 25.2 L37.6 23.9 L40.3 22.7 L43.2 21.9 L46.1 21.3 L49.0 21.0 L52.0 20.9 L55.0 21.2 L57.9 21.8 L60.8 22.6 L63.6 23.8 L66.3 25.2 L68.8 26.8 L71.2 28.7 L73.3 30.8 L75.3 33.2 L77.0 35.7 L78.5 38.4 L79.7 41.2 L80.6 44.1 L81.2 47.1 L81.5 50.2 L81.5 53.3 L81.2 56.4 L80.6 59.4 L79.7 62.4 L78.5 65.3 L77.0 68.1 L75.2 70.7 L73.2 73.1 L71.0 75.3 L68.5 77.3 L65.8 79.0 L62.9 80.5 L60.0 81.7 L56.8 82.6 L53.6 83.1 L50.4 83.4 L47.1 83.3 L43.8 82.9 L40.6 82.2 L37.5 81.1 L34.4 79.8 L31.5 78.1 L28.7 76.2 L26.2 73.9 L23.8 71.5 L21.7 68.8 L19.9 65.9 L18.4 62.8 L17.1 59.5 L16.2 56.2 L15.6 52.7 L15.3 49.2 L15.4 45.7 L15.8 42.1 L16.6 38.7 L17.7 35.3 L19.2 32.0 L20.9 28.8 L23.0 25.8" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.0 25.8 L25.3 23.1 L27.9 20.6 L30.7 18.3 L33.7 16.4 L36.9 14.8 L40.2 13.4 L43.7 12.4 L47.3 11.8 L50.9 11.5 L54.6 11.6 L58.3 12.0 L61.9 12.8 L65.4 14.0 L68.8 15.5 L72.0 17.3 L75.1 19.4 L78.0 21.9 L80.6 24.6 L82.9 27.6 L84.9 30.8 L86.7 34.2 L88.1 37.8 L89.1 41.5 L89.8 45.3 L90.1 49.1 L90.0 53.0 L89.5 56.9 L88.7 60.7 L87.5 64.4 L85.9 68.1 L84.0 71.5 L81.7 74.8 L79.1 77.8 L76.3 80.6 L73.1 83.0 L69.8 85.2 L66.2 87.1 L62.5 88.5 L58.6 89.7 L54.6 90.4 L50.6 90.7 L46.5 90.7 L42.4 90.2 L38.4 89.4 L34.5 88.2 L30.8 86.5 L27.2 84.6 L23.8 82.2 L20.6 79.6 L17.7 76.6 L15.1 73.4 L12.8 69.9 L10.9 66.2 L9.4 62.3 L8.2 58.3 L7.4 54.2 L7.1 50.0 L7.1 45.8 L7.6 41.6 L8.5 37.4 L9.8 33.4 L11.5 29.5 L13.6 25.7 L16.0 22.2 L18.8 19.0" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><span>Alex Parks · <b>Meson</b></span></a>
+ <span>Strategy Series is free under the MIT License. Map of version 2.1.</span>
+</footer>
+</div>
+
+<script>
+{
+const steps=[
+{id:'setup',n:1,h:'Setup',sub:'4 to 6 weeks before session 1',
+ f:'Asks open questions, sorts DO or TARGET, writes the lock ladder. Asks: goals or plan?',
+ l:'Answer the questions. One decider per series goal',w:'The list read back',
+ o:[['Itinerary','m','itin']],p:[['Menu picks','p'],['Budget adapter','p']],
+ s:'AI assistant can draft it (setup mode)',
+ dDo:'Ask what this series must do. Sort each answer as DO (a series goal) or TARGET (a candidate key result) and read the list back. Name one decider per goal. Write the lock ladder. Confirm every session will be recorded. Ask once: goals or plan?',
+ dGet:'The itinerary: series goals, decision rights, the lock ladder and the output.',dWait:'Leaders answer the open questions and fix the read-back.',
+ dPlan:'Goals + plan packet: pick a format for each packet part from the menu, and pick where the budget numbers come from.',
+ dUpd:'Update mode runs first. Read every live charter against reality, the Series report, then the register\'s dispositions. Roll the arc forward: year two becomes year one. Re-run the situation analysis in the same format and mark what moved. Test the theory of change against the evidence. Write any change of direction down as a decision.'},
+{id:'intake',n:2,h:'Intake',sub:'Setup week',
+ f:'Gathers what\'s already live and runs the room test on each item',
+ l:'Send anything they want "on the strategy agenda"',w:'An outcome per item by T-7',
+ o:[['Inbox, in the itinerary','m','itin'],['Candidate key results','m','itin']],p:[],
+ s:'Add-on: inbox from meeting notes',
+ dDo:'Gather last period\'s plan, open work and anything someone wants on the strategy agenda. Run the room test on each item. What needs a room lands in "Proposed for the series".',
+ dGet:'A sorted inbox and a list of candidate key results, both in the itinerary.',dWait:'Each item gets one outcome by T-7. The inbox is a proposal, not a booking.',dPlan:'',dUpd:''},
+{id:'sessions',n:3,h:'Sessions',sub:'Before invites go out',
+ f:'Lays out the sessions, hardest topic first. Sets the v1 date. Freezes the kit',
+ l:'Accept the invites',w:'Invites on the calendar',
+ o:[['Sessions table','m','itin'],['Calendar holds','m','cal']],p:[],
+ s:'The calendar holds the time',
+ dDo:'Lay out the sessions: minutes, owner and the series goal each one moves. Put the hardest, least comfortable topic first. Set the v1 date, with the final session at least a week after it. Freeze the kit, then send invites.',
+ dGet:'Sessions in the itinerary, invites on the calendar. No clock times anywhere else.',dWait:'Leaders wait for invites. Every session names its owner.',dPlan:'',dUpd:''},
+{id:'session',n:4,h:'Each working session',sub:'Repeat per session',loop:true,
+ f:'Agenda T-7, pre-read T-2, run-through T-1, freeze T-24. Wrap within 24h',
+ l:'Read the pre-read. Decide in the room, three decisions an hour',w:'The wrap within 24 hours',
+ o:[['Agenda','m','agenda'],['Pre-read','d'],['Deck','d','x'],['Overview','d','x'],['Capture grid','d','x'],['Wrap','d']],p:[['Feeds plan tags','p']],
+ s:'Recorder: a second person, or AI from the transcript',
+ dDo:'Build: agenda done at T-7, pre-read out at T-2 working days, run-through at T-1, freeze at T-24 hours. In the session: silent read, overview on screen, answers into the grid off-screen, a read-back at the end. Wrap within 24 hours: one verdict per ask.',
+ dGet:'One agenda per session (the master) and one wrap. The deck, overview and grid are built from the agenda. Small writes go into the goals doc after each wrap.',
+ dWait:'Leaders read the pre-read before they arrive and wait for the wrap within 24 hours.',
+ dPlan:'Goals + plan packet: any topic that produces a plan input is tagged Feeds plan: <part>. The itinerary keeps one row per part with the session that gathers it, and a part with no session left gets flagged at build. The default fix is a facilitator drafting step before v1; the others are a writing ask or a pre-read.',dUpd:''},
+{id:'v1',n:5,h:'v1',sub:'After the last working session',
+ f:'Drafts v1 of the goals: ranks, cuts to size, fills the measurability table',
+ l:'Comment on the line by the deadline',w:'v1, shared at draft for review',
+ o:[['Goals doc','m','goals']],p:[['Packet, drafted','p']],
+ s:'AI assistant can draft v1 (goals mode)',
+ dDo:'Draft v1 within a week of the last working session. Most of the goals doc is already filled from the wraps. Rank, cut to size, fill the measurability table and write the won\'t-do list. Share it at draft for review with a comment deadline.',
+ dGet:'The goals doc at draft for review, with comments on the lines they\'re about.',dWait:'Leaders wait for v1, then comment by the deadline.',
+ dPlan:'Goals + plan packet: draft top-down so the goals sit inside the arc: arc, theory of change, resource envelope, money goal, objectives, key result cuts, budget page, measurability check, strategic frame last. Draft the packet with v1: link the goals doc (never retype it), reconcile the budget with the four checks, frame last. Both go out for comments together.',
+ dUpd:'Update mode: start the new goals from year one of the rolled arc.'},
+{id:'final',n:6,h:'Final session',sub:'At least a week after v1',
+ f:'Sorts comments: accepted, for the room, or out of scope',
+ l:'Work the team\'s comments. No new topics. Approve 3 to 5 stakeholder questions',w:'The open comments list',
+ o:[['Goals doc, locked','m','goals'],['Stakeholder questions','d']],p:[['Packet, locked','p']],
+ s:'',
+ dDo:'Sort every comment before the agenda is built: accepted, a question for the room, or out of scope. The agenda is the open comments, nothing else.',
+ dGet:'The goals, locked for the stakeholder round, and its last output: 3 to 5 specific questions to put to stakeholders.',dWait:'Leaders wait for the open comments list.',dPlan:'Goals + plan packet: the packet is locked in the same session, at locked for the stakeholder round.',dUpd:''},
+{id:'input',n:7,h:'Stakeholder input',sub:'One or more rounds',
+ f:'Sends the locked draft with the approved questions. Logs every point with a disposition',
+ l:'Advisors, a board or funders answer specific questions',w:'A reply-by date',
+ o:[['Feedback register','d'],['Final goals doc','m','goals']],p:[['Final packet','p']],
+ s:'',
+ dDo:'Send the draft at locked for the stakeholder round with the questions the final session approved, not "any thoughts?". Those questions open the feedback register. Log every point in the feedback register, one disposition each: incorporated, partly, declined (with a reason) or open.',
+ dGet:'Stakeholder input closed, and the final goals doc. It can\'t ship with an open item that has no owner.',dWait:'Outside readers get the locked draft and reply by the date.',
+ dPlan:'Goals + plan packet: the packet is the draft that goes out, and the final packet comes back with the final goals doc.',dUpd:''},
+{id:'close',n:8,h:'Close-out',sub:'When the goals doc is final',
+ f:'Series report, charters, live gate, reconciliation, one review, hand-off',
+ l:'Program owners get a charter and Where to start',w:'The facilitator\'s go',
+ o:[['Series report','d','goals'],['Charters','d'],['Where to start','d'],['Outcome piece','d']],p:[['You said, we did','p']],
+ s:'No database needed: one spreadsheet and a folder of docs',
+ dDo:'Check every objective has an owner and every key result a target. Write the Series report, one charter per surviving program, run the live gate and the four people-and-money checks, hold one review of about 90 minutes, then tidy and hand off. Nothing is sent automatically.',
+ dGet:'Programs someone else could run, the cycle folder, Where to start, and the stakeholder outcome piece: you said X, we did Y.',dWait:'Everything waits for the facilitator\'s one go.',
+ dPlan:'Goals + plan packet: the outcome piece is the final packet with its "you said, we did" page. Not a second document.',dUpd:''},
+{id:'retro',n:9,h:'Retro',sub:'Within 2 weeks of close-out',
+ f:'Runs the retro and books the quarterly check-in',
+ l:'Quarterly check-in against the key results',w:'The check-in invite',
+ o:[['Retro notes','d']],p:[],
+ s:'Add-ons: build-return line, hours per role',
+ dDo:'Run the retro on how the series ran. Then put a quarterly check-in on the calendar against the key results. Mid-year, the check-in can run the live gate alone as a 10-minute health check.',
+ dGet:'Notes that open next year\'s setup.',dWait:'Leaders wait for the first check-in.',dPlan:'',dUpd:''}
+];
+const entries=[
+ {id:'full',h:'Run the full kit',s:'Every piece: agenda, deck, overview and capture grid',on:'all'},
+ {id:'session',h:'One session only',s:'Just a better agenda or deck for one meeting',on:['session']},
+ {id:'goals',h:'Goals only',s:'The default: next year\'s goals, locked. Slides optional',on:'all',noX:true},
+ {id:'plan',h:'Goals + plan packet',s:'Outside readers need three to five years of why and where',on:'all',plan:true},
+ {id:'update',h:'Update last year\'s plan',s:'Roll last year\'s arc forward one year',on:'all',plan:true,upd:true}
+];
+const masters=[['Calendar','cal','holds the time'],['Itinerary','itin','holds the series'],['Agenda','agenda','holds each session'],['Goals doc','goals','holds the output']];
+const menu=[
+ ['Situation',[['Landscape or peer map + SWOT','You need one page that shows who else is out there and where you stand'],['Competitive alternatives','"Nothing", doing it yourself, a friend helping or an AI tool is your real competitor'],['MacMillan matrix','You\'re a nonprofit deciding which programs to grow, share or exit'],['PESTLE','Outside forces will move your year more than any competitor'],['Stakeholder map','Who has power and interest matters more than the market']]],
+ ['Theory of change',[['Three spheres: control, influence, concern','You want ambition without overclaiming. Big ambitions go in concern, as direction'],['Logic model','A funder asks for inputs, activities, outputs and outcomes in rows'],['Outcomes pathway','The change happens in steps, and each needs the one before'],['If-then-because statements','You need a few testable bets, not a diagram']]],
+ ['Arc',[['Three-year arc, one line a year, plus what unlocks the next','Most organizations. Short enough to remember'],['Horizons 1, 2, 3','You run today\'s work while building tomorrow\'s'],['Phase gates','Each stage has a clear test before the next starts'],['North-star metric with waypoints','One number really does sum up the direction']]],
+ ['Budget',[['One page by cost center and source','Most organizations'],['Floor, plan and stretch','Funding is uncertain and readers need to see what each level buys'],['Program budget','Funders fund programs, not cost centers'],['Runway chart','Cash timing is the risk, not the annual total']]],
+ ['Governance (add-on)',[['Who decides today, and the path to the next body','You\'re growing into a board, an advisory group or a new structure'],['RACI','Decision rights across teams are the confusion'],['Board composition grid','You\'re recruiting board members and need to show the gaps']]],
+ ['Stakeholder input (add-on)',[['What we heard, from whom, what changed','You talked to people and want to show it mattered'],['Survey summary','You ran a survey with enough responses to report'],['Listening-session log','You held sessions and need a record of each']]]
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chip=c=>`<span class="chip ${c[1]}"${c[2]?` data-src="${c[2]}"`:''}>${esc(c[0])}</span>`;
+const map=document.getElementById('map');
+map.insertAdjacentHTML('beforeend',steps.map(s=>`<div class="step" tabindex="0" role="button" data-id="${s.id}" aria-label="${esc(s.n+'. '+s.h)}">
+<div class="hd"><span class="n">${s.n}</span><h3>${esc(s.h)}</h3><span class="sub">${esc(s.sub)}</span>${s.planOnly?'<span class="tag" style="margin:6px 0 0">plan only</span>':''}${s.loop?'<span class="loop">Build → Session → Wrap</span>':''}</div>
+<div data-l="Facilitator does">${esc(s.f)}</div>
+<div data-l="Leaders do · wait for">${esc(s.l)}<span class="wait">${esc(s.w)}</span></div>
+<div data-l="What exists after">${s.o.map(chip).join('')}${!s.o.length&&!s.p.length?'—':''}${s.p.map(chip).join('')}</div>
+<div data-l="Help, if you want it" class="sup">${esc(s.s||'—')}</div></div>`).join('')+
+`<div class="board"><h3>What you hand your board</h3><p class="gp">The final goals doc, and the outcome piece: goals on a page or a deck. You said X, we did Y.</p><p class="pp">The final plan packet: frame, year one, budget, situation, with its "you said, we did" page.</p></div>`);
+document.getElementById('entry').innerHTML=entries.map(e=>`<button type="button" data-e="${e.id}" aria-pressed="false"><b>${esc(e.h)}${e.coming?'<span class="tag">coming</span>':''}</b><small>${esc(e.s)}</small></button>`).join('');
+document.getElementById('src').innerHTML=masters.map(m=>`<button type="button" data-m="${m[1]}"><span class="chip m">${m[0]}</span><span>${m[2]}</span></button>`).join('');
+document.getElementById('menu').innerHTML=menu.map(r=>`<tr><td data-l="Part">${esc(r[0])}</td><td data-l="Formats">${r[1].map((it,i)=>`<div class="it${i?'':' st'}"><b>${esc(it[0])}</b>${i?'':' <em>start here</em>'}<span>Pick it when: ${esc(it[1])}</span></div>`).join('')}</td></tr>`).join('');
+let cur=entries[0],sel=steps[0];
+const detail=document.getElementById('detail');
+function show(s){sel=s;
+ document.querySelectorAll('.step').forEach(el=>el.classList.toggle('on',el.dataset.id===s.id));
+ const extra=cur.upd&&s.dUpd?s.dUpd:s.dPlan;
+ detail.innerHTML=`<h2>${s.n}. ${esc(s.h)}<small>${esc(s.sub)}</small></h2>
+<div><h4>What you do</h4><p>${esc(s.dDo)}</p></div><div><h4>What you get</h4><p>${esc(s.dGet)}</p></div><div><h4>What you wait for</h4><p>${esc(s.dWait)}</p></div>
+<p class="dp">${esc(extra||'')}</p>${s.planOnly?'<p class="dp" style="display:block">Only with Goals + plan packet.</p>':''}`;}
+function pick(e){cur=e;
+ document.querySelectorAll('.entry button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e.id));
+ document.body.classList.toggle('showplan',!!e.plan);
+ document.querySelectorAll('.step').forEach(el=>{const st=steps.find(x=>x.id===el.dataset.id);el.classList.toggle('dim',(e.on!=='all'&&!e.on.includes(st.id))||(st.planOnly&&!e.plan))});
+ document.querySelector('.board').style.opacity=e.id==='session'?.22:1;
+ document.querySelectorAll('.chip[data-src=x]').forEach(c=>c.style.opacity=e.noX?.3:1);
+ if((e.on!=='all'&&!e.on.includes(sel.id))||(sel.planOnly&&!e.plan))show(steps.find(s=>s.id===(e.on==='all'?'setup':e.on[0])));else show(sel);
+ try{localStorage.setItem('ss-entry',e.id)}catch(_){}}
+document.getElementById('entry').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)pick(entries.find(e=>e.id===b.dataset.e))});
+map.addEventListener('click',ev=>{const el=ev.target.closest('.step');if(el&&!el.classList.contains('dimx'))show(steps.find(s=>s.id===el.dataset.id))});
+map.addEventListener('keydown',ev=>{const el=ev.target.closest('.step');if(el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();show(steps.find(s=>s.id===el.dataset.id))}});
+const src=document.getElementById('src');
+const glow=m=>document.querySelectorAll('.map .chip[data-src]').forEach(c=>c.classList.toggle('glow',c.dataset.src===m));
+src.addEventListener('mouseover',ev=>{const b=ev.target.closest('button');glow(b?b.dataset.m:'')});
+src.addEventListener('focusin',ev=>{const b=ev.target.closest('button');glow(b?b.dataset.m:'')});
+src.addEventListener('mouseleave',()=>glow(''));src.addEventListener('focusout',()=>glow(''));
+let start='full';try{start=localStorage.getItem('ss-entry')||'full'}catch(_){}
+pick(entries.find(e=>e.id===start)||entries[0]);
+}
+</script>
+</body>
+</html>

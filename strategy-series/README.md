@@ -16,6 +16,9 @@ Nothing has to be installed. The AI assistant is an optional add-on.
 2. Read the [room test](room-test.md). It decides what a session spends its minutes on.
 3. When you want the whole path, with lead times and roles, read the [runbook](RUNBOOK.md).
 
+To see the whole series on one page, open the [workflow map](map.html). Download the file and open it in a
+browser (GitHub shows its code instead). Pick where you're starting, and the steps you'll use light up.
+
 ## Words you'll see
 
 | Word | Means |

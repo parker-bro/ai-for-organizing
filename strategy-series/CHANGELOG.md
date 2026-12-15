@@ -1,5 +1,10 @@
 # Strategy Series: what changed
 
+## Unreleased
+- **Workflow map** (`map.html`): the nine phases on one interactive page, with who does what, what
+  each step produces, the plan packet menu and the one budget source. Pick a starting point to light
+  the steps it uses.
+
 ## 2.1 · 2026-12-15
 Tightened from a live run's review. No new pieces.
 - **One fit rule everywhere:** at most three room decisions an hour. Count decisions, not topics; the
