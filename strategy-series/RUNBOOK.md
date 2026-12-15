@@ -1,6 +1,6 @@
 # Runbook: one strategy series, start to finish
 
-One page. It works with whichever pieces of the kit you use.
+The whole series in one doc. It works with whichever pieces of the kit you use. New here? Start with the [quickstart](QUICKSTART.md).
 
 ## Who does what
 

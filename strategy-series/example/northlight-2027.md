@@ -7,14 +7,14 @@ Priya leads production and Jordan leads new business. None of them is real.
 
 ## 1. The itinerary
 
-Facilitator: Sam · Goals cover: 2027 · Recording: confirmed by all four, kept until the goals are locked.
+Facilitator: Sam · Goals cover: 2027 · Output: goals · Recording: confirmed by all four, kept until the goals are locked.
 Time for every session: per the calendar invite.
 
 ### Series goals: what this series must DO
 
 | # | Series goal | Decides | Blesses | Consulted |
 |---|---|---|---|---|
-| G1 | Produce the 2027 plan | Rae | Advisory board | Sam, Priya, Jordan |
+| G1 | Produce our 2027 goals | Rae | Advisory board | Sam, Priya, Jordan |
 | G2 | Take stock of 2026's work and right-size what we take on in 2027 | Sam | Rae | Priya |
 | G3 | Decide which roles we stop freelancing, or name why not yet | Priya | Rae | Sam |
 

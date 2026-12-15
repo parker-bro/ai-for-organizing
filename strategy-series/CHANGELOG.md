@@ -10,6 +10,8 @@ Tightened from a live run's review. No new pieces.
   a date. A packet part with no session defaults to a facilitator drafting step.
 - **The final session locks the packet too,** and approves 3 to 5 stakeholder questions that open the
   feedback register. The runbook drops from ten phases to nine.
+- **New quickstart** (your first week, the three-document minimum) and a "words you'll see" list in
+  the README.
 - **Room test worked example** for the final session's housekeeping. Build tip: combine a mission
   question and a "who is it for" question into one decision.
 

@@ -9,13 +9,13 @@ Workflows from a volunteer-run political organization, shared so other organizer
   follow the install steps in that kit's file. They work on Claude's Free plan.
 - **Intake → Access** is a playbook and a skill: read the playbook to map the flow onto your own
   tools, and install the skill to process paper sign-in sheets and find who's stuck.
-- **Strategy Series** runs by hand from its templates. Start with its [runbook](strategy-series/RUNBOOK.md).
+- **Strategy Series** runs by hand from its templates. Start with its [quickstart](strategy-series/QUICKSTART.md).
 - **Using Claude Code or Cowork?** Add this repo as a plugin marketplace instead, and you'll get
   updates when they ship. See [Install as plugins](#install-as-plugins).
 - **Each skill works with whatever tracker or docs your AI can reach,** through its connectors, or
   with a list you paste in.
 
-Questions, or want help setting one up? Email [hello@alexparks.tv](mailto:hello@alexparks.tv).
+Questions, or want help setting one up? Email [hello@meson.studio](mailto:hello@meson.studio).
 
 | Folder | What it is | License |
 |---|---|---|
