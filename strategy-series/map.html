@@ -28,7 +28,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .rule{font-weight:800;color:var(--coral)}
 .how{font-size:15px;color:var(--mute);margin:0}
 /* entry points */
-.entry{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0 0 18px}
+.eh{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--ink)}.entry{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0 0 18px}
 .entry button{font:inherit;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;min-height:44px;transition:background .2s,color .2s}
 .entry button b{display:block;font-size:16px;font-weight:800}
 .entry button small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:3px}
@@ -38,11 +38,11 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .tag{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 7px;border-radius:999px;border:1.5px dashed var(--coral);color:var(--coral);vertical-align:2px;margin-left:4px}
 /* map */
 .mapbox{overflow-x:auto;padding-bottom:6px}
-.map{display:grid;grid-template-columns:7.5rem repeat(9,minmax(110px,1fr)) 9.5rem;grid-template-rows:auto repeat(4,auto);gap:0 8px;min-width:1400px;position:relative}
-.lanes{display:grid;grid-template-rows:subgrid;grid-row:1/span 5;position:sticky;left:0;z-index:2;background:var(--bg)}
+.map{display:grid;grid-template-columns:7.5rem repeat(9,minmax(110px,1fr)) 9.5rem;grid-template-rows:auto repeat(5,auto);gap:0 8px;min-width:1400px;position:relative}
+.lanes{display:grid;grid-template-rows:subgrid;grid-row:1/span 6;position:sticky;left:0;z-index:2;background:var(--bg)}
 .lanes div{font-size:13px;font-weight:800;color:var(--mute);padding:12px 8px 12px 0;border-top:1.5px solid var(--line)}
 .lanes div:first-child{border:0}
-.step{display:grid;grid-template-rows:subgrid;grid-row:1/span 5;cursor:pointer;border-radius:16px;transition:opacity .3s,background .2s;outline:none}
+.step{display:grid;grid-template-rows:subgrid;grid-row:1/span 6;cursor:pointer;border-radius:16px;transition:opacity .3s,background .2s;outline:none}
 .step:hover,.step.on{background:var(--soft)}
 .step.dim{opacity:.22}
 .step>div{padding:10px 8px;border-top:1.5px solid var(--line);font-size:13px;line-height:1.4}
@@ -61,7 +61,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .map .chip.p{opacity:.5}.showplan .map .chip.p{opacity:1}
 .sup{color:var(--mute);font-size:12.5px}
 .loop{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;margin-top:6px;color:var(--coral)}
-.board{grid-row:1/span 5;grid-column:11;background:var(--fill);color:var(--navy);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px;transition:opacity .3s}
+.board{grid-row:1/span 6;grid-column:11;background:var(--fill);color:var(--navy);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px;transition:opacity .3s}
 .board h3{font-size:20px}
 .board p{margin:0;font-size:14px;line-height:1.4}
 .board .pp{display:none}.showplan .board .pp{display:block}.showplan .board .gp{display:none}
@@ -86,6 +86,13 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 button.chip{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;background:transparent}
 button.chip.p:hover,button.chip.p:focus-visible{background:var(--fill);color:var(--navy);border-style:solid;outline:none}
 .part.hit{background:var(--soft);outline:2px solid var(--gold);border-radius:8px}
+.chip.in{border:1.5px dashed var(--ink);background:transparent}.chip.in::before{content:"↘ ";font-weight:800}
+.chip.in.p{border-color:var(--coral);color:var(--coral)}
+.chip.out{background:var(--fill);color:var(--navy);border-color:var(--fill);border-radius:999px;font-weight:800}
+.chip.out.pout{opacity:.5}.showplan .chip.out.pout{opacity:1}.showplan .map .chip.out:not(.pout){opacity:.5}
+.chip.mode{background:var(--gold);color:var(--navy);border-color:var(--gold);border-radius:999px;font-size:11.5px;padding:3px 8px}
+.chip.mode.um{display:none}.upd .chip.mode.um{display:inline-block}.chip.mode.pm{display:none}.showplan .chip.mode.pm{display:inline-block}
+.hn{display:block;margin-top:4px}
 /* lower */
 .lower{padding:22px 0}.lower .panel{max-width:760px}
 .panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}
@@ -149,17 +156,20 @@ footer .lock{color:var(--ink)}
  <p class="how">Pick where you're starting. The steps you'll use light up. Click any step to see what you do, what you get and what you wait for.</p>
 </section>
 
+<p class="eh">Where are you starting? Pick one: it sets which steps light up and which output you get.</p>
 <nav class="entry" aria-label="Where are you starting?" id="entry"></nav>
 
-<div class="key" aria-label="Key"><button type="button" class="openp" id="openp">Open the plan packet →</button><b class="kl">Key</b>
- <span><span class="chip m">Master</span>edited by hand, one per level</span>
- <span><span class="chip d">Built from a master</span>never edited on its own</span>
- <span><span class="chip p" style="display:inline-block">Plan packet</span>only with Goals + plan packet (faded otherwise). Click one to open the packet</span>
+<div class="key" aria-label="Key"><button type="button" class="openp" id="openp">Open the plan packet →</button><b class="kl">How to read it</b>
+ <span><span class="chip out">Output</span>what the series ends with: Goals, or Goals + plan packet</span>
+ <span><span class="chip in">Input</span>what goes into a step</span>
+ <span><span class="chip m">Master</span>a document you edit by hand</span>
+ <span><span class="chip d">Built</span>made from a master</span>
+ <span><span class="chip p" style="display:inline-block">Plan packet</span>plan output only; click to open</span>
+ <span><span class="chip mode">mode</span>the optional AI assistant's mode for that step</span>
  <span><i>Italic</i> = what people wait for</span>
- <span><span class="dot"></span>where it ends</span>
 </div>
 <div class="mapbox"><div class="map" id="map">
- <div class="lanes" aria-hidden="true"><div></div><div>Facilitator does</div><div>Leaders do · <i>wait for</i></div><div>What exists after</div><div>Help, if you want it</div></div>
+ <div class="lanes" aria-hidden="true"><div></div><div>What goes in</div><div>Facilitator does</div><div>Leaders do · <i>wait for</i></div><div>What exists after</div><div>AI assistant mode <span style="font-weight:600">(optional)</span></div></div>
  <div class="spine" aria-hidden="true"><i></i></div>
 </div></div>
 
@@ -218,8 +228,8 @@ const steps=[
 {id:'setup',n:1,h:'Setup',sub:'4 to 6 weeks before session 1',
  f:'Asks open questions, sorts DO or TARGET, writes the lock ladder. Asks: goals or plan?',
  l:'Answer the questions. One decider per series goal',w:'The list read back',
- o:[['Itinerary','m','itin']],p:[['Menu picks','p','menu'],['Budget adapter','p','budget']],
- s:'AI assistant can draft it (setup mode)',
+ o:[['Itinerary','m','itin'],['Goals','out']],p:[['Goals + plan packet','pout','packet'],['Menu picks','p','menu'],['Budget adapter','p','budget']],
+ s:"AI assistant can draft it",in:["Last period's plan", "Answers to the open questions"],pin:[],modes:["setup"],pmode:"",umode:"update",
  dDo:["Ask what the series must do", "Sort each answer: DO (series goal) or TARGET (candidate key result)", "Read the list back", "Name one decider per goal", "Write the lock ladder", "Confirm every session is recorded", "Ask once: goals or plan?"],
 
  dGet:'The itinerary: series goals, decision rights, the lock ladder and the output.',dWait:'Leaders answer the open questions and fix the read-back.',
@@ -229,7 +239,7 @@ const steps=[
  f:'Gathers what\'s already live and runs the room test on each item',
  l:'Send anything they want "on the strategy agenda"',w:'An outcome per item by T-7',
  o:[['Inbox, in the itinerary','m','itin'],['Candidate key results','m','itin']],p:[],
- s:'Add-on: inbox from meeting notes',
+ s:"Add-on: inbox from meeting notes",in:["What's already live", "Agenda asks"],pin:[],modes:["intake"],pmode:"",
  dDo:["Gather last period's plan, open work and agenda asks", "Run the room test on each item", "Put what needs a room in \"Proposed for the series\""],
 
  dGet:'A sorted inbox and a list of candidate key results, both in the itinerary.',dWait:'Each item gets one outcome by T-7. The inbox is a proposal, not a booking.',dPlan:'',dUpd:''},
@@ -237,15 +247,15 @@ const steps=[
  f:'Lays out the sessions, hardest topic first. Sets the v1 date. Freezes the kit',
  l:'Accept the invites',w:'Invites on the calendar',
  o:[['Sessions table','m','itin'],['Calendar holds','m','cal']],p:[],
- s:'The calendar holds the time',
+ s:"",in:["Series goals", "Inbox outcomes"],pin:[],modes:["sessions"],pmode:"",
  dDo:["Set each session's minutes, owner and goal", "Put the hardest topic first", "Set the v1 date, final session a week or more after", "Freeze the kit", "Send invites"],
 
  dGet:'Sessions in the itinerary, invites on the calendar. No clock times anywhere else.',dWait:'Leaders wait for invites. Every session names its owner.',dPlan:'',dUpd:''},
 {id:'session',n:4,h:'Each working session',sub:'Repeat per session',loop:true,
  f:'Agenda T-7, pre-read T-2, run-through T-1, freeze T-24. Wrap within 24h',
  l:'Read the pre-read. Decide in the room, three decisions an hour',w:'The wrap within 24 hours',
- o:[['Agenda','m','agenda'],['Pre-read','d'],['Deck','d','x'],['Overview','d','x'],['Capture grid','d','x'],['Wrap','d']],p:[['Feeds plan tags','p']],
- s:'Recorder: a second person, or AI from the transcript',
+ o:[['Agenda','m','agenda'],['Pre-read','d'],['Deck','d','x'],['Overview','d','x'],['Capture grid','d','x'],['Wrap','d']],p:[],
+ s:"Recorder: a second person, or AI from the transcript",in:["Inbox items", "Pre-read"],pin:["Feeds plan tags"],modes:["intake", "build", "wrap"],pmode:"",
  dDo:["T-7: agenda done", "T-2: pre-read out", "T-1: run-through", "T-24h: freeze", "In the room: silent read, overview on screen, grid off-screen", "Close with a read-back", "Within 24h: wrap, one verdict per ask"],
 
  dGet:'One agenda (the master) and one wrap per session. Deck, overview and grid are built from the agenda.',
@@ -255,7 +265,7 @@ const steps=[
  f:'Drafts v1 of the goals: ranks, cuts to size, fills the measurability table',
  l:'Comment on the line by the deadline',w:'v1, shared at draft for review',
  o:[['Goals doc','m','goals']],p:[['Packet, drafted','p']],
- s:'AI assistant can draft v1 (goals mode)',
+ s:"",in:["Wraps"],pin:["Budget source"],modes:["goals"],pmode:"plan",
  dDo:["Draft within a week of the last session", "Rank and cut to size", "Fill the measurability table", "Write the won't-do list", "Share at draft for review, with a deadline"],
 
  dGet:'The goals doc at draft for review, with comments on the lines they\'re about.',dWait:'Leaders wait for v1, then comment by the deadline.',
@@ -265,7 +275,7 @@ const steps=[
  f:'Sorts comments: accepted, for the room, or out of scope',
  l:'Work the team\'s comments. No new topics. Approve 3 to 5 stakeholder questions',w:'The open comments list',
  o:[['Goals doc, locked','m','goals'],['Stakeholder questions','d']],p:[['Packet, locked','p']],
- s:'',
+ s:"",in:["Team comments"],pin:[],modes:["goals"],pmode:"",
  dDo:["Sort comments: accepted, for the room, or out of scope", "Agenda = open comments only", "Lock the goals for the stakeholder round", "Approve 3 to 5 stakeholder questions"],
 
  dGet:'The goals, locked for the stakeholder round, and its last output: 3 to 5 specific questions to put to stakeholders.',dWait:'Leaders wait for the open comments list.',dPlan:'Goals + plan packet: the packet is locked in the same session, at locked for the stakeholder round.',dUpd:''},
@@ -273,7 +283,7 @@ const steps=[
  f:'Sends the locked draft with the approved questions. Logs every point with a disposition',
  l:'Advisors, a board or funders answer specific questions',w:'A reply-by date',
  o:[['Feedback register','d'],['Final goals doc','m','goals']],p:[['Final packet','p']],
- s:'',
+ s:"",in:["Stakeholder answers"],pin:[],modes:["close-out"],pmode:"",
  dDo:["Send the locked draft with the approved questions", "Log every point in the feedback register", "Give each one disposition: incorporated, partly, declined (why) or open"],
 
  dGet:'Stakeholder input closed, and the final goals doc. It can\'t ship with an open item that has no owner.',dWait:'Outside readers get the locked draft and reply by the date.',
@@ -282,7 +292,7 @@ const steps=[
  f:'Series report, charters, live gate, reconciliation, one review, hand-off',
  l:'Program owners get a charter and Where to start',w:'The facilitator\'s go',
  o:[['Series report','d','goals'],['Charters','d'],['Where to start','d'],['Outcome piece','d']],p:[['You said, we did','p']],
- s:'No database needed: one spreadsheet and a folder of docs',
+ s:"No database needed: one spreadsheet and a folder of docs",in:["Final goals doc", "Register", "Budget source"],pin:[],modes:["close-out"],pmode:"",
  dDo:["Check: every objective owned, every key result targeted", "Write the Series report", "One charter per surviving program", "Run the live gate", "Run the four people-and-money checks", "One review, about 90 minutes", "Tidy and hand off. Nothing sends automatically"],
 
  dGet:'Programs someone else could run, the cycle folder, Where to start, and the stakeholder outcome piece: you said X, we did Y.',dWait:'Everything waits for the facilitator\'s one go.',
@@ -291,7 +301,7 @@ const steps=[
  f:'Runs the retro and books the quarterly check-in',
  l:'Quarterly check-in against the key results',w:'The check-in invite',
  o:[['Retro notes','d']],p:[],
- s:'Add-ons: build-return line, hours per role',
+ s:"Add-ons: build-return line, hours per role",in:["Series report", "Register dispositions"],pin:[],modes:[],pmode:"",
  dDo:["Run the retro on how the series ran", "Book the quarterly check-in against the key results", "Mid-year: run the live gate alone as a 10-minute check"],
 
  dGet:'Notes that open next year\'s setup.',dWait:'Leaders wait for the first check-in.',dPlan:'',dUpd:''}
@@ -313,14 +323,15 @@ const menu=[
  ['Stakeholder input (add-on)',[['What we heard, from whom, what changed','You talked to people and want to show it mattered'],['Survey summary','You ran a survey with enough responses to report'],['Listening-session log','You held sessions and need a record of each']]]
 ];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const chip=c=>c[1]==='p'?`<button type="button" class="chip p" data-open="${c[2]||'packet'}" aria-label="${esc(c[0])}: open the plan packet">${esc(c[0])}</button>`:`<span class="chip ${c[1]}"${c[2]?` data-src="${c[2]}"`:''}>${esc(c[0])}</span>`;
+const chip=c=>c[1]==='pout'?`<button type="button" class="chip out pout" data-open="packet">${esc(c[0])}</button>`:c[1]==='out'?`<span class="chip out">${esc(c[0])}</span>`:c[1]==='p'?`<button type="button" class="chip p" data-open="${c[2]||'packet'}" aria-label="${esc(c[0])}: open the plan packet">${esc(c[0])}</button>`:`<span class="chip ${c[1]}"${c[2]?` data-src="${c[2]}"`:''}>${esc(c[0])}</span>`;
 const map=document.getElementById('map');
 map.insertAdjacentHTML('beforeend',steps.map(s=>`<div class="step" tabindex="0" role="button" data-id="${s.id}" aria-label="${esc(s.n+'. '+s.h)}">
 <div class="hd"><span class="n">${s.n}</span><h3>${esc(s.h)}</h3><span class="sub">${esc(s.sub)}</span>${s.planOnly?'<span class="tag" style="margin:6px 0 0">plan only</span>':''}${s.loop?'<span class="loop">Build → Session → Wrap</span>':''}</div>
+<div data-l="What goes in">${s.in.map(t=>`<span class="chip in">${esc(t)}</span>`).join('')}${s.pin.map(t=>`<button type="button" class="chip in p" data-open="${t==='Budget source'?'budget':'packet'}">${esc(t)}</button>`).join('')}</div>
 <div data-l="Facilitator does">${esc(s.f)}</div>
 <div data-l="Leaders do · wait for">${esc(s.l)}<span class="wait">${esc(s.w)}</span></div>
 <div data-l="What exists after">${s.o.map(chip).join('')}${!s.o.length&&!s.p.length?'—':''}${s.p.map(chip).join('')}</div>
-<div data-l="Help, if you want it" class="sup">${esc(s.s||'—')}</div></div>`).join('')+
+<div data-l="AI assistant mode (optional)" class="sup">${s.modes.map(m=>`<span class="chip mode">${esc(m)}</span>`).join('')}${s.pmode?`<span class="chip mode pm">${esc(s.pmode)}</span>`:''}${s.umode?`<span class="chip mode um">${esc(s.umode)}</span>`:''}${s.s?`<span class="hn">${esc(s.s)}</span>`:''}</div></div>`).join('')+
 `<div class="board"><h3>What you hand your board</h3><p class="gp">The final goals doc, and the outcome piece: goals on a page or a deck. You said X, we did Y.</p><p class="pp">The final plan packet: frame, year one, budget, situation, with its "you said, we did" page.</p></div>`);
 document.getElementById('entry').innerHTML=entries.map(e=>`<button type="button" data-e="${e.id}" aria-pressed="false"><b>${esc(e.h)}${e.coming?'<span class="tag">coming</span>':''}</b><small>${esc(e.s)}</small></button>`).join('');
 document.getElementById('src').innerHTML=masters.map(m=>`<button type="button" data-m="${m[1]}"><span class="chip m">${m[0]}</span><span>${m[2]}</span></button>`).join('');
@@ -335,7 +346,7 @@ function show(s){sel=s;
 <p class="dp">${esc(extra||'')}</p>${s.planOnly?'<p class="dp" style="display:block">Only with Goals + plan packet.</p>':''}`;}
 function pick(e){cur=e;
  document.querySelectorAll('.entry button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e.id));
- document.body.classList.toggle('showplan',!!e.plan);
+ document.body.classList.toggle('showplan',!!e.plan);document.body.classList.toggle('upd',!!e.upd);
  document.querySelectorAll('.step').forEach(el=>{const st=steps.find(x=>x.id===el.dataset.id);el.classList.toggle('dim',!!((e.on!=='all'&&!e.on.includes(st.id))||(st.planOnly&&!e.plan)))});
  document.querySelector('.board').style.opacity=e.id==='session'?.22:1;
  document.querySelectorAll('.chip[data-src=x]').forEach(c=>c.style.opacity=e.noX?.3:1);
