@@ -72,9 +72,13 @@ context prose on the row, no context slide in front of it. Everything else sits 
 
 - **Fits on one screen.** If Tab 1 scrolls, move something to Reference.
 - **No clock times.** Minutes only.
-- **Three decisions an hour, at most.** A 90-minute session holds four. The next one goes to writing
-  with a default and a date.
+- **At most three room decisions an hour.** Count decisions, not topics: a topic that settles two
+  calls counts twice. A 90-minute session holds four. The fourth goes to writing (proposal · default ·
+  date).
 - **Hardest topic first**, right after the silent read.
+- **Pre-reads are optional:** two at most, each with a read time and a fallback, read together in the
+  silent read. Cards plus pre-reads fit about 8 of its 10 minutes.
 - **Every topic names the series goal it moves** and the lettered output it feeds. With output `plan`,
   a topic that produces a packet input adds `Feeds plan: <part>` in the Out column.
 - **Frozen at T-24 hours.** Late changes go to "Late changes" on Reference, or to the next session.
+  Freeze notes say "T-24 hours", never a clock time or a weekday.

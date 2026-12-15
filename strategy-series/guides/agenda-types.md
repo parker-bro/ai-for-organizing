@@ -6,7 +6,7 @@ The kit's rules came from strategy sessions, but most of them hold for any meeti
 |---|---|---|---|
 | [Room test](../room-test.md) | Every item | Every item; most turn out Solo or In writing | Every item and every punt |
 | Context card | One per topic | One line is enough | Two lines, at most 40 words |
-| Decisions per hour | Three at most | Three at most; most weeks need fewer | Three at most |
+| Room decisions per hour (count decisions, not topics) | Three at most | Three at most; most weeks need fewer | Three at most |
 | Freeze | Before the meeting starts | When the agenda goes out | T-24 hours, after the run-through |
 | Silent start | Yes | 2 minutes | 10 minutes, with the hard-stop check |
 | Hardest topic first | Yes | Yes | Yes, and hardest session first in a series |

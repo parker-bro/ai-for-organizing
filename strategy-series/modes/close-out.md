@@ -16,7 +16,8 @@ method is in [`../close-out/README.md`](../close-out/README.md); this file is ho
 ## Stakeholder input (earlier, before the final goals doc)
 
 Close-out owns the register ([`../close-out/stakeholder-input.md`](../close-out/stakeholder-input.md)).
-During each stakeholder round: draft the specific questions for the locked draft; as replies come in,
+Before the final session, draft three to five stakeholder questions for the room to approve; they
+open the register. During each stakeholder round, as replies come in,
 propose one register row per point (who, the point, what it touches, a disposition:
 `incorporated · partly · declined (reason) · open`). Stage, write on "go". Flag any `open` row with no
 owner: the final goals doc can't ship with one.

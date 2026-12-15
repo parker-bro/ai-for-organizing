@@ -12,7 +12,7 @@ for the stakeholder round → final. Formats picked from the menu: the starting 
 
 | Packet part | Gathered in |
 |---|---|
-| Situation | Pre-read before S1 |
+| Situation | Facilitator drafting step, before v1 (no session needed) |
 | Theory of change | S1 · "What are we actually trying to change?" |
 | Arc | S2 · "Where do we want to be in three years?" |
 | Budget | S3 · "Can members pay the rent?" |
