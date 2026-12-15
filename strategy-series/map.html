@@ -58,7 +58,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .chip.glow{box-shadow:0 0 0 3px var(--gold)}
 .plan{display:none;margin-top:6px;color:var(--coral);font-weight:600}
 .showplan .plan{display:block}
-.chip.p{display:none}.showplan .chip.p{display:inline-block}
+.map .chip.p{opacity:.5}.showplan .map .chip.p{opacity:1}
 .sup{color:var(--mute);font-size:12.5px}
 .loop{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;margin-top:6px;color:var(--coral)}
 .board{grid-row:1/span 5;grid-column:11;background:var(--fill);color:var(--navy);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px;transition:opacity .3s}
@@ -111,7 +111,7 @@ td:first-child{font-weight:800;white-space:nowrap}
 .bsrc div{background:var(--soft);border-radius:10px;padding:10px;font-size:13.5px;line-height:1.35}
 .bsrc b{display:block}.checks{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
 .key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--mute);padding:0 0 10px}
-.key .chip{margin:0 5px 0 0;font-size:11px;padding:2px 6px}.key .kl{color:var(--ink);font-size:12px}.key .tag{font-size:11px}.key .dot{width:11px;height:11px}
+.key .chip{margin:0 5px 0 0;font-size:11px;padding:2px 6px}.openp{font:inherit;font-size:13px;font-weight:800;color:var(--navy);background:var(--fill);border:0;border-radius:10px;padding:8px 12px;min-height:36px;cursor:pointer;margin-right:6px}.key .kl{color:var(--ink);font-size:12px}.key .tag{font-size:11px}.key .dot{width:11px;height:11px}
 .dot{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--fill);vertical-align:-2px;margin-right:6px}
 footer{border-top:1.5px solid var(--line);padding:18px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
 footer .lock{color:var(--ink)}
@@ -151,10 +151,10 @@ footer .lock{color:var(--ink)}
 
 <nav class="entry" aria-label="Where are you starting?" id="entry"></nav>
 
-<div class="key" aria-label="Key"><b class="kl">Key</b>
+<div class="key" aria-label="Key"><button type="button" class="openp" id="openp">Open the plan packet →</button><b class="kl">Key</b>
  <span><span class="chip m">Master</span>edited by hand, one per level</span>
  <span><span class="chip d">Built from a master</span>never edited on its own</span>
- <span><span class="chip p" style="display:inline-block">Plan packet</span>only with Goals + plan packet. Click one to open the packet</span>
+ <span><span class="chip p" style="display:inline-block">Plan packet</span>only with Goals + plan packet (faded otherwise). Click one to open the packet</span>
  <span><i>Italic</i> = what people wait for</span>
  <span><span class="dot"></span>where it ends</span>
 </div>
@@ -348,7 +348,7 @@ function openD(what,from){opener=from;drawer.classList.add('open');drawer.remove
  drawer.scrollTop=0;if(t)setTimeout(()=>t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),320);
  document.getElementById('close').focus({preventScroll:true});}
 function closeD(){drawer.classList.remove('open');drawer.setAttribute('inert','');drawer.setAttribute('aria-hidden','true');scrim.hidden=true;if(opener)opener.focus({preventScroll:true});}
-document.getElementById('close').addEventListener('click',closeD);scrim.addEventListener('click',closeD);
+document.getElementById('close').addEventListener('click',closeD);document.getElementById('openp').addEventListener('click',ev=>openD('packet',ev.currentTarget));scrim.addEventListener('click',closeD);
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&drawer.classList.contains('open'))closeD()});
 map.addEventListener('click',ev=>{const c=ev.target.closest('button.chip');if(c){ev.stopPropagation();const el=c.closest('.step');if(el)show(steps.find(s=>s.id===el.dataset.id));openD(c.dataset.open,c);return}const el=ev.target.closest('.step');if(el&&!el.classList.contains('dimx'))show(steps.find(s=>s.id===el.dataset.id))});
 map.addEventListener('keydown',ev=>{const el=ev.target.closest('.step');if(el&&ev.target===el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();show(steps.find(s=>s.id===el.dataset.id))}});
