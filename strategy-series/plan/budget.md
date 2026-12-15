@@ -33,6 +33,12 @@ Totals by line, program and source are formulas.
 | Owning role | | <one role per line; add it if you don't track it> |
 | Actual | | optional |
 
+## Floor, plan and stretch
+
+If you picked the scenario format from the [menu](menu.md), add a `Scenario` column (floor · plan ·
+stretch) and compute each total from its rows. The session that gathers the budget leaves with the
+three figures and a date as its first output, not one number. The frame states all three.
+
 ## Reconcile before it leaves
 
 Before the packet goes to anyone outside the room, run the same four people-and-money checks close-out

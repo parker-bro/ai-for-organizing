@@ -48,7 +48,7 @@ It's built on five beliefs, each learned by running a real series:
 | **build** | Each session's prep: agenda, context cards, slide beats | [`modes/build.md`](modes/build.md) |
 | **wrap** | Within 24 hours of each session | [`modes/wrap.md`](modes/wrap.md) |
 | **goals** | After each wrap (small writes), and once for v1 | [`modes/goals.md`](modes/goals.md) |
-| **plan** | Output `plan` only: after the final session, assemble the packet | [`modes/plan.md`](modes/plan.md) |
+| **plan** | Output `plan` only: with v1, assemble the packet for the final session to lock | [`modes/plan.md`](modes/plan.md) |
 | **close-out** | Stakeholder input (the register), then after the final goals doc | [`modes/close-out.md`](modes/close-out.md) |
 | **update** | Output `plan` only: at next year's setup | [`modes/update.md`](modes/update.md) |
 
@@ -113,7 +113,7 @@ The skill never copies either into the profile.
 3. **One context card per topic:** `WHY NOW` (one sentence) and `THE FACT` (one number, source, date),
    at most 40 words, readable aloud in under 60 seconds. It's the only framing; no context prose on
    the row.
-4. **Three decisions an hour, at most.** The fourth goes to writing with a default and a date.
+4. **At most three room decisions an hour.** Count decisions, not topics: a topic that settles two calls counts twice. The fourth goes to writing (proposal · default · date).
 5. **Hardest topic first.**
 6. **Copy, don't paraphrase.** The slide, grid and pre-read use the agenda's exact words.
 7. **One line, one idea, no shorthand.** Write "we'll decide this in session 3", not "→ S3".

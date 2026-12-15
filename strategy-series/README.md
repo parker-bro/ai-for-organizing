@@ -12,18 +12,34 @@ Nothing has to be installed. The AI assistant is an optional add-on.
 
 ## Start here
 
-1. Read the one-page [runbook](RUNBOOK.md).
+1. Read the [quickstart](QUICKSTART.md): your first week, and the three documents that run a series.
 2. Read the [room test](room-test.md). It decides what a session spends its minutes on.
-3. Copy the [itinerary](core/itinerary.md) into a doc and fill in your series goals.
+3. When you want the whole path, with lead times and roles, read the [runbook](RUNBOOK.md).
+
+## Words you'll see
+
+| Word | Means |
+|---|---|
+| Room test | Four questions that decide whether something needs a meeting, one person, or an email |
+| Series goal | What the series itself must do, e.g. "produce next year's goals". Not a target |
+| Candidate key result | A number someone brings in ("reach 150 members"). It gets tested, not adopted |
+| Lock ladder | Who sees the goals next, in order: draft for review, locked for the team, final |
+| Rung | One step on the lock ladder. Each session says which rung it reaches |
+| Context card | Two lines per topic: why now, and the one fact that matters. Under 40 words |
+| Cut line | The topic you stop after if time runs short, named at the start |
+| Silent read | The first 10 minutes: everyone reads the cards together, then the end time is confirmed |
+| Wrap | The notes after a session: one verdict per question, within 24 hours |
+| v1 | The first full draft of the goals, after the last working session |
 
 ## Pick your pieces
 
 Use one piece or all of them. The full kit is the agenda, the deck, the overview and the capture grid.
-Every series ends with [stakeholder input](close-out/stakeholder-input.md) and [close-out](close-out/README.md).
+When the goals are locked, two optional steps take them further: [stakeholder input](close-out/stakeholder-input.md) and [close-out](close-out/README.md).
 
 | Piece | What it's for | Works alone? |
 |---|---|---|
-| [Runbook](RUNBOOK.md) | The series on one page: phases, roles, lead times | Yes |
+| [Quickstart](QUICKSTART.md) | Your first week, and the smallest version of the kit | Yes |
+| [Runbook](RUNBOOK.md) | The whole series in one doc: phases, roles, lead times | Yes |
 | [Room test](room-test.md) | Four questions that keep decisions out of the room when they don't need it | Yes |
 | [Itinerary](core/itinerary.md) | The source of truth for the series: goals, decision rights, sessions, inbox | Yes |
 | [Session agenda](core/session-agenda.md) | One screen per session, with a context card per topic | Yes |

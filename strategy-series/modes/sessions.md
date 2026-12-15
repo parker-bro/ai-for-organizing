@@ -15,14 +15,14 @@ the owners, not in booking meetings.
 Rules:
 - **A session exists only for Room items.** An area that's all updates goes in a pre-read; an area
   one person can decide is Solo.
-- **Three decisions an hour.** A 2-hour session holds six. Two hours is the most a session should run.
+- **At most three room decisions an hour,** counting decisions, not topics. A 2-hour session holds six. Two hours is the most a session should run.
 - **Every session names its owner**, the series goals it moves and the lock rung it reaches.
 - **The next rung's meeting is booked before each lock.** If the goals go to a board after the final
   session, that meeting is on the calendar first.
 
 ## Step 2: Lead times
 
-For each session: agenda done at T-7, pre-read at T-2 working days, run-through at T-1, freeze at
+For each session: agenda done at T-7, pre-read (optional) at T-2 working days, run-through at T-1, freeze at
 T-24 hours, wrap within 24 hours after.
 
 ## Step 3: Stage it, then stop

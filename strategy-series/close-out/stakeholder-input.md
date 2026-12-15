@@ -10,7 +10,8 @@ and who in each group gets asked.
 
 ## Collect actively
 
-Send the draft at `locked for the stakeholder round` with specific questions, not "any thoughts?":
+Send the draft at `locked for the stakeholder round` with the three to five questions the final
+session approved, not "any thoughts?". Each question opens a section of the register. For example:
 
 ```
 1. Which of these three priorities would you cut first, and why?

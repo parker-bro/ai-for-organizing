@@ -34,6 +34,19 @@ your own decision rights once you have them (see the itinerary's decision-rights
 - **In the change gate**, a new topic takes the test before the fit check.
 - **In the wrap**, anything the room sent to writing gets its default and its date.
 
+## Worked example: the last session's housekeeping
+
+The final session's agenda fills up with small calls that feel like they need everyone. Most don't.
+
+| Item | Room test | Why |
+|---|---|---|
+| Do we also make a goals-on-a-page version? | In writing | A format choice: reversible, no money |
+| When's the next review? | In writing | The facilitator proposes a date; silence means yes |
+| Sign off the KR definitions (source, who updates, how often) | In writing | Each owner confirms their own; nobody needs the room |
+| Which open comment do we cut to fit the time? | Room | It changes what the goals commit to |
+
+Three of four come off the agenda. The minutes go to the comments that change the goals.
+
 ## It never blocks
 
 The test is advice to the deciders, not a gate over them. They can overrule it at any point: pull a
