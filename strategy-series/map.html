@@ -73,7 +73,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .detail h2{grid-column:1/-1;font-size:22px}
 .detail h2 small{font-size:14px;font-weight:600;color:var(--mute);margin-left:8px}
 .detail h4{margin:0 0 4px;font-size:13px;color:var(--mute)}
-.detail p{margin:0;font-size:15px}
+.detail p{margin:0;font-size:15px}.dl{margin:0;padding-left:20px;font-size:15px;line-height:1.45}.dl li{padding:1px 0}
 .detail .dp{grid-column:1/-1;color:var(--coral);font-weight:600;display:none;font-size:15px}
 .showplan .detail .dp{display:block}
 .detail .dp:empty{display:none}
@@ -220,7 +220,8 @@ const steps=[
  l:'Answer the questions. One decider per series goal',w:'The list read back',
  o:[['Itinerary','m','itin']],p:[['Menu picks','p','menu'],['Budget adapter','p','budget']],
  s:'AI assistant can draft it (setup mode)',
- dDo:'Ask what this series must do. Sort each answer as DO (a series goal) or TARGET (a candidate key result) and read the list back. Name one decider per goal. Write the lock ladder. Confirm every session will be recorded. Ask once: goals or plan?',
+ dDo:["Ask what the series must do", "Sort each answer: DO (series goal) or TARGET (candidate key result)", "Read the list back", "Name one decider per goal", "Write the lock ladder", "Confirm every session is recorded", "Ask once: goals or plan?"],
+
  dGet:'The itinerary: series goals, decision rights, the lock ladder and the output.',dWait:'Leaders answer the open questions and fix the read-back.',
  dPlan:'Goals + plan packet: pick a format for each packet part from the menu, and pick where the budget numbers come from.',
  dUpd:'Update mode runs first. Read every live charter against reality, the Series report, then the register\'s dispositions. Roll the arc forward: year two becomes year one. Re-run the situation analysis in the same format and mark what moved. Test the theory of change against the evidence. Write any change of direction down as a decision.'},
@@ -229,30 +230,34 @@ const steps=[
  l:'Send anything they want "on the strategy agenda"',w:'An outcome per item by T-7',
  o:[['Inbox, in the itinerary','m','itin'],['Candidate key results','m','itin']],p:[],
  s:'Add-on: inbox from meeting notes',
- dDo:'Gather last period\'s plan, open work and anything someone wants on the strategy agenda. Run the room test on each item. What needs a room lands in "Proposed for the series".',
+ dDo:["Gather last period's plan, open work and agenda asks", "Run the room test on each item", "Put what needs a room in \"Proposed for the series\""],
+
  dGet:'A sorted inbox and a list of candidate key results, both in the itinerary.',dWait:'Each item gets one outcome by T-7. The inbox is a proposal, not a booking.',dPlan:'',dUpd:''},
 {id:'sessions',n:3,h:'Sessions',sub:'Before invites go out',
  f:'Lays out the sessions, hardest topic first. Sets the v1 date. Freezes the kit',
  l:'Accept the invites',w:'Invites on the calendar',
  o:[['Sessions table','m','itin'],['Calendar holds','m','cal']],p:[],
  s:'The calendar holds the time',
- dDo:'Lay out the sessions: minutes, owner and the series goal each one moves. Put the hardest, least comfortable topic first. Set the v1 date, with the final session at least a week after it. Freeze the kit, then send invites.',
+ dDo:["Set each session's minutes, owner and goal", "Put the hardest topic first", "Set the v1 date, final session a week or more after", "Freeze the kit", "Send invites"],
+
  dGet:'Sessions in the itinerary, invites on the calendar. No clock times anywhere else.',dWait:'Leaders wait for invites. Every session names its owner.',dPlan:'',dUpd:''},
 {id:'session',n:4,h:'Each working session',sub:'Repeat per session',loop:true,
  f:'Agenda T-7, pre-read T-2, run-through T-1, freeze T-24. Wrap within 24h',
  l:'Read the pre-read. Decide in the room, three decisions an hour',w:'The wrap within 24 hours',
  o:[['Agenda','m','agenda'],['Pre-read','d'],['Deck','d','x'],['Overview','d','x'],['Capture grid','d','x'],['Wrap','d']],p:[['Feeds plan tags','p']],
  s:'Recorder: a second person, or AI from the transcript',
- dDo:'Build: agenda done at T-7, pre-read out at T-2 working days, run-through at T-1, freeze at T-24 hours. In the session: silent read, overview on screen, answers into the grid off-screen, a read-back at the end. Wrap within 24 hours: one verdict per ask.',
- dGet:'One agenda per session (the master) and one wrap. The deck, overview and grid are built from the agenda. Small writes go into the goals doc after each wrap.',
- dWait:'Leaders read the pre-read before they arrive and wait for the wrap within 24 hours.',
+ dDo:["T-7: agenda done", "T-2: pre-read out", "T-1: run-through", "T-24h: freeze", "In the room: silent read, overview on screen, grid off-screen", "Close with a read-back", "Within 24h: wrap, one verdict per ask"],
+
+ dGet:'One agenda (the master) and one wrap per session. Deck, overview and grid are built from the agenda.',
+ dWait:'Leaders read the pre-read, then wait for the wrap.',
  dPlan:'Goals + plan packet: any topic that produces a plan input is tagged Feeds plan: <part>. The itinerary keeps one row per part with the session that gathers it, and a part with no session left gets flagged at build. The default fix is a facilitator drafting step before v1; the others are a writing ask or a pre-read.',dUpd:''},
 {id:'v1',n:5,h:'v1',sub:'After the last working session',
  f:'Drafts v1 of the goals: ranks, cuts to size, fills the measurability table',
  l:'Comment on the line by the deadline',w:'v1, shared at draft for review',
  o:[['Goals doc','m','goals']],p:[['Packet, drafted','p']],
  s:'AI assistant can draft v1 (goals mode)',
- dDo:'Draft v1 within a week of the last working session. Most of the goals doc is already filled from the wraps. Rank, cut to size, fill the measurability table and write the won\'t-do list. Share it at draft for review with a comment deadline.',
+ dDo:["Draft within a week of the last session", "Rank and cut to size", "Fill the measurability table", "Write the won't-do list", "Share at draft for review, with a deadline"],
+
  dGet:'The goals doc at draft for review, with comments on the lines they\'re about.',dWait:'Leaders wait for v1, then comment by the deadline.',
  dPlan:'Goals + plan packet: draft top-down so the goals sit inside the arc: arc, theory of change, resource envelope, money goal, objectives, key result cuts, budget page, measurability check, strategic frame last. Draft the packet with v1: link the goals doc (never retype it), reconcile the budget with the four checks, frame last. Both go out for comments together.',
  dUpd:'Update mode: start the new goals from year one of the rolled arc.'},
@@ -261,14 +266,16 @@ const steps=[
  l:'Work the team\'s comments. No new topics. Approve 3 to 5 stakeholder questions',w:'The open comments list',
  o:[['Goals doc, locked','m','goals'],['Stakeholder questions','d']],p:[['Packet, locked','p']],
  s:'',
- dDo:'Sort every comment before the agenda is built: accepted, a question for the room, or out of scope. The agenda is the open comments, nothing else.',
+ dDo:["Sort comments: accepted, for the room, or out of scope", "Agenda = open comments only", "Lock the goals for the stakeholder round", "Approve 3 to 5 stakeholder questions"],
+
  dGet:'The goals, locked for the stakeholder round, and its last output: 3 to 5 specific questions to put to stakeholders.',dWait:'Leaders wait for the open comments list.',dPlan:'Goals + plan packet: the packet is locked in the same session, at locked for the stakeholder round.',dUpd:''},
 {id:'input',n:7,h:'Stakeholder input',sub:'One or more rounds',
  f:'Sends the locked draft with the approved questions. Logs every point with a disposition',
  l:'Advisors, a board or funders answer specific questions',w:'A reply-by date',
  o:[['Feedback register','d'],['Final goals doc','m','goals']],p:[['Final packet','p']],
  s:'',
- dDo:'Send the draft at locked for the stakeholder round with the questions the final session approved, not "any thoughts?". Those questions open the feedback register. Log every point in the feedback register, one disposition each: incorporated, partly, declined (with a reason) or open.',
+ dDo:["Send the locked draft with the approved questions", "Log every point in the feedback register", "Give each one disposition: incorporated, partly, declined (why) or open"],
+
  dGet:'Stakeholder input closed, and the final goals doc. It can\'t ship with an open item that has no owner.',dWait:'Outside readers get the locked draft and reply by the date.',
  dPlan:'Goals + plan packet: the packet is the draft that goes out, and the final packet comes back with the final goals doc.',dUpd:''},
 {id:'close',n:8,h:'Close-out',sub:'When the goals doc is final',
@@ -276,7 +283,8 @@ const steps=[
  l:'Program owners get a charter and Where to start',w:'The facilitator\'s go',
  o:[['Series report','d','goals'],['Charters','d'],['Where to start','d'],['Outcome piece','d']],p:[['You said, we did','p']],
  s:'No database needed: one spreadsheet and a folder of docs',
- dDo:'Check every objective has an owner and every key result a target. Write the Series report, one charter per surviving program, run the live gate and the four people-and-money checks, hold one review of about 90 minutes, then tidy and hand off. Nothing is sent automatically.',
+ dDo:["Check: every objective owned, every key result targeted", "Write the Series report", "One charter per surviving program", "Run the live gate", "Run the four people-and-money checks", "One review, about 90 minutes", "Tidy and hand off. Nothing sends automatically"],
+
  dGet:'Programs someone else could run, the cycle folder, Where to start, and the stakeholder outcome piece: you said X, we did Y.',dWait:'Everything waits for the facilitator\'s one go.',
  dPlan:'Goals + plan packet: the outcome piece is the final packet with its "you said, we did" page. Not a second document.',dUpd:''},
 {id:'retro',n:9,h:'Retro',sub:'Within 2 weeks of close-out',
@@ -284,7 +292,8 @@ const steps=[
  l:'Quarterly check-in against the key results',w:'The check-in invite',
  o:[['Retro notes','d']],p:[],
  s:'Add-ons: build-return line, hours per role',
- dDo:'Run the retro on how the series ran. Then put a quarterly check-in on the calendar against the key results. Mid-year, the check-in can run the live gate alone as a 10-minute health check.',
+ dDo:["Run the retro on how the series ran", "Book the quarterly check-in against the key results", "Mid-year: run the live gate alone as a 10-minute check"],
+
  dGet:'Notes that open next year\'s setup.',dWait:'Leaders wait for the first check-in.',dPlan:'',dUpd:''}
 ];
 const entries=[
@@ -322,7 +331,7 @@ function show(s){sel=s;
  document.querySelectorAll('.step').forEach(el=>el.classList.toggle('on',el.dataset.id===s.id));
  const extra=cur.upd&&s.dUpd?s.dUpd:s.dPlan;
  detail.innerHTML=`<h2>${s.n}. ${esc(s.h)}<small>${esc(s.sub)}</small></h2>
-<div><h4>What you do</h4><p>${esc(s.dDo)}</p></div><div><h4>What you get</h4><p>${esc(s.dGet)}</p></div><div><h4>What you wait for</h4><p>${esc(s.dWait)}</p></div>
+<div><h4>What you do</h4><ol class="dl">${s.dDo.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div><h4>What you get</h4><p>${esc(s.dGet)}</p></div><div><h4>What you wait for</h4><p>${esc(s.dWait)}</p></div>
 <p class="dp">${esc(extra||'')}</p>${s.planOnly?'<p class="dp" style="display:block">Only with Goals + plan packet.</p>':''}`;}
 function pick(e){cur=e;
  document.querySelectorAll('.entry button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e.id));
