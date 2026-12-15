@@ -79,8 +79,25 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .detail .dp:empty{display:none}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(620px,94vw);background:var(--card);color:var(--ink);border-left:1.5px solid var(--line);padding:22px 22px 40px;overflow-y:auto;z-index:20;transform:translateX(102%);transition:transform .3s cubic-bezier(.3,.7,.3,1);box-shadow:-12px 0 40px rgba(22,32,63,.18)}
 .drawer.open{transform:none}
-.drawer h2{font-size:26px;margin:0 40px 6px 0}.drawer .lead{margin:0 0 12px;color:var(--ink2);font-size:15px}
-.drawer .core{grid-template-columns:repeat(2,minmax(0,1fr))}
+.drawer{padding-top:0}.dh{padding:22px 48px 10px 0}.drawer h2{font-size:26px;margin:8px 0 6px}.drawer .lead{margin:0;color:var(--ink2);font-size:15px}
+.dnav{position:sticky;top:0;z-index:2;background:var(--card);display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-bottom:1.5px solid var(--line)}
+.dnav a{font-size:12.5px;font-weight:600;text-decoration:none;padding:4px 9px;border-radius:999px;border:1.5px solid var(--line)}
+.dnav a:hover,.dnav a:focus-visible{border-color:var(--ink);outline:none}
+.ds{padding:18px 0 6px;border-bottom:1.5px solid var(--line);scroll-margin-top:56px}
+.ds>header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;margin-bottom:10px}
+.ds>header .chip{margin:0}.ds>header h3{font-size:19px}.ds>header p{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.card{border-radius:12px;padding:10px 12px;border:1.5px solid var(--line);background:var(--bg);font-size:13.5px;line-height:1.4}
+.card b{display:block;font-size:14.5px;font-weight:800;margin-bottom:4px}
+.card .st{display:inline-block;font-size:11px;font-weight:800;color:var(--navy);background:var(--fill);border-radius:999px;padding:2px 7px;margin:0 0 5px}
+.card .k{display:block;font-size:11.5px;font-weight:800;color:var(--mute);margin-top:4px}
+.card.start{border-color:var(--fill);border-width:2px}
+.card.part{border:1.5px dashed var(--coral)}
+.card.srcc{border:1.5px dashed var(--ink)}.card.srcc b::before{content:"↘ "}
+.card.chk{border-color:var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px}
+.card.chk .num{grid-row:1/span 3;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#FBF6EC;font-weight:800;font-size:13px}
+.dnote{font-size:13px;color:var(--mute);margin:8px 0 10px}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
 .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--ink);background:none;color:var(--ink);font-family:inherit;font-size:24px;font-weight:800;line-height:1;cursor:pointer}
 .scrim{position:fixed;inset:0;background:rgba(22,32,63,.28);z-index:19}
 button.chip{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;background:transparent}
@@ -188,32 +205,10 @@ footer .lock{color:var(--ink)}
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Plan packet" aria-hidden="true" inert>
  <button type="button" class="x" id="close" aria-label="Close">×</button>
-
-  <h2>The plan packet</h2>
-  <p class="lead">Only with <b>Goals + plan packet</b>. Goals are year one of a plan: the packet is the frame that makes them legible to people who weren't in the room. Same series, no second process. Picks happen at setup.</p>
-  <div class="core">
-   <div><b>Strategic frame</b>2 pages: why, the multi-year arc, theory of change, the situation in 3 lines, 3 priorities, cost, the ask</div>
-   <div><b>Year one</b>The goals doc, linked or embedded, never re-typed</div>
-   <div><b>Budget</b>1 page</div>
-   <div><b>Situation analysis</b>1-page appendix</div>
-  </div>
-  <table class="stack" id="menutable"><thead><tr><th>Part</th><th>Formats, start item first</th></tr></thead><tbody id="menu"></tbody></table>
-  <p class="note">Start with the first item if nothing else fits. Governance and stakeholder input are add-ons. The feedback register isn't in the packet: close-out owns it, and the final packet reads from it.</p>
- 
-  <div class="budget" id="budget">
-   <h3>One budget source</h3>
-   <p class="derived" style="margin:0 0 10px">The plan's budget page and close-out read the same source and run the same four checks, so the two never disagree.</p>
-   <div class="bsrc">
-    <div><b>Sheet template</b>The default: budget line, program, year, planned, source, owning role, plus actual if you track it</div>
-    <div><b>Map your existing sheet</b>Your sheet stays the source. Fill in the column map once</div>
-    <div><b>Other tool</b>Export from accounting or a CRM to CSV, with the column map saved for next time</div>
-    <div><b>Manual</b>A fill-in table, with totals computed, never typed</div>
-   </div>
-   <h3 style="margin-top:14px">The four checks</h3>
-   <ol class="checks"><li>One owning role per budget line, and every role owns at least one</li><li>Role hours vs capacity</li><li>Program hours vs role hours</li><li>Program dollars vs budget</li></ol>
-   <p class="note">Every dollar ties to a source row, and every number has a source and a date. A failed check stays visible as ⚠ not reconciled until it's fixed or accepted with a one-line reason.</p>
-  </div>
-
+ <div class="dh"><span class="chip p" style="display:inline-block">Plan packet</span><h2>The plan packet</h2>
+ <p class="lead">Goals are year one of a plan. The packet is the frame that makes them legible to people who weren't in the room. Plan output only. Picks happen at setup.</p></div>
+ <nav class="dnav" id="dnav" aria-label="Sections"></nav>
+ <div id="dbody"></div>
 </aside>
 <footer>
  <a class="lock" href="https://github.com/parker-bro/ai-for-organizing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50.5" cy="49.5" r="3.0" fill="currentColor"/><path d="M45.9 44.9 L46.3 44.4 L46.7 44.0 L47.2 43.6 L47.7 43.2 L48.3 42.9 L48.9 42.6 L49.5 42.4 L50.2 42.3 L50.9 42.3 L51.7 42.3 L52.4 42.4 L53.1 42.6 L53.9 42.8 L54.6 43.2 L55.3 43.6 L55.9 44.1 L56.5 44.6 L57.1 45.3 L57.6 46.0 L58.0 46.7 L58.4 47.5 L58.7 48.4 L58.9 49.3 L59.1 50.2 L59.1 51.2 L59.1 52.1 L58.9 53.1 L58.7 54.1 L58.3 55.0 L57.9 56.0 L57.4 56.9 L56.8 57.7 L56.1 58.5 L55.3 59.3 L54.4 59.9 L53.5 60.5 L52.5 61.0 L51.5 61.4 L50.4 61.7 L49.3 61.9 L48.1 62.0 L47.0 62.0 L45.8 61.9 L44.7 61.7 L43.6 61.3 L42.5 60.8 L41.4 60.3 L40.4 59.6 L39.5 58.8 L38.7 58.0 L37.9 57.0 L37.3 56.0 L36.7 54.9 L36.2 53.7 L35.9 52.5 L35.7 51.3 L35.6 50.0 L35.6 48.8 L35.8 47.5 L36.1 46.2 L36.5 45.0 L37.1 43.8 L37.8 42.7" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.8 42.7 L38.6 41.6 L39.6 40.6 L40.7 39.6 L41.8 38.7 L43.1 38.0 L44.5 37.3 L45.9 36.8 L47.3 36.4 L48.8 36.2 L50.4 36.1 L51.9 36.1 L53.4 36.3 L54.9 36.7 L56.4 37.2 L57.8 37.8 L59.2 38.6 L60.4 39.5 L61.6 40.5 L62.7 41.7 L63.7 42.9 L64.5 44.3 L65.2 45.7 L65.8 47.2 L66.2 48.7 L66.4 50.3 L66.5 51.9 L66.4 53.6 L66.2 55.2 L65.8 56.8 L65.2 58.3 L64.5 59.8 L63.6 61.2 L62.6 62.5 L61.4 63.7 L60.1 64.8 L58.7 65.8 L57.2 66.6 L55.6 67.3 L53.9 67.8 L52.2 68.1 L50.4 68.3 L48.6 68.3 L46.8 68.1 L45.0 67.7 L43.3 67.2 L41.6 66.4 L39.9 65.5 L38.4 64.4 L36.9 63.2 L35.6 61.8 L34.4 60.2 L33.3 58.6 L32.4 56.8 L31.7 54.9 L31.1 53.0 L30.7 51.0 L30.6 48.9 L30.6 46.9 L30.8 44.8 L31.2 42.7 L31.9 40.7 L32.7 38.7 L33.7 36.8 L34.9 35.0" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M34.9 35.0 L36.3 33.3 L37.7 31.9 L39.3 30.5 L41.0 29.4 L42.9 28.4 L44.8 27.6 L46.9 27.0 L49.0 26.6 L51.1 26.4 L53.3 26.4 L55.4 26.7 L57.6 27.1 L59.7 27.8 L61.7 28.7 L63.7 29.8 L65.6 31.1 L67.3 32.6 L68.9 34.3 L70.3 36.1 L71.6 38.1 L72.7 40.2 L73.5 42.4 L74.2 44.7 L74.6 47.0 L74.8 49.4 L74.8 51.9 L74.5 54.3 L74.0 56.7 L73.2 59.1 L72.3 61.4 L71.1 63.6 L69.7 65.7 L68.1 67.7 L66.3 69.5 L64.3 71.1 L62.2 72.5 L59.9 73.8 L57.5 74.8 L55.0 75.5 L52.5 76.1 L49.9 76.4 L47.3 76.4 L44.6 76.2 L42.1 75.7 L39.5 75.0 L37.0 74.0 L34.7 72.8 L32.4 71.4 L30.3 69.8 L28.4 67.9 L26.7 65.9 L25.2 63.7 L23.8 61.3 L22.8 58.9 L21.9 56.3 L21.4 53.6 L21.1 50.9 L21.0 48.2 L21.3 45.5 L21.8 42.8 L22.6 40.2 L23.6 37.6 L24.9 35.2 L26.5 32.9" fill="none" stroke="var(--coral)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 32.9 L28.2 30.7 L30.3 28.7 L32.6 26.9 L35.0 25.2 L37.6 23.9 L40.3 22.7 L43.2 21.9 L46.1 21.3 L49.0 21.0 L52.0 20.9 L55.0 21.2 L57.9 21.8 L60.8 22.6 L63.6 23.8 L66.3 25.2 L68.8 26.8 L71.2 28.7 L73.3 30.8 L75.3 33.2 L77.0 35.7 L78.5 38.4 L79.7 41.2 L80.6 44.1 L81.2 47.1 L81.5 50.2 L81.5 53.3 L81.2 56.4 L80.6 59.4 L79.7 62.4 L78.5 65.3 L77.0 68.1 L75.2 70.7 L73.2 73.1 L71.0 75.3 L68.5 77.3 L65.8 79.0 L62.9 80.5 L60.0 81.7 L56.8 82.6 L53.6 83.1 L50.4 83.4 L47.1 83.3 L43.8 82.9 L40.6 82.2 L37.5 81.1 L34.4 79.8 L31.5 78.1 L28.7 76.2 L26.2 73.9 L23.8 71.5 L21.7 68.8 L19.9 65.9 L18.4 62.8 L17.1 59.5 L16.2 56.2 L15.6 52.7 L15.3 49.2 L15.4 45.7 L15.8 42.1 L16.6 38.7 L17.7 35.3 L19.2 32.0 L20.9 28.8 L23.0 25.8" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.0 25.8 L25.3 23.1 L27.9 20.6 L30.7 18.3 L33.7 16.4 L36.9 14.8 L40.2 13.4 L43.7 12.4 L47.3 11.8 L50.9 11.5 L54.6 11.6 L58.3 12.0 L61.9 12.8 L65.4 14.0 L68.8 15.5 L72.0 17.3 L75.1 19.4 L78.0 21.9 L80.6 24.6 L82.9 27.6 L84.9 30.8 L86.7 34.2 L88.1 37.8 L89.1 41.5 L89.8 45.3 L90.1 49.1 L90.0 53.0 L89.5 56.9 L88.7 60.7 L87.5 64.4 L85.9 68.1 L84.0 71.5 L81.7 74.8 L79.1 77.8 L76.3 80.6 L73.1 83.0 L69.8 85.2 L66.2 87.1 L62.5 88.5 L58.6 89.7 L54.6 90.4 L50.6 90.7 L46.5 90.7 L42.4 90.2 L38.4 89.4 L34.5 88.2 L30.8 86.5 L27.2 84.6 L23.8 82.2 L20.6 79.6 L17.7 76.6 L15.1 73.4 L12.8 69.9 L10.9 66.2 L9.4 62.3 L8.2 58.3 L7.4 54.2 L7.1 50.0 L7.1 45.8 L7.6 41.6 L8.5 37.4 L9.8 33.4 L11.5 29.5 L13.6 25.7 L16.0 22.2 L18.8 19.0" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -335,7 +330,6 @@ map.insertAdjacentHTML('beforeend',steps.map(s=>`<div class="step" tabindex="0" 
 `<div class="board"><h3>What you hand your board</h3><p class="gp">The final goals doc, and the outcome piece: goals on a page or a deck. You said X, we did Y.</p><p class="pp">The final plan packet: frame, year one, budget, situation, with its "you said, we did" page.</p></div>`);
 document.getElementById('entry').innerHTML=entries.map(e=>`<button type="button" data-e="${e.id}" aria-pressed="false"><b>${esc(e.h)}${e.coming?'<span class="tag">coming</span>':''}</b><small>${esc(e.s)}</small></button>`).join('');
 document.getElementById('src').innerHTML=masters.map(m=>`<button type="button" data-m="${m[1]}"><span class="chip m">${m[0]}</span><span>${m[2]}</span></button>`).join('');
-document.getElementById('menu').innerHTML=menu.map(r=>`<tr class="part"><td data-l="Part">${esc(r[0])}</td><td data-l="Formats">${r[1].map((it,i)=>`<div class="it${i?'':' st'}"><b>${esc(it[0])}</b>${i?'':' <em>start here</em>'}<span>Pick it when: ${esc(it[1])}</span></div>`).join('')}</td></tr>`).join('');
 let cur=entries[0],sel=steps[0];
 const detail=document.getElementById('detail');
 function show(s){sel=s;
@@ -353,10 +347,25 @@ function pick(e){cur=e;
  if((e.on!=='all'&&!e.on.includes(sel.id))||(sel.planOnly&&!e.plan))show(steps.find(s=>s.id===(e.on==='all'?'setup':e.on[0])));else show(sel);
  try{localStorage.setItem('ss-entry',e.id)}catch(_){}}
 document.getElementById('entry').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)pick(entries.find(e=>e.id===b.dataset.e))});
+const parts=[['Strategic frame','2 pages','Why, the multi-year arc, theory of change, the situation in 3 lines, 3 priorities, cost, the ask','Written last, after everything else'],['Year one: the goals doc','Linked','The goals doc itself, linked or embedded','Never retyped'],['Budget','1 page','What it costs and where the money comes from','Reads the one budget source'],['Situation analysis','1-page appendix','Where you stand and who else is out there','Same format every year, so you can mark what moved']];
+const blurbs={'Situation':'Where you stand, and who else is out there','Theory of change':'How your work leads to the change you want','Arc':'Where you\'re headed, year by year','Budget':'What it costs, and where the money comes from','Governance (add-on)':'Who decides, now and next','Stakeholder input (add-on)':'What you heard, and what it changed'};
+const sources=[['Sheet template','You don\'t have a budget sheet yet','A Google Sheet: budget line, program, year, planned, source, owning role, actual (optional)',1],['Map your existing sheet','You already keep a budget sheet','Fill in the column map once. Your sheet stays the source'],['Other tool','Your numbers live in accounting software or a CRM','Export to CSV, with the column map saved for next time'],['Manual','Small budget, no sheet','A fill-in table, with totals computed, never typed']];
+const checks=[['Role and budget line','One owning role per line, and every role owns at least one'],['Role hours vs capacity','No one is committed past the hours they have'],['Program hours vs role hours','Programs don\'t claim more hours than the roles hold'],['Program dollars vs budget','Every program\'s dollars tie to budget lines']];
+const slug=t=>t.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+const sec=(id,type,cls,name,blurb,cards,note)=>`<section class="ds" id="ds-${id}"><header><span class="chip ${cls}">${type}</span><h3>${esc(name)}</h3><p>${esc(blurb)}</p></header><div class="cards">${cards}</div>${note?`<p class="dnote">${esc(note)}</p>`:''}</section>`;
+const card=(cls,title,rows,start)=>`<div class="card ${cls}${start?' start':''}">${start?'<span class="st">Start here</span>':''}<b>${esc(title)}</b>${rows.map(r=>`<span class="k">${esc(r[0])}</span>${esc(r[1])}`).join('')}</div>`;
+const navItems=[['parts','The four parts'],...menu.map(m=>[slug(m[0]),m[0].replace(' (add-on)','')]),['source','Budget source'],['checks','Four checks']];
+document.getElementById('dnav').innerHTML=navItems.map(n=>`<a href="#ds-${n[0]}" data-go="${n[0]}">${esc(n[1])}</a>`).join('');
+document.getElementById('dbody').innerHTML=
+ sec('parts','Plan packet','p" style="display:inline-block','The four parts','Fixed. Every packet has all four.',parts.map(p=>card('part',p[0],[['Length',p[1]],['What it holds',p[2]],['Rule',p[3]]])).join(''),'Add-ons: governance and stakeholder input. The feedback register isn\'t in the packet: close-out owns it, and the final packet reads from it.')+
+ menu.map(m=>sec(slug(m[0]),m[0].includes('add-on')?'Add-on format':'Format',m[0].includes('add-on')?'d':'m',m[0].replace(' (add-on)',''),blurbs[m[0]],m[1].map((it,i)=>card('',it[0],[['Pick it when',it[1]]],i===0)).join(''))).join('')+
+ sec('source','Input','in','Budget source','One source for the plan\'s budget page and close-out. Pick the adapter that fits what you have.',sources.map(x=>card('srcc',x[0],[['Use it when',x[1]],['How',x[2]]],x[3])).join(''),'No hand-typed totals. Every dollar ties to a source row, and every number has a source and a date.')+
+ sec('checks','Check','m','The four checks','Run before the packet leaves, and again at close-out. A failure shows as ⚠ not reconciled until it\'s fixed or accepted with a one-line reason.',checks.map((c,i)=>`<div class="card chk"><span class="num">${i+1}</span><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join(''));
+document.getElementById('dnav').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();document.getElementById('ds-'+a.dataset.go).scrollIntoView({block:'start'})});
 const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');let opener=null;
 function openD(what,from){opener=from;drawer.classList.add('open');drawer.removeAttribute('inert');drawer.setAttribute('aria-hidden','false');scrim.hidden=false;
- const t=what==='budget'?document.getElementById('budget'):what==='menu'?document.getElementById('menutable'):null;
- drawer.scrollTop=0;if(t)setTimeout(()=>t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),320);
+ const t=what==='budget'?document.getElementById('ds-source'):what==='menu'?document.getElementById('ds-situation'):null;
+ drawer.scrollTop=0;if(t)setTimeout(()=>t.scrollIntoView({block:'start'}),320);
  document.getElementById('close').focus({preventScroll:true});}
 function closeD(){drawer.classList.remove('open');drawer.setAttribute('inert','');drawer.setAttribute('aria-hidden','true');scrim.hidden=true;if(opener)opener.focus({preventScroll:true});}
 document.getElementById('close').addEventListener('click',closeD);document.getElementById('openp').addEventListener('click',ev=>openD('packet',ev.currentTarget));scrim.addEventListener('click',closeD);
