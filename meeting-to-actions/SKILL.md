@@ -40,8 +40,11 @@ It is built on four beliefs, each learned the hard way:
    creation", or "Create and edit files"). Skills need it.
 3. Go to **Customize → Skills**, click **+**, then **Create skill → Upload a skill**, and pick the zip.
    On a Team or Enterprise plan, an admin may have turned uploads off.
-4. Say "triage my last meeting" if your meeting tool is connected, or "triage this meeting" and
-   paste a transcript.
+4. Say "set up meeting to actions". It asks five questions, about two minutes. Then say "triage my
+   last meeting" if your meeting tool is connected, or "triage this meeting" and paste a transcript.
+5. **Make it stick.** Run it inside a Claude Project, and paste the settings block that setup prints
+   into the project's instructions. Every chat in that project then starts set up. Outside a
+   project, each new chat forgets your answers.
 
 **Using another AI tool?** Paste this file into a project's or assistant's instructions. The steps
 work the same way.
@@ -75,7 +78,25 @@ asks which one. No connector? Paste the transcript.
 
 ## Configure once
 
-Fill this in for your org. Everything below refers to these names, never to your tool directly.
+Say "set up meeting to actions" and the skill asks for these, or fill them in yourself. Everything
+below refers to these names, never to your tool directly.
+
+**Setup asks five questions,** one at a time, each with a guess the person can accept:
+1. **Where does your team track work?** *(Guess: whatever tracker is connected; otherwise a pasted list.)*
+   Read the tracker if it's connected, and propose `destinations` from the lists it already has.
+2. **Who can own a task?** These become `assignable_people`.
+3. **Where are your written rules?** A handbook, SOPs, your AI's standing instructions. These become
+   `rule_homes`. "Nowhere yet" is a fine answer: Step 3b then only flags rule changes.
+4. **Where should the review happen?** *(Guess: right here in chat.)*
+5. **Does your tracker post some records to a channel automatically?** If yes, set `sensitive_field`.
+
+Then print the filled-in block below, and tell the person to paste it into their Claude Project's
+instructions (or their AI tool's standing instructions) so the next chat starts set up. Offer the
+practice meeting before the first real one.
+
+**No config at all?** Don't stop. Run on the practice defaults (destinations as below, review in
+chat, owners left blank unless someone is named), say so in one line at the top of the review, and
+offer setup at the end.
 
 ```yaml
 tracker: "Airtable | Asana | Notion | Linear | Google Sheet | ..."
@@ -349,5 +370,5 @@ stage, approve, then write.
 
 _Built by Alex Parks for a volunteer-run political organization, 2026.
 Shared for the AI for Organizing Prize under the MIT License.
-Version 1.2 · 2026-12-08 · [What changed](CHANGELOG.md). If your copy is older, download the zip
+Version 1.3 · 2026-12-15 · [What changed](CHANGELOG.md). If your copy is older, download the zip
 again and re-upload it._

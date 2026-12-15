@@ -36,6 +36,9 @@ beliefs:
    creation", or "Create and edit files"). Skills need it.
 3. Go to **Customize → Skills**, click **+**, then **Create skill → Upload a skill**, and pick the zip.
 4. Say "set up intake to access", or skip setup and try the practice sheet below.
+5. **Make it stick.** Run it inside a Claude Project, and paste the settings block that setup prints
+   into the project's instructions. Every chat in that project then starts set up. Outside a
+   project, each new chat forgets your answers.
 
 **Using Claude Code or Cowork?** Add `parker-bro/ai-for-organizing` as a plugin marketplace and
 install `intake-to-access` from it. You get updates when they ship.
@@ -66,7 +69,9 @@ connected? Paste the list in, and copy the approved rows over by hand. No list y
 
 ## Configure once
 
-Run "set up intake to access" and the skill asks these questions, or fill them in yourself.
+Run "set up intake to access" and the skill asks these questions, or fill them in yourself. When
+setup is done, print the filled-in block and tell the person to paste it into their Claude
+Project's instructions (or their AI tool's standing instructions), so the next chat starts set up.
 
 ```yaml
 people_list: "Airtable | Google Sheet | Action Network | pasted list | ..."
@@ -353,5 +358,5 @@ many values were blank.
 
 _Built by Alex Parks for a volunteer-run political organization, 2026.
 Shared for the AI for Organizing Prize under CC BY 4.0.
-Version 1.0 · 2026-12-08 · [What changed](CHANGELOG.md). If your copy is older, download the zip
+Version 1.1 · 2026-12-15 · [What changed](CHANGELOG.md). If your copy is older, download the zip
 again and re-upload it._

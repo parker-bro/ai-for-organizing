@@ -1,5 +1,11 @@
 # Meeting → Actions: what changed
 
+## 1.3 · 2026-12-15
+- Guided setup: say "set up meeting to actions" and answer five questions. No config? It runs on
+  the practice defaults and says so, instead of stopping.
+- Setup prints a settings block for your Claude Project's instructions, so the next chat starts set up.
+- A README for the folder.
+
 ## 1.2 · 2026-12-08
 - Finds the transcript itself when your meeting tool or drive is connected: "triage my last meeting".
 - Every staged item carries the transcript line it came from, and marks any owner or date it inferred.

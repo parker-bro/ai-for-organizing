@@ -1,6 +1,12 @@
 # Intake → Access: Automate Everything Except Judgment
 
 **Type:** Playbook, plus a skill that applies it ([`SKILL.md`](SKILL.md)) · **License:** CC BY 4.0
+
+**Use the skill:** download [`intake-to-access.zip`](https://github.com/parker-bro/ai-for-organizing/releases/latest/download/intake-to-access.zip),
+upload it in Claude under Customize → Skills (steps in [`SKILL.md`](SKILL.md#get-started)), and try the
+[practice sign-in sheet](examples/maple-street-sign-in.md). Claude Code or Cowork:
+`/plugin install intake-to-access --marketplace parker-bro/ai-for-organizing`
+
 **Visual:** [Intake → Access Visuals](https://docs.google.com/presentation/d/1tL_y3qTbsalg2yBNouJ1_39k1SnZV0V-S_nxgedPSY4/edit). Lead with the "Every Path" map slide.
 
 For any flow where people apply, a person decides, and access follows: volunteers, new members, a
@@ -198,4 +204,4 @@ Specifics of this build:
   your flow, and have it write the reminders, nudges and rosters. The human clicks stay human.
 
 _Built by Alex Parks, 2026. The volunteer build won the AI for Organizing Prize. Shared under
-CC BY 4.0. Version 1.0 · 2026-12-08 · [What changed](CHANGELOG.md)._
+CC BY 4.0. Version 1.1 · 2026-12-15 · [What changed](CHANGELOG.md)._

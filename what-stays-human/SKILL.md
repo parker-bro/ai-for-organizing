@@ -154,7 +154,9 @@ in so the person can just say yes:
 
 Write the answers into `standard.md` (start from [`standard-template.md`](standard-template.md)),
 filling every blank and marking anything you guessed `default, change me`. Stage it, and write it
-only after a "go".
+only after a "go". In a chat with no file storage, print `standard.md` in full and tell the person
+to add it to their Claude Project's files (or keep it as a doc and attach it), so the next chat
+starts from it.
 
 ---
 
@@ -236,4 +238,6 @@ Monthly or quarterly. This is where the register pays for itself.
 
 _Built by Alex Parks from two pieces of his own work: the way a global studio tracked and steered
 its generative AI use across every production, and the human-in-the-loop standard he wrote for a
-volunteer-run organization. Shared under the MIT License._
+volunteer-run organization. Shared under the MIT License.
+Version 1.1 · 2026-12-15 · [What changed](CHANGELOG.md). If your copy is older, download the zip
+again and re-upload it._
