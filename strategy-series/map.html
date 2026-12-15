@@ -110,8 +110,8 @@ td:first-child{font-weight:800;white-space:nowrap}
 .bsrc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .bsrc div{background:var(--soft);border-radius:10px;padding:10px;font-size:13.5px;line-height:1.35}
 .bsrc b{display:block}.checks{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
-.key{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13.5px;color:var(--ink2);padding:4px 0 0}
-.key .chip{margin:0 6px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--mute);padding:0 0 10px}
+.key .chip{margin:0 5px 0 0;font-size:11px;padding:2px 6px}.key .kl{color:var(--ink);font-size:12px}.key .tag{font-size:11px}.key .dot{width:11px;height:11px}
 .dot{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--fill);vertical-align:-2px;margin-right:6px}
 footer{border-top:1.5px solid var(--line);padding:18px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
 footer .lock{color:var(--ink)}
@@ -151,6 +151,13 @@ footer .lock{color:var(--ink)}
 
 <nav class="entry" aria-label="Where are you starting?" id="entry"></nav>
 
+<div class="key" aria-label="Key"><b class="kl">Key</b>
+ <span><span class="chip m">Master</span>edited by hand, one per level</span>
+ <span><span class="chip d">Built from a master</span>never edited on its own</span>
+ <span><span class="chip p" style="display:inline-block">Plan packet</span>only with Goals + plan packet. Click one to open the packet</span>
+ <span><i>Italic</i> = what people wait for</span>
+ <span><span class="dot"></span>where it ends</span>
+</div>
 <div class="mapbox"><div class="map" id="map">
  <div class="lanes" aria-hidden="true"><div></div><div>Facilitator does</div><div>Leaders do · <i>wait for</i></div><div>What exists after</div><div>Help, if you want it</div></div>
  <div class="spine" aria-hidden="true"><i></i></div>
@@ -158,13 +165,6 @@ footer .lock{color:var(--ink)}
 
 <section class="detail" id="detail" aria-live="polite"></section>
 
-<div class="key" aria-label="Key">
- <span><span class="chip m">Master</span>edited by hand, one per level</span>
- <span><span class="chip d">Built from a master</span>never edited on its own</span>
- <span><span class="chip p" style="display:inline-block">Plan packet</span>only with Goals + plan packet. Click one to open the packet</span>
- <span><i>Italic</i> = what people wait for</span>
- <span><span class="dot"></span>where it ends</span>
-</div>
 
 <section class="lower">
  <div class="panel">
@@ -336,7 +336,7 @@ function show(s){sel=s;
 function pick(e){cur=e;
  document.querySelectorAll('.entry button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e.id));
  document.body.classList.toggle('showplan',!!e.plan);
- document.querySelectorAll('.step').forEach(el=>{const st=steps.find(x=>x.id===el.dataset.id);el.classList.toggle('dim',(e.on!=='all'&&!e.on.includes(st.id))||(st.planOnly&&!e.plan))});
+ document.querySelectorAll('.step').forEach(el=>{const st=steps.find(x=>x.id===el.dataset.id);el.classList.toggle('dim',!!((e.on!=='all'&&!e.on.includes(st.id))||(st.planOnly&&!e.plan)))});
  document.querySelector('.board').style.opacity=e.id==='session'?.22:1;
  document.querySelectorAll('.chip[data-src=x]').forEach(c=>c.style.opacity=e.noX?.3:1);
  if((e.on!=='all'&&!e.on.includes(sel.id))||(sel.planOnly&&!e.plan))show(steps.find(s=>s.id===(e.on==='all'?'setup':e.on[0])));else show(sel);
