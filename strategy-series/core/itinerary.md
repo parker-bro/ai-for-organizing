@@ -47,9 +47,10 @@ draft for review → locked for <audience, e.g. the leadership team> → locked 
 |---|---|---|---|
 | Arc | three-year arc | S3 | |
 | Theory of change | three spheres | S1 | |
-| Situation | landscape + SWOT | pre-read before S1 | |
+| Situation | landscape + SWOT | facilitator drafts, before v1 | |
 | Budget | one page by cost center | S2 | |
-<A part with no session left to gather it is flagged when the next agenda is built.>
+<A part with no session left to gather it is flagged when the next agenda is built. Default fix: "Facilitator drafts, before v1".
+With a floor/plan/stretch budget, the money session's first output is the three figures with a date.>
 
 ## Goal scoreboard
 Computed before each session from the agendas and the wraps. Don't keep it by hand anywhere else.

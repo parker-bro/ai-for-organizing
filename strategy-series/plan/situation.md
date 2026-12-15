@@ -1,7 +1,8 @@
 # Template: situation analysis (1-page appendix)
 
 **One page, in the format you picked from the [menu](menu.md).** The frame carries it in three lines;
-this is the evidence behind them. Keep the format the same each year so next year can mark what moved.
+this is the evidence behind them. It rarely needs a session: the
+facilitator drafts it before v1, and the room only sees the three lines. Keep the format the same each year so next year can mark what moved.
 
 ---
 

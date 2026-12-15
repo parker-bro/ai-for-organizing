@@ -39,7 +39,9 @@ packet reads from it.
 When a session builds its agenda, any topic that produces a plan input is tagged `Feeds plan: <part>`
 (for example `Feeds plan: theory of change`). The itinerary keeps one row per part with the session
 that gathers it. A part with no session left to gather it is flagged at build time, while there's
-still a session to put it in.
+still a session to put it in. The default fix is a facilitator drafting step before v1 (the usual
+case is the situation analysis); the other two are a writing ask or a pre-read. With a floor, plan and
+stretch budget, the money session's first output is the three figures with a date.
 
 ## Drafting order
 
@@ -59,7 +61,8 @@ written around the goals afterward:
 ## One end-of-series path
 
 The same path as output Goals, with the packet added: sessions → v1 (goals, and the packet drafted
-top-down) → final session → packet finished → `locked for the stakeholder round` →
+top-down, shared together for comments) → final session (locks both at `locked for the stakeholder
+round`, and approves 3 to 5 stakeholder questions) →
 [stakeholder input](../close-out/stakeholder-input.md) (one or more rounds) → final goals doc and final
 packet → [close-out](../close-out/README.md) → retro.
 

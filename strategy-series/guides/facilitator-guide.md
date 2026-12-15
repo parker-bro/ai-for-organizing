@@ -18,7 +18,8 @@ transcript.
 
 The first block of any session over 30 minutes is `Silent read + hard-stop check · 10`.
 
-1. Everyone reads the opener and the context cards, quietly, for about 8 minutes.
+1. Everyone reads the opener, the context cards and any pre-read, quietly, for about 8 minutes.
+   Plan as if nobody read the pre-read beforehand. If someone didn't, that's on the plan, not on them.
 2. The facilitator asks: "Does anyone need to leave before the end time?" and confirms the end time
    out loud.
 3. The facilitator names the cut line: "If we run short, we stop after topic 4."
@@ -30,16 +31,17 @@ substance.
 
 | Read silently | Read aloud |
 |---|---|
-| The opener and the cards, at the open | The question, before each topic |
-| The pre-read, before the session | The context strip (under 60 seconds) |
-| Anything longer than 40 words | PUSH ON, up front, so nobody has to raise it |
+| The opener, the cards and any pre-read, at the open | The question, before each topic |
+| Anything longer than 40 words | The context strip (under 60 seconds) |
+| | PUSH ON, up front, so nobody has to raise it |
 
 ## Timekeeping
 
 - Minutes, never clock times. Say "8 minutes left on this one", not "until 2:40".
 - At half time on a topic, say so. At the end, check DONE WHEN; if it's not met, choose: two more
   minutes, writing with a default, or the next session.
-- Three decisions an hour. A fourth goes to writing.
+- At most three room decisions an hour. Count decisions, not topics: a topic that settles two calls
+  counts twice. The fourth goes to writing (proposal · default · date).
 
 ## Overruns
 

@@ -113,7 +113,7 @@ The skill never copies either into the profile.
 3. **One context card per topic:** `WHY NOW` (one sentence) and `THE FACT` (one number, source, date),
    at most 40 words, readable aloud in under 60 seconds. It's the only framing; no context prose on
    the row.
-4. **Three decisions an hour, at most.** The fourth goes to writing with a default and a date.
+4. **At most three room decisions an hour.** Count decisions, not topics: a topic that settles two calls counts twice. The fourth goes to writing (proposal · default · date).
 5. **Hardest topic first.**
 6. **Copy, don't paraphrase.** The slide, grid and pre-read use the agenda's exact words.
 7. **One line, one idea, no shorthand.** Write "we'll decide this in session 3", not "→ S3".

@@ -35,6 +35,10 @@ Share v1 at `draft for review` with a comment deadline ([`../templates/v1.md`](.
 
 ## The final session
 
-Its agenda is the open comments, nothing else, each through the room test. It leaves with the goals at
-the last rung the team owns; if an outside audience must bless it, that's `locked for <audience>`, and
-`final` comes after their meeting.
+Its agenda is the open comments, nothing else, each through the room test. Housekeeping (format
+choices, the next review date, KR definition sign-offs) goes to writing, not minutes. It leaves with
+the goals at the last rung the team owns; if an outside audience must bless it, that's `locked for
+<audience>`, and `final` comes after their meeting. With output `plan`, it locks the packet too.
+
+Its last output is three to five questions for stakeholders. Draft them before the session from the
+decisions the team is least sure of; the room approves them. They open the feedback register.

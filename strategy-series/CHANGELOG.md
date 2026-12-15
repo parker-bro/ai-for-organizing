@@ -1,5 +1,18 @@
 # Strategy Series: what changed
 
+## 2.1 · 2026-12-15
+Tightened from a live run's review. No new pieces.
+- **One fit rule everywhere:** at most three room decisions an hour. Count decisions, not topics; the
+  fourth goes to writing (proposal · default · date).
+- **Pre-reads are optional:** two at most, each with a read time and a fallback, read together in the
+  silent read. An unread pre-read is the facilitator's problem.
+- **Plan output:** a floor / plan / stretch budget makes the money session leave with three figures and
+  a date. A packet part with no session defaults to a facilitator drafting step.
+- **The final session locks the packet too,** and approves 3 to 5 stakeholder questions that open the
+  feedback register. The runbook drops from ten phases to nine.
+- **Room test worked example** for the final session's housekeeping. Build tip: combine a mission
+  question and a "who is it for" question into one decision.
+
 ## 2.0 · 2026-12-14
 The kit now runs by hand. The AI skill is an optional add-on that drafts into the same templates.
 - **New core pieces:** runbook, room test, itinerary, session agenda, deck (four masters), overview

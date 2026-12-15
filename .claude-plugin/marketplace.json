@@ -31,7 +31,7 @@
       "name": "strategy-series",
       "displayName": "Strategy Series",
       "source": "./strategy-series",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Runs a planning series end to end: calendar, agendas and decks built around written asks, a verdict for every ask, and goals in whatever format you use.",
       "license": "MIT",
       "category": "productivity",

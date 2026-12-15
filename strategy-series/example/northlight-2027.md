@@ -109,7 +109,7 @@ at the day rate. Evidence: job list with margin per job (link).
 
 **Cut topics:** none.
 
-### Pre-read (sent two working days before)
+### Pre-read (sent two working days before; read time 3 min; fallback: read in the silent read)
 
 **What we'll decide:** which kinds of fixed-fee work we stop quoting (A), and the lowest fixed fee
 we'll quote (B).
